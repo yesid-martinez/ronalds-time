@@ -231,10 +231,6 @@ function App() {
         <section className="catalog-results" aria-labelledby="results-title">
           <div className="catalog-results__heading">
             <h2 id="results-title">Catálogo</h2>
-            <p aria-live="polite" aria-atomic="true">
-              {visibleWatches.length}{' '}
-              {visibleWatches.length === 1 ? 'reloj' : 'relojes'}
-            </p>
           </div>
 
           {visibleWatches.length > 0 ? (

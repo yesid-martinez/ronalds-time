@@ -102,7 +102,9 @@ function SiteHeader({ page, selectedWatchId, mobileFilters }: SiteHeaderProps) {
   function renderNavigation(className: string) {
     return (
       <nav className={className} aria-label="Secciones del sitio">
-        {navigationLinks.map((link) => (
+        {navigationLinks
+          .filter((link) => link.label !== 'Black Friday')
+          .map((link) => (
           <a
             key={link.href}
             href={link.href}
@@ -111,7 +113,7 @@ function SiteHeader({ page, selectedWatchId, mobileFilters }: SiteHeaderProps) {
           >
             {link.label}
           </a>
-        ))}
+          ))}
       </nav>
     )
   }

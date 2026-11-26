@@ -43,7 +43,6 @@ function WatchPrice({
         </>
       ) : (
         <span className="watch-price__group">
-          <span className="watch-price__label">Precio normal</span>
           <strong className="watch-price__regular-price">
             {formatWatchPrice(price.regular)}
           </strong>

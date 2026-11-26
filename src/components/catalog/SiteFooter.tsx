@@ -84,7 +84,6 @@ function SiteFooter() {
           <span>© {new Date().getFullYear()} Ronald’s Time</span>
           <nav aria-label="Enlaces del pie de página">
             <a href="/catalogo">Catálogo</a>
-            <a href="/blackfriday">Black Friday</a>
             <a href="/resistencia-al-agua">Resistencia al agua</a>
             <a href="/opiniones">Opiniones</a>
           </nav>
