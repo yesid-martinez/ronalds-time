@@ -2,7 +2,7 @@
 
 A digital watch catalog designed to make it easy to browse, compare, and discover products. The first release will focus on men's watches from **Invicta** and **TechnoMarine**.
 
-> **Project status:** the catalog includes 13 watches, brand/reference search, a brand filter, and individual watch pages with image galleries. Product specifications will appear as confirmed information is added.
+> **Project status:** the catalog includes 27 watches, collection/model/reference search, brand and collection filters, and individual watch pages with related recommendations.
 
 ## What we're building
 
@@ -10,8 +10,9 @@ A visual, fast, and easy-to-use catalog, starting with mobile screens. Customers
 
 - Browse watches in a clear grid that adapts to different screen sizes.
 - Find products with a simple search.
-- Filter by brand to compare options.
-- Open a watch page to browse its available photos and confirmed specifications.
+- Filter by brand or collection to compare options.
+- Open a watch page to browse its photos, confirmed specifications, and related watches.
+- Ask about a specific watch from its detail page through a prefilled WhatsApp message.
 
 ## Run locally
 
@@ -31,9 +32,11 @@ npm run build
 
 ## First-release scope
 
-The catalog currently includes 13 men's watches from Invicta and TechnoMarine. Product data and images live in frontend files, so the MVP does not need a database.
+The catalog currently includes 27 men's watches from Invicta and TechnoMarine. Product data and images live in frontend files, so the MVP does not need a database.
 
-Prices and specifications should only be added when confirmed. This is a catalog, not a store with a cart or payment flow, and it should not promise real-time availability.
+Prices shown in the catalog are fictional local examples and are not taken from purchase, cost, or inventory records. The normal price is crossed out and the Black Friday example price is shown as the primary amount. Replace these examples with approved customer-facing prices before publishing.
+
+This is a catalog, not a store with a cart or payment flow, and it should not promise real-time availability.
 
 ## Visual references
 

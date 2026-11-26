@@ -1,4 +1,5 @@
 import type { Watch } from '../../types/watch'
+import WatchPrice from './WatchPrice'
 
 interface WatchCardProps {
   watch: Watch
@@ -11,7 +12,6 @@ function WatchCard({ watch, priority = false }: WatchCardProps) {
       <a
         className="watch-card__link"
         href={`#reloj/${watch.id}`}
-        aria-label={`Ver ${watch.brand} referencia ${watch.reference}`}
       >
         <div className="watch-card__image-frame">
           <img
@@ -28,7 +28,11 @@ function WatchCard({ watch, priority = false }: WatchCardProps) {
         </div>
         <div className="watch-card__details">
           <p className="watch-card__brand">{watch.brand}</p>
-          <h2 className="watch-card__reference">{watch.reference}</h2>
+          <h2 className="watch-card__name">{watch.name ?? watch.reference}</h2>
+          {watch.name && (
+            <p className="watch-card__reference">{watch.reference}</p>
+          )}
+          {watch.price && <WatchPrice price={watch.price} />}
         </div>
       </a>
     </article>

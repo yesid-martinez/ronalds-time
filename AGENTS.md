@@ -8,7 +8,7 @@ The app helps visitors discover watches, search and filter the catalog, and view
 
 ## Product and data rules
 
-- Show only product information confirmed by a trusted source. Do not invent prices, specifications, discounts, warranties, or availability.
+- Show only product information confirmed by a trusted source. Do not invent prices, specifications, discounts, warranties, or availability for the published catalog. Explicitly authorized local-only example prices may be used during development if they are clearly documented as examples and replaced before publishing.
 - Keep watch data separate from presentation. Use typed product data and stable identifiers; derive search, filters, and sorting from the catalog.
 - Make product discovery clear: responsive watch cards, useful search and filters, sensible sorting, and helpful empty states.
 - Use reference sites for research only. Do not copy their branding, text, images, or layouts; keep Ronald's Time visually distinct.

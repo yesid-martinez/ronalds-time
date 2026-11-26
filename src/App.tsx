@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import './App.css'
+import type { Watch } from './types/watch'
 import CatalogFilters, {
   type BrandFilter,
 } from './components/catalog/CatalogFilters'
@@ -15,13 +16,53 @@ function getWatchIdFromHash(hash: string) {
   return match?.[1] ?? null
 }
 
+function getRelatedWatches(watch: Watch) {
+  const currentIndex = catalogWatches.findIndex(
+    (candidate) => candidate.id === watch.id,
+  )
+  const followingWatches = [
+    ...catalogWatches.slice(currentIndex + 1),
+    ...catalogWatches.slice(0, currentIndex),
+  ]
+
+  const sameCollection = watch.collection
+    ? followingWatches.filter(
+        (candidate) => candidate.collection === watch.collection,
+      )
+    : []
+  const sameCollectionLimit = sameCollection.length > 2 ? 2 : 1
+  const otherCollectionsFromBrand = followingWatches.filter(
+    (candidate) =>
+      candidate.brand === watch.brand &&
+      (!watch.collection || candidate.collection !== watch.collection),
+  )
+  const otherBrands = followingWatches.filter(
+    (candidate) => candidate.brand !== watch.brand,
+  )
+  const candidates = [
+    ...sameCollection.slice(0, sameCollectionLimit),
+    ...otherCollectionsFromBrand,
+    ...otherBrands,
+  ]
+
+  return candidates.slice(0, 3)
+}
+
 function App() {
   const [query, setQuery] = useState('')
   const [brand, setBrand] = useState<BrandFilter>('all')
+  const [collection, setCollection] = useState('all')
   const [selectedWatchId, setSelectedWatchId] = useState(() =>
     getWatchIdFromHash(window.location.hash),
   )
   const normalizedQuery = query.trim().toLocaleLowerCase('es')
+  const collections = [
+    ...new Set(
+      catalogWatches
+        .filter((watch) => brand === 'all' || watch.brand === brand)
+        .flatMap((watch) => (watch.collection ? [watch.collection] : [])),
+    ),
+  ].sort((a, b) => a.localeCompare(b, 'es'))
 
   useEffect(() => {
     function syncSelectedWatch() {
@@ -45,21 +86,44 @@ function App() {
   const visibleWatches = catalogWatches.filter((watch) => {
     const matchesQuery =
       normalizedQuery.length === 0 ||
-      `${watch.brand} ${watch.reference}`
+      `${watch.brand} ${watch.collection ?? ''} ${watch.name ?? ''} ${watch.reference}`
         .toLocaleLowerCase('es')
         .includes(normalizedQuery)
     const matchesBrand = brand === 'all' || watch.brand === brand
+    const matchesCollection =
+      collection === 'all' || watch.collection === collection
 
-    return matchesQuery && matchesBrand
+    return matchesQuery && matchesBrand && matchesCollection
   })
 
   function clearFilters() {
     setQuery('')
     setBrand('all')
+    setCollection('all')
+  }
+
+  function handleQueryChange(nextQuery: string) {
+    setQuery(nextQuery)
+    if (nextQuery.trim()) {
+      setBrand('all')
+      setCollection('all')
+    }
+  }
+
+  function handleBrandChange(nextBrand: BrandFilter) {
+    setBrand(nextBrand)
+    setQuery('')
+    setCollection('all')
   }
 
   if (selectedWatch) {
-    return <WatchDetail key={selectedWatch.id} watch={selectedWatch} />
+    return (
+      <WatchDetail
+        key={selectedWatch.id}
+        watch={selectedWatch}
+        relatedWatches={getRelatedWatches(selectedWatch)}
+      />
+    )
   }
 
   if (selectedWatchId) {
@@ -88,15 +152,18 @@ function App() {
 
       <main className="catalog-page" id="catalogo">
         <section className="catalog-intro" aria-labelledby="catalog-title">
-          <h1 id="catalog-title">Relojes para descubrir</h1>
-          <p>Explora modelos de Invicta y TechnoMarine.</p>
+          <h1 id="catalog-title">Relojería Invicta y TechnoMarine</h1>
+          <p>Explora nuestros modelos disponibles.</p>
         </section>
 
         <CatalogFilters
           query={query}
           brand={brand}
-          onQueryChange={setQuery}
-          onBrandChange={setBrand}
+          collection={collection}
+          collections={collections}
+          onQueryChange={handleQueryChange}
+          onBrandChange={handleBrandChange}
+          onCollectionChange={setCollection}
         />
 
         <section className="catalog-results" aria-labelledby="results-title">
@@ -121,7 +188,7 @@ function App() {
           ) : (
             <div className="catalog-empty">
               <h3>No encontramos relojes</h3>
-              <p>Prueba otra búsqueda o cambia el filtro de marca.</p>
+              <p>Prueba otra búsqueda o ajusta los filtros.</p>
               <button type="button" onClick={clearFilters}>
                 Limpiar búsqueda y filtros
               </button>

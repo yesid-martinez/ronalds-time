@@ -5,8 +5,11 @@ export type BrandFilter = 'all' | WatchBrand
 interface CatalogFiltersProps {
   query: string
   brand: BrandFilter
+  collection: string
+  collections: readonly string[]
   onQueryChange: (query: string) => void
   onBrandChange: (brand: BrandFilter) => void
+  onCollectionChange: (collection: string) => void
 }
 
 function getBrandFilter(value: string): BrandFilter {
@@ -17,28 +20,40 @@ function getBrandFilter(value: string): BrandFilter {
   return 'all'
 }
 
+function getCollectionFilter(
+  value: string,
+  collections: readonly string[],
+): string {
+  return collections.includes(value) ? value : 'all'
+}
+
 function CatalogFilters({
   query,
   brand,
+  collection,
+  collections,
   onQueryChange,
   onBrandChange,
+  onCollectionChange,
 }: CatalogFiltersProps) {
   return (
     <div className="catalog-filters">
       <div className="catalog-filters__field catalog-filters__search">
-        <label htmlFor="watch-search">Buscar por marca o referencia</label>
+        <label htmlFor="watch-search">
+          Buscar por colección, modelo o referencia
+        </label>
         <input
           id="watch-search"
           type="search"
           value={query}
           onChange={(event) => onQueryChange(event.target.value)}
-          placeholder="Ej. Invicta o 20072"
+          placeholder="Ej. Pro Diver, S1 Rally o 20072"
           autoComplete="off"
         />
       </div>
 
       <div className="catalog-filters__field catalog-filters__brand">
-        <label htmlFor="brand-filter">Marca</label>
+        <label htmlFor="brand-filter">Filtrar por marca</label>
         <select
           id="brand-filter"
           value={brand}
@@ -49,6 +64,26 @@ function CatalogFilters({
           <option value="all">Todas las marcas</option>
           <option value="Invicta">Invicta</option>
           <option value="TechnoMarine">TechnoMarine</option>
+        </select>
+      </div>
+
+      <div className="catalog-filters__field catalog-filters__collection">
+        <label htmlFor="collection-filter">Filtrar por colección</label>
+        <select
+          id="collection-filter"
+          value={collection}
+          onChange={(event) =>
+            onCollectionChange(
+              getCollectionFilter(event.currentTarget.value, collections),
+            )
+          }
+        >
+          <option value="all">Todas las colecciones</option>
+          {collections.map((item) => (
+            <option key={item} value={item}>
+              {item}
+            </option>
+          ))}
         </select>
       </div>
     </div>
