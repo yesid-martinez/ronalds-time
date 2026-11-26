@@ -12,6 +12,7 @@ A visual, fast, and easy-to-use catalog, starting with mobile screens. Customers
 - Find products with a simple search.
 - Filter by brand or collection to compare options.
 - Browse normal prices at `/catalogo` or Black Friday prices at `/blackfriday`.
+- Read the water-resistance guide at `/resistencia-al-agua`.
 - Open a watch page to browse its photos, confirmed specifications, and related watches.
 - Ask about a specific watch from its detail page through a prefilled WhatsApp message.
 
