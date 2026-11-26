@@ -1,0 +1,85 @@
+:root {
+  --rt-ink: #11100d;
+  --rt-ink-raised: #201e18;
+  --rt-yellow: #f3c51b;
+  --rt-gold: #c4a15a;
+  --rt-gold-deep: #80621f;
+  --rt-paper: #f5f2e9;
+  --rt-white: #fffefa;
+  --rt-text: #211f19;
+  --rt-muted: #6e6a60;
+  --rt-line: #ded9cc;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--rt-text);
+  background: var(--rt-ink);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+  color-scheme: light;
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--rt-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100svh;
+  margin: 0;
+  background: var(--rt-ink);
+}
+
+#root {
+  min-height: 100svh;
+  background: var(--rt-ink);
+}
+
+body,
+button,
+input,
+select {
+  font-family: 'DM Sans', sans-serif;
+}
+
+button,
+input,
+select {
+  font-size: 16px;
+}
+
+button,
+select {
+  touch-action: manipulation;
+}
+
+button {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--rt-gold-deep);
+  outline-offset: 3px;
+}
