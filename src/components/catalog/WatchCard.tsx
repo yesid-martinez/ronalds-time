@@ -1,12 +1,13 @@
-import type { Watch } from '../../types/watch'
+import type { CatalogMode, Watch } from '../../types/watch'
 import WatchPrice from './WatchPrice'
 
 interface WatchCardProps {
   watch: Watch
+  mode: CatalogMode
   priority?: boolean
 }
 
-function WatchCard({ watch, priority = false }: WatchCardProps) {
+function WatchCard({ watch, mode, priority = false }: WatchCardProps) {
   return (
     <article className="watch-card">
       <a
@@ -32,7 +33,7 @@ function WatchCard({ watch, priority = false }: WatchCardProps) {
           {watch.name && (
             <p className="watch-card__reference">{watch.reference}</p>
           )}
-          {watch.price && <WatchPrice price={watch.price} />}
+          {watch.price && <WatchPrice price={watch.price} mode={mode} />}
         </div>
       </a>
     </article>

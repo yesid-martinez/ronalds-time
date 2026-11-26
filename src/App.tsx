@@ -6,8 +6,8 @@ import CatalogFilters, {
 } from './components/catalog/CatalogFilters'
 import WatchDetail from './components/catalog/WatchDetail'
 import WatchCard from './components/catalog/WatchCard'
+import SiteHeader from './components/catalog/SiteHeader'
 import { getWatches } from './data/catalog'
-import brandLogo from './assets/rt-logo-m-sin-fondo-webp.webp'
 
 const catalogWatches = getWatches()
 
@@ -49,6 +49,10 @@ function getRelatedWatches(watch: Watch) {
 }
 
 function App() {
+  const mode =
+    window.location.pathname.replace(/\/+$/, '') === '/blackfriday'
+      ? 'blackfriday'
+      : 'catalog'
   const [query, setQuery] = useState('')
   const [brand, setBrand] = useState<BrandFilter>('all')
   const [collection, setCollection] = useState('all')
@@ -118,37 +122,38 @@ function App() {
 
   if (selectedWatch) {
     return (
-      <WatchDetail
-        key={selectedWatch.id}
-        watch={selectedWatch}
-        relatedWatches={getRelatedWatches(selectedWatch)}
-      />
+      <div className="site-shell">
+        <SiteHeader mode={mode} selectedWatchId={selectedWatch.id} />
+        <WatchDetail
+          key={selectedWatch.id}
+          watch={selectedWatch}
+          relatedWatches={getRelatedWatches(selectedWatch)}
+          mode={mode}
+        />
+      </div>
     )
   }
 
   if (selectedWatchId) {
     return (
-      <main className="watch-detail">
-        <a className="watch-detail__back" href="#catalogo">
-          Volver al catálogo
-        </a>
-        <section className="catalog-empty">
-          <h1>No encontramos ese reloj</h1>
-          <p>Puede que el modelo ya no esté disponible en el catálogo.</p>
-        </section>
-      </main>
+      <div className="site-shell">
+        <SiteHeader mode={mode} />
+        <main className="watch-detail">
+          <a className="watch-detail__back" href="#catalogo">
+            Volver al catálogo
+          </a>
+          <section className="catalog-empty">
+            <h1>No encontramos ese reloj</h1>
+            <p>Puede que el modelo ya no esté disponible en el catálogo.</p>
+          </section>
+        </main>
+      </div>
     )
   }
 
   return (
     <div className="site-shell">
-      <header className="brand-header">
-        <img
-          className="brand-header__logo"
-          src={brandLogo}
-          alt="Ronald's Time"
-        />
-      </header>
+      <SiteHeader mode={mode} />
 
       <main className="catalog-page" id="catalogo">
         <section className="catalog-intro" aria-labelledby="catalog-title">
@@ -181,6 +186,7 @@ function App() {
                 <WatchCard
                   key={watch.id}
                   watch={watch}
+                  mode={mode}
                   priority={index === 0}
                 />
               ))}

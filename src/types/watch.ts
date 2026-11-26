@@ -1,4 +1,5 @@
 export type WatchBrand = 'Invicta' | 'TechnoMarine'
+export type CatalogMode = 'catalog' | 'blackfriday'
 
 export interface WatchImage {
   src: string

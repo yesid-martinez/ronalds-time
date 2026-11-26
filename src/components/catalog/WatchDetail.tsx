@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { Watch } from '../../types/watch'
+import type { CatalogMode, Watch } from '../../types/watch'
 import WatchCard from './WatchCard'
 import WatchPrice from './WatchPrice'
 import WhatsAppLink from './WhatsAppLink'
@@ -7,9 +7,10 @@ import WhatsAppLink from './WhatsAppLink'
 interface WatchDetailProps {
   watch: Watch
   relatedWatches: readonly Watch[]
+  mode: CatalogMode
 }
 
-function WatchDetail({ watch, relatedWatches }: WatchDetailProps) {
+function WatchDetail({ watch, relatedWatches, mode }: WatchDetailProps) {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0)
   const selectedImage = watch.images[selectedImageIndex]
   const specifications = watch.specifications ?? []
@@ -65,7 +66,7 @@ function WatchDetail({ watch, relatedWatches }: WatchDetailProps) {
             <p className="watch-detail__reference">{watch.reference}</p>
           )}
           {watch.price && (
-            <WatchPrice price={watch.price} variant="detail" />
+            <WatchPrice price={watch.price} variant="detail" mode={mode} />
           )}
           <WhatsAppLink watch={watch} />
 
@@ -90,21 +91,24 @@ function WatchDetail({ watch, relatedWatches }: WatchDetailProps) {
             )}
           </section>
         </section>
+        <section
+          className="watch-detail__related"
+          aria-labelledby="related-watches-title"
+        >
+          <h2 id="related-watches-title">
+            Relojes que también te pueden interesar
+          </h2>
+          <div className="watch-grid">
+            {relatedWatches.map((relatedWatch) => (
+              <WatchCard
+                key={relatedWatch.id}
+                watch={relatedWatch}
+                mode={mode}
+              />
+            ))}
+          </div>
+        </section>
       </div>
-
-      <section
-        className="watch-detail__related"
-        aria-labelledby="related-watches-title"
-      >
-        <h2 id="related-watches-title">
-          Relojes que también te pueden interesar
-        </h2>
-        <div className="watch-grid">
-          {relatedWatches.map((relatedWatch) => (
-            <WatchCard key={relatedWatch.id} watch={relatedWatch} />
-          ))}
-        </div>
-      </section>
     </main>
   )
 }

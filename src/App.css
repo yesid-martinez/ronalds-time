@@ -1,16 +1,46 @@
 .brand-header {
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  min-height: calc(78px + env(safe-area-inset-top, 0px));
-  padding: env(safe-area-inset-top, 0px) 1.25rem 0;
+  gap: 0.25rem;
+  min-height: calc(96px + env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0px) 1rem 0.5rem;
   border-bottom: 1px solid #e1e4e2;
 }
 
+.brand-header__home {
+  display: flex;
+  align-items: center;
+}
+
 .brand-header__logo {
-  width: min(174px, 52vw);
-  max-height: 76px;
+  width: min(148px, 46vw);
+  max-height: 56px;
   object-fit: contain;
+}
+
+.catalog-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.catalog-nav a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  color: #36434a;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.catalog-nav a[aria-current='page'] {
+  background: #20262b;
+  color: #fff;
 }
 
 .catalog-page {
@@ -32,11 +62,12 @@
 }
 
 .catalog-intro h1 {
-  max-width: 16ch;
+  max-width: none;
   margin: 0;
   font-size: clamp(2.35rem, 8vw, 3.5rem);
   line-height: 0.98;
   letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 .catalog-intro p {
@@ -59,7 +90,7 @@
 }
 
 .catalog-filters__field label {
-  font-size: 0.88rem;
+  font-size: 0.95rem;
   font-weight: 600;
 }
 
@@ -140,13 +171,13 @@
 .watch-card__brand {
   margin: 0;
   color: #59656c;
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   line-height: 1.35;
 }
 
 .watch-card__name {
   margin: 0.2rem 0 0;
-  font-size: 1.3rem;
+  font-size: 1.4rem;
   line-height: 1.05;
   overflow-wrap: anywhere;
 }
@@ -154,7 +185,7 @@
 .watch-card__reference {
   margin: 0.25rem 0 0;
   color: #59656c;
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
@@ -175,20 +206,26 @@
 
 .watch-price__label {
   color: #68747b;
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   line-height: 1.15;
 }
 
 .watch-price__regular {
   color: #68747b;
-  font-size: 0.82rem;
+  font-size: 0.98rem;
   line-height: 1.25;
   text-decoration-thickness: 1px;
 }
 
+.watch-price__regular-price {
+  color: #20262b;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
 .watch-price__promotional {
   color: #20262b;
-  font-size: 1.05rem;
+  font-size: 1.25rem;
   line-height: 1.25;
 }
 
@@ -365,11 +402,10 @@
 }
 
 .watch-detail__related {
-  margin-top: clamp(2.5rem, 5vw, 4rem);
+  margin-top: clamp(2rem, 5vw, 3rem);
 }
 
 .watch-detail__related h2 {
-  max-width: 24ch;
   margin: 0 0 1.2rem;
   font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-size: clamp(1.55rem, 4.5vw, 2rem);
@@ -414,6 +450,16 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .catalog-nav a:hover {
+    background: #eef1ef;
+    color: #20262b;
+  }
+
+  .catalog-nav a[aria-current='page']:hover {
+    background: #36434a;
+    color: #fff;
+  }
+
   .catalog-empty button:hover {
     background: #36434a;
   }
@@ -437,12 +483,25 @@
 
 @media (min-width: 640px) {
   .brand-header {
-    min-height: calc(112px + env(safe-area-inset-top, 0px));
+    flex-direction: row;
+    justify-content: space-between;
+    min-height: calc(82px + env(safe-area-inset-top, 0px));
+    padding: env(safe-area-inset-top, 0px) 1.5rem 0;
   }
 
   .brand-header__logo {
-    width: 205px;
-    max-height: 90px;
+    width: 175px;
+    max-height: 64px;
+  }
+
+  .catalog-nav {
+    gap: 0.5rem;
+  }
+
+  .catalog-nav a {
+    min-height: 44px;
+    padding-inline: 1rem;
+    font-size: 0.98rem;
   }
 
   .catalog-page {
@@ -462,10 +521,15 @@
   }
 
   .watch-grid {
-    grid-template-columns: repeat(auto-fit, minmax(240px, 280px));
+    grid-template-columns: repeat(auto-fit, minmax(220px, 260px));
     justify-content: center;
     column-gap: 1.5rem;
     row-gap: 2rem;
+  }
+
+  .watch-card__image-frame {
+    aspect-ratio: 4 / 3;
+    max-height: 230px;
   }
 
   .watch-detail {
@@ -481,8 +545,17 @@
 }
 
 @media (min-width: 1000px) {
+  .brand-header {
+    padding-inline: max(1.5rem, calc((100vw - 1200px) / 2));
+  }
+
   .catalog-page {
     padding-top: 4rem;
+  }
+
+  .catalog-intro h1 {
+    font-size: clamp(2.5rem, 4.5vw, 3.5rem);
+    white-space: nowrap;
   }
 
   .catalog-filters {
@@ -491,5 +564,130 @@
 
   .catalog-filters__search {
     grid-column: auto;
+  }
+}
+
+@media (min-width: 1100px) {
+  .watch-detail {
+    width: min(100% - 3rem, 1500px);
+    padding-top: 0.75rem;
+  }
+
+  .watch-detail__back {
+    min-height: 38px;
+  }
+
+  .watch-detail__layout {
+    grid-template-columns:
+      minmax(220px, 0.95fr)
+      minmax(290px, 1fr)
+      minmax(250px, 0.85fr);
+    gap: clamp(1rem, 2vw, 2rem);
+    margin-top: 0.5rem;
+  }
+
+  .watch-detail__main-image {
+    aspect-ratio: 1 / 1;
+    max-height: min(34vh, 320px);
+  }
+
+  .watch-detail__thumbnails {
+    gap: 0.45rem;
+    padding-top: 0.5rem;
+  }
+
+  .watch-detail__thumbnail {
+    flex-basis: 58px;
+    width: 58px;
+    height: 58px;
+  }
+
+  .watch-detail__information {
+    padding-top: 0;
+  }
+
+  .watch-detail__name {
+    font-size: clamp(2rem, 3vw, 2.5rem);
+  }
+
+  .watch-price--detail {
+    margin-bottom: 1rem;
+  }
+
+  .watch-price--detail .watch-price__regular-price {
+    font-size: 1.55rem;
+  }
+
+  .watch-price--detail .watch-price__promotional {
+    font-size: clamp(1.85rem, 3vw, 2.4rem);
+  }
+
+  .watch-detail__specifications {
+    padding-top: 0.75rem;
+  }
+
+  .watch-detail__specifications dl > div {
+    padding: 0.45rem 0;
+  }
+
+  .watch-detail__related {
+    min-width: 0;
+    margin-top: 0;
+  }
+
+  .watch-detail__related h2 {
+    margin-bottom: 0.75rem;
+    font-size: clamp(1.45rem, 2vw, 1.8rem);
+    line-height: 1;
+  }
+
+  .watch-detail__related .watch-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+  }
+
+  .watch-detail__related .watch-card__link {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .watch-detail__related .watch-card__image-frame {
+    aspect-ratio: 1;
+    max-height: 76px;
+  }
+
+  .watch-detail__related .watch-card__details {
+    min-width: 0;
+    padding: 0.2rem 0;
+  }
+
+  .watch-detail__related .watch-card__brand,
+  .watch-detail__related .watch-card__reference {
+    font-size: 0.78rem;
+  }
+
+  .watch-detail__related .watch-card__name {
+    font-size: 1.2rem;
+  }
+
+  .watch-detail__related .watch-price {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.3rem;
+    margin-top: 0.35rem;
+  }
+
+  .watch-detail__related .watch-price__label {
+    font-size: 0.68rem;
+  }
+
+  .watch-detail__related .watch-price__regular {
+    font-size: 0.85rem;
+  }
+
+  .watch-detail__related .watch-price__regular-price,
+  .watch-detail__related .watch-price__promotional {
+    font-size: 1rem;
   }
 }
