@@ -3,6 +3,7 @@ import type { WatchBrand } from '../../types/watch'
 export type BrandFilter = 'all' | WatchBrand
 
 interface CatalogFiltersProps {
+  variant?: 'full' | 'mobile-facets'
   query: string
   brand: BrandFilter
   collection: string
@@ -28,6 +29,7 @@ function getCollectionFilter(
 }
 
 function CatalogFilters({
+  variant = 'full',
   query,
   brand,
   collection,
@@ -36,14 +38,16 @@ function CatalogFilters({
   onBrandChange,
   onCollectionChange,
 }: CatalogFiltersProps) {
+  const idPrefix = variant === 'mobile-facets' ? 'mobile-' : ''
+
   return (
-    <div className="catalog-filters">
+    <div className={`catalog-filters catalog-filters--${variant}`}>
       <div className="catalog-filters__field catalog-filters__search">
-        <label htmlFor="watch-search">
+        <label htmlFor={`${idPrefix}watch-search`}>
           Buscar por colección, modelo o referencia
         </label>
         <input
-          id="watch-search"
+          id={`${idPrefix}watch-search`}
           type="search"
           value={query}
           onChange={(event) => onQueryChange(event.target.value)}
@@ -53,9 +57,9 @@ function CatalogFilters({
       </div>
 
       <div className="catalog-filters__field catalog-filters__brand">
-        <label htmlFor="brand-filter">Filtrar por marca</label>
+        <label htmlFor={`${idPrefix}brand-filter`}>Filtrar por marca</label>
         <select
-          id="brand-filter"
+          id={`${idPrefix}brand-filter`}
           value={brand}
           onChange={(event) =>
             onBrandChange(getBrandFilter(event.currentTarget.value))
@@ -68,9 +72,11 @@ function CatalogFilters({
       </div>
 
       <div className="catalog-filters__field catalog-filters__collection">
-        <label htmlFor="collection-filter">Filtrar por colección</label>
+        <label htmlFor={`${idPrefix}collection-filter`}>
+          Filtrar por colección
+        </label>
         <select
-          id="collection-filter"
+          id={`${idPrefix}collection-filter`}
           value={collection}
           onChange={(event) =>
             onCollectionChange(

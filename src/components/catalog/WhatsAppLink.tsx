@@ -1,15 +1,14 @@
 import type { Watch } from '../../types/watch'
+import { getWhatsAppHref } from './whatsapp'
 
 interface WhatsAppLinkProps {
   watch: Watch
 }
 
-const whatsappNumber = '573507288655'
-
 function WhatsAppLink({ watch }: WhatsAppLinkProps) {
   const product = `${watch.brand} ${watch.name ?? ''}`.trim()
   const message = `Hola, estoy interesado en ${product}, referencia ${watch.reference}. ¿Me pueden dar más información?`
-  const href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
+  const href = getWhatsAppHref(message)
 
   return (
     <a

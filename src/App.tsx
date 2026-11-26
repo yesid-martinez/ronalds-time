@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react'
 import './App.css'
-import type { Watch } from './types/watch'
+import type { CatalogMode, SitePage, Watch } from './types/watch'
 import CatalogFilters, {
   type BrandFilter,
 } from './components/catalog/CatalogFilters'
 import WatchDetail from './components/catalog/WatchDetail'
 import WatchCard from './components/catalog/WatchCard'
+import SiteFooter from './components/catalog/SiteFooter'
 import SiteHeader from './components/catalog/SiteHeader'
+import WaterResistanceGuide from './pages/WaterResistanceGuide'
+import OpinionsPage from './pages/OpinionsPage'
 import { getWatches } from './data/catalog'
 
 const catalogWatches = getWatches()
@@ -14,6 +17,24 @@ const catalogWatches = getWatches()
 function getWatchIdFromHash(hash: string) {
   const match = hash.match(/^#reloj\/(.+)$/)
   return match?.[1] ?? null
+}
+
+function getSitePage(pathname: string): SitePage {
+  const path = pathname.replace(/\/+$/, '') || '/'
+
+  if (path === '/blackfriday') {
+    return 'blackfriday'
+  }
+
+  if (path === '/resistencia-al-agua') {
+    return 'water-resistance'
+  }
+
+  if (path === '/opiniones') {
+    return 'opinions'
+  }
+
+  return 'catalog'
 }
 
 function getRelatedWatches(watch: Watch) {
@@ -49,10 +70,9 @@ function getRelatedWatches(watch: Watch) {
 }
 
 function App() {
-  const mode =
-    window.location.pathname.replace(/\/+$/, '') === '/blackfriday'
-      ? 'blackfriday'
-      : 'catalog'
+  const page = getSitePage(window.location.pathname)
+  const priceMode: CatalogMode =
+    page === 'blackfriday' ? 'blackfriday' : 'catalog'
   const [query, setQuery] = useState('')
   const [brand, setBrand] = useState<BrandFilter>('all')
   const [collection, setCollection] = useState('all')
@@ -120,16 +140,37 @@ function App() {
     setCollection('all')
   }
 
+  if (page === 'water-resistance') {
+    return (
+      <div className="site-shell">
+        <SiteHeader page={page} />
+        <WaterResistanceGuide />
+        <SiteFooter />
+      </div>
+    )
+  }
+
+  if (page === 'opinions') {
+    return (
+      <div className="site-shell">
+        <SiteHeader page={page} />
+        <OpinionsPage />
+        <SiteFooter />
+      </div>
+    )
+  }
+
   if (selectedWatch) {
     return (
       <div className="site-shell">
-        <SiteHeader mode={mode} selectedWatchId={selectedWatch.id} />
+        <SiteHeader page={page} selectedWatchId={selectedWatch.id} />
         <WatchDetail
           key={selectedWatch.id}
           watch={selectedWatch}
           relatedWatches={getRelatedWatches(selectedWatch)}
-          mode={mode}
+          mode={priceMode}
         />
+        <SiteFooter />
       </div>
     )
   }
@@ -137,7 +178,7 @@ function App() {
   if (selectedWatchId) {
     return (
       <div className="site-shell">
-        <SiteHeader mode={mode} />
+        <SiteHeader page={page} />
         <main className="watch-detail">
           <a className="watch-detail__back" href="#catalogo">
             Volver al catálogo
@@ -147,13 +188,28 @@ function App() {
             <p>Puede que el modelo ya no esté disponible en el catálogo.</p>
           </section>
         </main>
+        <SiteFooter />
       </div>
     )
   }
 
   return (
     <div className="site-shell">
-      <SiteHeader mode={mode} />
+      <SiteHeader
+        page={page}
+        mobileFilters={
+          <CatalogFilters
+            variant="mobile-facets"
+            query={query}
+            brand={brand}
+            collection={collection}
+            collections={collections}
+            onQueryChange={handleQueryChange}
+            onBrandChange={handleBrandChange}
+            onCollectionChange={setCollection}
+          />
+        }
+      />
 
       <main className="catalog-page" id="catalogo">
         <section className="catalog-intro" aria-labelledby="catalog-title">
@@ -162,6 +218,7 @@ function App() {
         </section>
 
         <CatalogFilters
+          variant="full"
           query={query}
           brand={brand}
           collection={collection}
@@ -186,7 +243,7 @@ function App() {
                 <WatchCard
                   key={watch.id}
                   watch={watch}
-                  mode={mode}
+                  mode={priceMode}
                   priority={index === 0}
                 />
               ))}
@@ -202,6 +259,7 @@ function App() {
           )}
         </section>
       </main>
+      <SiteFooter />
     </div>
   )
 }

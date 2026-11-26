@@ -3,6 +3,7 @@ import type { CatalogMode, Watch } from '../../types/watch'
 import WatchCard from './WatchCard'
 import WatchPrice from './WatchPrice'
 import WhatsAppLink from './WhatsAppLink'
+import WatchReviews from './WatchReviews'
 
 interface WatchDetailProps {
   watch: Watch
@@ -91,24 +92,25 @@ function WatchDetail({ watch, relatedWatches, mode }: WatchDetailProps) {
             )}
           </section>
         </section>
-        <section
-          className="watch-detail__related"
-          aria-labelledby="related-watches-title"
-        >
-          <h2 id="related-watches-title">
-            Relojes que también te pueden interesar
-          </h2>
-          <div className="watch-grid">
-            {relatedWatches.map((relatedWatch) => (
-              <WatchCard
-                key={relatedWatch.id}
-                watch={relatedWatch}
-                mode={mode}
-              />
-            ))}
-          </div>
-        </section>
       </div>
+      <WatchReviews subject={watch.name ?? watch.reference} />
+      <section
+        className="watch-detail__related"
+        aria-labelledby="related-watches-title"
+      >
+        <h2 id="related-watches-title">
+          Relojes que también te pueden interesar
+        </h2>
+        <div className="watch-grid">
+          {relatedWatches.map((relatedWatch) => (
+            <WatchCard
+              key={relatedWatch.id}
+              watch={relatedWatch}
+              mode={mode}
+            />
+          ))}
+        </div>
+      </section>
     </main>
   )
 }
