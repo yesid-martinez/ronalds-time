@@ -34,7 +34,7 @@ npm run build
 
 The catalog currently includes 27 men's watches from Invicta and TechnoMarine. Product data and images live in frontend files, so the MVP does not need a database.
 
-Prices shown in the catalog are fictional local examples and are not taken from purchase, cost, or inventory records. The normal price is crossed out and the Black Friday example price is shown as the primary amount. Replace these examples with approved customer-facing prices before publishing.
+For available watches, the catalog uses the customer-facing normal and Black Friday prices recorded for each reference; the normal price is crossed out and the Black Friday price is emphasized. Invicta 6977 uses the locally specified COP 380,000 normal price and COP 300,000 Black Friday price despite being marked sold in the source sheet. Purchase totals and other internal cost data are not displayed. Prices for other watches without an available row remain fictional local examples and must be replaced before publishing.
 
 This is a catalog, not a store with a cart or payment flow, and it should not promise real-time availability.
 

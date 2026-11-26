@@ -83,7 +83,7 @@ import technomarine520003Detail from '../assets/watches/TM-520003-2.webp'
 import technomarine520003Back from '../assets/watches/TM-520003-3.webp'
 import type { Watch, WatchPrice } from '../types/watch'
 
-function examplePrice(regular: number, promotional: number): WatchPrice {
+function watchPrice(regular: number, promotional: number): WatchPrice {
   return {
     regular,
     promotional,
@@ -119,7 +119,7 @@ export const watches: Watch[] = [
       invicta17566Back,
       invicta17566Side,
     ]),
-    price: examplePrice(899_900, 749_900),
+    price: watchPrice(400_000, 330_000),
     imageScale: 0.78,
   },
   {
@@ -136,7 +136,7 @@ export const watches: Watch[] = [
       invicta6977Extra,
       invicta6977Final,
     ]),
-    price: examplePrice(799_900, 649_900),
+    price: watchPrice(380_000, 300_000),
     imageScale: 0.78,
   },
   {
@@ -153,7 +153,7 @@ export const watches: Watch[] = [
       invicta14330Extra,
       invicta14330Final,
     ]),
-    price: examplePrice(749_900, 599_900),
+    price: watchPrice(380_000, 320_000),
     imageScale: 0.78,
   },
   {
@@ -167,7 +167,7 @@ export const watches: Watch[] = [
       invicta20072Detail,
       invicta20072Back,
     ]),
-    price: examplePrice(1_099_900, 899_900),
+    price: watchPrice(420_000, 380_000),
     imageScale: 0.78,
   },
   {
@@ -183,7 +183,17 @@ export const watches: Watch[] = [
       invicta22823Side,
       invicta22823Extra,
     ]),
-    price: examplePrice(999_900, 849_900),
+    price: watchPrice(400_000, 330_000),
+    specifications: [
+      { label: 'Movimiento', value: 'Cuarzo' },
+      { label: 'Resistencia al agua', value: '200 m' },
+      { label: 'Diámetro de caja', value: '47 mm' },
+      { label: 'Caja', value: 'Acero inoxidable' },
+      { label: 'Correa / pulso', value: 'Acero inoxidable' },
+      { label: 'Bisel giratorio', value: 'Sí' },
+      { label: 'Cronógrafos', value: 'No' },
+      { label: 'Calendario', value: 'Sí' },
+    ],
     imageScale: 0.78,
   },
   {
@@ -197,7 +207,7 @@ export const watches: Watch[] = [
       invicta20290Detail,
       invicta20290Back,
     ]),
-    price: examplePrice(849_900, 699_900),
+    price: watchPrice(380_000, 300_000),
     imageScale: 0.78,
   },
   {
@@ -211,7 +221,7 @@ export const watches: Watch[] = [
       invicta23423Detail,
       invicta23423Back,
     ]),
-    price: examplePrice(899_900, 749_900),
+    price: watchPrice(430_000, 330_000),
     imageScale: 0.78,
   },
   {
@@ -225,7 +235,7 @@ export const watches: Watch[] = [
       invicta23424Detail,
       invicta23424Back,
     ]),
-    price: examplePrice(1_049_900, 899_900),
+    price: watchPrice(400_000, 330_000),
     imageScale: 0.78,
   },
   {
@@ -239,7 +249,7 @@ export const watches: Watch[] = [
       invicta25522Detail,
       invicta25522Back,
     ]),
-    price: examplePrice(1_099_900, 899_900),
+    price: watchPrice(450_000, 350_000),
     imageScale: 0.78,
   },
   {
@@ -253,7 +263,7 @@ export const watches: Watch[] = [
       invicta29709Detail,
       invicta29709Back,
     ]),
-    price: examplePrice(1_299_900, 1_099_900),
+    price: watchPrice(600_000, 560_000),
     imageScale: 0.78,
   },
   {
@@ -266,17 +276,29 @@ export const watches: Watch[] = [
       invicta49021,
       invicta49021Detail,
     ]),
-    price: examplePrice(1_499_900, 1_249_900),
+    price: watchPrice(700_000, 650_000),
     imageScale: 0.78,
   },
   {
     id: 'invicta-42322',
     brand: 'Invicta',
     reference: '42322',
+    name: 'NHL Pittsburgh Penguins',
     images: watchImages('Invicta', '42322', [
       invicta42322,
       invicta42322Detail,
     ], { 1: 0.78 }),
+    price: watchPrice(300_000, 220_000),
+    specifications: [
+      { label: 'Movimiento', value: 'Cuarzo' },
+      { label: 'Resistencia al agua', value: '100 m' },
+      { label: 'Diámetro de caja', value: '48 mm' },
+      { label: 'Caja', value: 'Acero inoxidable' },
+      { label: 'Correa / pulso', value: 'Silicona, acero inoxidable' },
+      { label: 'Bisel giratorio', value: 'Sí' },
+      { label: 'Cronógrafos', value: 'No' },
+      { label: 'Calendario', value: 'No' },
+    ],
     imageScale: 0.78,
   },
   {
@@ -289,20 +311,27 @@ export const watches: Watch[] = [
       invicta46037,
       invicta46037Detail,
     ], { 1: 0.78 }),
-    price: examplePrice(1_199_900, 999_900),
+    price: watchPrice(450_000, 360_000),
     imageScale: 0.78,
   },
   {
     id: 'invicta-70572',
     brand: 'Invicta',
     reference: '70572',
-    name: 'S1 Rally JailBreak',
+    name: 'S1 Rally Jailbreak',
     collection: 'S1 Rally',
     images: watchImages('Invicta', '70572', [
       invicta70572,
       invicta70572Detail,
     ]),
-    price: examplePrice(1_399_900, 1_199_900),
+    price: watchPrice(700_000, 650_000),
+    specifications: [
+      { label: 'Movimiento', value: 'Automático' },
+      { label: 'Resistencia al agua', value: '50 m' },
+      { label: 'Diámetro de caja', value: '48 mm' },
+      { label: 'Caja', value: 'Acero inoxidable' },
+      { label: 'Correa / pulso', value: 'Acero inoxidable' },
+    ],
     imageScale: 0.78,
   },
   {
@@ -316,7 +345,7 @@ export const watches: Watch[] = [
       invicta48864Detail,
       invicta48864Back,
     ]),
-    price: examplePrice(1_249_900, 1_049_900),
+    price: watchPrice(430_000, 350_000),
     imageScale: 0.78,
   },
   {
@@ -330,7 +359,7 @@ export const watches: Watch[] = [
       invicta48019Detail,
       invicta48019Back,
     ]),
-    price: examplePrice(1_099_900, 899_900),
+    price: watchPrice(420_000, 300_000),
     imageScale: 0.78,
   },
   {
@@ -343,18 +372,25 @@ export const watches: Watch[] = [
       invicta69707,
       invicta69707Detail,
     ]),
-    price: examplePrice(1_099_900, 899_900),
+    price: watchPrice(320_000, 280_000),
     imageScale: 0.78,
   },
   {
     id: 'invicta-48170',
     brand: 'Invicta',
     reference: '48170',
+    name: 'Venom Bulldog Edición limitada',
     images: watchImages('Invicta', '48170', [
       invicta48170,
       invicta48170Detail,
       invicta48170Back,
     ]),
+    price: watchPrice(850_000, 720_000),
+    specifications: [
+      { label: 'Movimiento', value: 'Cuarzo suizo' },
+      { label: 'Caja', value: 'Acero inoxidable' },
+      { label: 'Correa / pulso', value: 'Acero inoxidable' },
+    ],
     imageScale: 0.78,
   },
   {
@@ -368,7 +404,7 @@ export const watches: Watch[] = [
       invicta48446Detail,
       invicta48446Back,
     ], { 1: 0.78 }),
-    price: examplePrice(999_900, 799_900),
+    price: watchPrice(360_000, 260_000),
     imageScale: 0.78,
   },
   {
@@ -382,7 +418,7 @@ export const watches: Watch[] = [
       invicta48715Detail,
       invicta48715Back,
     ]),
-    price: examplePrice(1_199_900, 999_900),
+    price: watchPrice(400_000, 330_000),
     imageScale: 0.78,
   },
   {
@@ -396,7 +432,7 @@ export const watches: Watch[] = [
       invicta48595Detail,
       invicta48595Back,
     ]),
-    price: examplePrice(1_399_900, 1_149_900),
+    price: watchPrice(420_000, 320_000),
     imageScale: 0.78,
   },
   {
@@ -410,7 +446,7 @@ export const watches: Watch[] = [
       invicta48598Detail,
       invicta48598Back,
     ]),
-    price: examplePrice(1_399_900, 1_149_900),
+    price: watchPrice(420_000, 320_000),
     imageScale: 0.78,
   },
   {
@@ -425,7 +461,7 @@ export const watches: Watch[] = [
       technomarine121154Back,
       technomarine121154Extra,
     ]),
-    price: examplePrice(1_249_900, 999_900),
+    price: watchPrice(520_000, 420_000),
   },
   {
     id: 'technomarine-tm-121156',
@@ -438,7 +474,7 @@ export const watches: Watch[] = [
       technomarine121156Detail,
       technomarine121156Back,
     ]),
-    price: examplePrice(1_249_900, 999_900),
+    price: watchPrice(520_000, 420_000),
   },
   {
     id: 'technomarine-tm-225115',
@@ -450,7 +486,7 @@ export const watches: Watch[] = [
       technomarine225115,
       technomarine225115Detail,
     ]),
-    price: examplePrice(1_499_900, 1_199_900),
+    price: watchPrice(550_000, 480_000),
   },
   {
     id: 'technomarine-tm-225126',
@@ -459,6 +495,7 @@ export const watches: Watch[] = [
     name: 'Manta Ray',
     collection: 'Manta Ray',
     images: watchImages('TechnoMarine', 'TM-225126', [technomarine225126]),
+    price: watchPrice(450_000, 380_000),
   },
   {
     id: 'technomarine-tm-520003',
@@ -471,6 +508,6 @@ export const watches: Watch[] = [
       technomarine520003Detail,
       technomarine520003Back,
     ]),
-    price: examplePrice(1_499_900, 1_199_900),
+    price: watchPrice(500_000, 380_000),
   },
 ]
