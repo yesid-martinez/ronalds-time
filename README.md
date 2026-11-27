@@ -2,7 +2,7 @@
 
 A digital watch catalog designed to make it easy to browse, compare, and discover products. The first release will focus on men's watches from **Invicta** and **TechnoMarine**.
 
-> **Project status:** the catalog includes 27 watches, collection/model/reference search, brand and collection filters, and individual watch pages with related recommendations.
+> **Project status:** the catalog includes 13 watches, collection/model/reference search, brand and collection filters, and individual watch pages with related recommendations.
 
 ## What we're building
 
@@ -34,9 +34,9 @@ npm run build
 
 ## First-release scope
 
-The catalog currently includes 27 men's watches from Invicta and TechnoMarine. Product data and images live in frontend files, so the MVP does not need a database.
+The catalog currently includes 13 men's watches from Invicta and TechnoMarine. Product data and images live in frontend files, so the MVP does not need a database.
 
-For available watches, the catalog uses the customer-facing normal and Black Friday prices recorded for each reference; the normal price is crossed out and the Black Friday price is emphasized. Invicta 6977 uses the locally specified COP 380,000 normal price and COP 300,000 Black Friday price despite being marked sold in the source sheet. Purchase totals and other internal cost data are not displayed. Prices for other watches without an available row remain fictional local examples and must be replaced before publishing.
+For available watches, the catalog uses the customer-facing normal and Black Friday prices recorded for each reference; the normal price is crossed out and the Black Friday price is emphasized. Purchase totals and other internal cost data are not displayed. Prices for other watches without an available row remain fictional local examples and must be replaced before publishing.
 
 This is a catalog, not a store with a cart or payment flow, and it should not promise real-time availability.
 
