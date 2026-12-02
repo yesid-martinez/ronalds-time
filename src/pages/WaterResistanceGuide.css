@@ -115,39 +115,16 @@
   margin: 2.25rem 0;
 }
 
-.water-guide__visual-placeholder {
-  display: grid;
+.water-guide__visual-picture {
+  display: block;
   width: 100%;
   min-width: 0;
-  min-height: 140px;
-  max-height: 210px;
-  aspect-ratio: 16 / 7;
-  align-content: center;
-  justify-items: center;
-  gap: 0.4rem;
-  padding: 1rem;
-  border: 1px dashed var(--rt-gold);
-  border-radius: 2px;
-  background: var(--rt-white);
-  color: var(--rt-text);
-  text-align: center;
-  overflow-wrap: anywhere;
 }
 
-.water-guide__visual-placeholder span:first-child {
-  font-weight: 700;
-}
-
-.water-guide__visual-placeholder span:last-child {
-  max-width: 36ch;
-  font-size: 0.95rem;
-}
-
-.water-guide__visual figcaption {
-  margin-top: 0.6rem;
-  color: var(--rt-muted);
-  font-size: 0.88rem;
-  text-align: center;
+.water-guide__visual-image {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .water-guide__levels > p:not(.water-guide__eyebrow) {
@@ -247,8 +224,17 @@
 
 .water-guide__features ul {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  gap: 0.35rem 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.35rem;
+}
+
+.water-guide__features li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.water-guide__features li + li {
+  margin-top: 0;
 }
 
 .water-guide__level-note {
@@ -256,6 +242,63 @@
   color: var(--rt-muted);
   font-size: 0.95rem;
   line-height: 1.6;
+}
+
+.water-guide__disclosure {
+  border-top: 1px solid var(--rt-gold);
+  border-bottom: 1px solid var(--rt-gold);
+}
+
+.water-guide__disclosure > summary {
+  position: relative;
+  padding: 1rem 2.5rem 1rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.water-guide__disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.water-guide__disclosure > summary::after {
+  position: absolute;
+  top: 50%;
+  right: 0.25rem;
+  color: var(--rt-gold-deep);
+  content: '+';
+  font-size: 1.6rem;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.water-guide__disclosure[open] > summary::after {
+  content: '−';
+}
+
+.water-guide__disclosure > summary:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--rt-yellow);
+  outline-offset: 3px;
+}
+
+.water-guide__advanced {
+  margin-top: 1.25rem;
+}
+
+.water-guide__advanced > summary h3 {
+  margin: 0;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.water-guide__advanced > .water-guide__level-list {
+  padding-bottom: 1rem;
+}
+
+.water-guide__basics {
+  margin-top: 2rem;
 }
 
 .water-guide__care {
@@ -311,13 +354,6 @@
 
   .water-guide__section {
     margin-top: 1.5rem;
-  }
-
-  .water-guide__visual-placeholder {
-    min-height: 210px;
-    max-height: none;
-    aspect-ratio: 16 / 8;
-    padding: 1.5rem;
   }
 
   .water-guide__level {

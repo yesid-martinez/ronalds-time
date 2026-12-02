@@ -1,4 +1,6 @@
 import './WaterResistanceGuide.css'
+import desktopWaterResistanceImage from '../assets/resistencia-al-agua-desktop.webp'
+import mobileWaterResistanceImage from '../assets/resistencia-al-agua-mobile.webp'
 
 interface WaterResistanceLevel {
   id: string
@@ -9,6 +11,7 @@ interface WaterResistanceLevel {
   avoid: string[]
   note?: string
   features?: string[]
+  optional?: boolean
 }
 
 const levels: WaterResistanceLevel[] = [
@@ -34,29 +37,20 @@ const levels: WaterResistanceLevel[] = [
     title: '50 metros',
     pressure: '5 BAR · 5 ATM',
     summary:
-      'Ofrece mayor protección en situaciones cotidianas. El uso en actividades acuáticas ligeras depende del diseño del reloj y de lo que indique su fabricante.',
-    suitableFor: [
-      'Salpicaduras y lluvia.',
-      'Exposición breve y superficial al agua, si el fabricante lo permite.',
-    ],
-    avoid: [
-      'Asumir que es apto para nadar o bucear.',
-      'Buceo con tanque.',
-    ],
-    note:
-      'Dos relojes de 50 metros pueden tener recomendaciones de uso diferentes.',
+      'Protege frente a salpicaduras y lluvia, pero no es para nadar ni sumergir el reloj.',
+    suitableFor: ['Salpicaduras y lluvia.'],
+    avoid: ['Nadar, ducharse o sumergir el reloj intencionalmente.', 'Bucear.'],
   },
   {
     id: '100m',
     title: '100 metros',
     pressure: '10 BAR · 10 ATM',
     summary:
-      'Puede ser adecuado para actividades acuáticas recreativas y superficiales, siempre siguiendo las indicaciones del fabricante.',
+      'Desde 100 metros suele ser posible nadar y usar el reloj en el agua para actividades recreativas. Confirma siempre las recomendaciones del fabricante.',
     suitableFor: [
-      'Nadar en piscina.',
-      'Natación recreativa.',
-      'Snorkel, si el fabricante lo permite.',
+      'Nadar en piscina y realizar natación recreativa.',
       'Actividades acuáticas superficiales.',
+      'Snorkel, si el fabricante lo permite.',
     ],
     avoid: [
       'Buceo autónomo con tanque, salvo que el reloj esté diseñado y certificado para ello.',
@@ -85,6 +79,7 @@ const levels: WaterResistanceLevel[] = [
   },
   {
     id: '300m',
+    optional: true,
     title: '300 metros',
     pressure: '30 BAR · 30 ATM',
     summary:
@@ -104,6 +99,7 @@ const levels: WaterResistanceLevel[] = [
   },
   {
     id: '600m',
+    optional: true,
     title: '600 metros o más',
     pressure: '≈ 60 BAR · 60 ATM o superior',
     summary:
@@ -128,6 +124,60 @@ const equivalences = [
   ['30 BAR', '30 ATM', '≈ 300 m'],
 ]
 
+function WaterResistanceLevelCard({
+  level,
+}: {
+  level: WaterResistanceLevel
+}) {
+  return (
+    <section
+      className="water-guide__level"
+      id={`resistencia-${level.id}`}
+      aria-labelledby={`resistencia-${level.id}-title`}
+    >
+      <header className="water-guide__level-header">
+        <h3 id={`resistencia-${level.id}-title`}>{level.title}</h3>
+        <p>{level.pressure}</p>
+      </header>
+      <p className="water-guide__level-summary">{level.summary}</p>
+
+      <div className="water-guide__level-guidance">
+        <div>
+          <h4>Adecuado para</h4>
+          <ul>
+            {level.suitableFor.map((activity) => (
+              <li key={activity}>{activity}</li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h4>Evita</h4>
+          <ul>
+            {level.avoid.map((activity) => (
+              <li key={activity}>{activity}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {level.features && (
+        <div className="water-guide__features">
+          <h4>Características que puede incorporar</h4>
+          <ul>
+            {level.features.map((feature) => (
+              <li key={feature}>{feature}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {level.note && (
+        <p className="water-guide__level-note">{level.note}</p>
+      )}
+    </section>
+  )
+}
+
 function WaterResistanceGuide() {
   return (
     <main className="water-guide">
@@ -150,44 +200,24 @@ function WaterResistanceGuide() {
           </p>
         </header>
 
-        <section
-          className="water-guide__section"
-          aria-labelledby="water-units-title"
-        >
-          <p className="water-guide__eyebrow">Lo básico</p>
-          <h2 id="water-units-title">BAR, ATM y metros: ¿son lo mismo?</h2>
-          <p>
-            Son formas relacionadas de expresar presión. <strong>BAR</strong>{' '}
-            es una unidad de presión, <strong>ATM</strong> significa
-            atmósferas y <strong>m</strong> muestra una equivalencia aproximada
-            con la presión del agua a cierta profundidad.
-          </p>
-          <ul className="water-guide__equivalences">
-            {equivalences.map(([bar, atm, meters]) => (
-              <li key={bar}>
-                <strong>{bar}</strong>
-                <span>{atm}</span>
-                <span>{meters}</span>
-              </li>
-            ))}
-          </ul>
-          <aside className="water-guide__notice">
-            <strong>Importante:</strong> son valores de referencia medidos bajo
-            condiciones controladas. No deben interpretarse como la profundidad
-            real a la que puedes llevar el reloj.
-          </aside>
-        </section>
-
         <figure className="water-guide__visual">
-          <div className="water-guide__visual-placeholder">
-            <span>Espacio reservado para la imagen de apoyo</span>
-            <span>
-              Tabla visual con iconos, equivalencias y usos recomendados
-            </span>
-          </div>
-          <figcaption>
-            Aquí irá la tabla ilustrada de niveles de resistencia al agua.
-          </figcaption>
+          <picture className="water-guide__visual-picture">
+            <source
+              media="(min-width: 760px)"
+              srcSet={desktopWaterResistanceImage}
+              width="1774"
+              height="887"
+            />
+            <img
+              className="water-guide__visual-image"
+              src={mobileWaterResistanceImage}
+              alt="Tabla comparativa de resistencia al agua y actividades recomendadas."
+              width="1086"
+              height="1448"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
         </figure>
 
         <section
@@ -203,55 +233,25 @@ function WaterResistanceGuide() {
           </p>
 
           <div className="water-guide__level-list">
-            {levels.map((level) => (
-              <section
-                className="water-guide__level"
-                id={`resistencia-${level.id}`}
-                key={level.id}
-                aria-labelledby={`resistencia-${level.id}-title`}
-              >
-                <header className="water-guide__level-header">
-                  <h3 id={`resistencia-${level.id}-title`}>{level.title}</h3>
-                  <p>{level.pressure}</p>
-                </header>
-                <p className="water-guide__level-summary">{level.summary}</p>
-
-                <div className="water-guide__level-guidance">
-                  <div>
-                    <h4>Adecuado para</h4>
-                    <ul>
-                      {level.suitableFor.map((activity) => (
-                        <li key={activity}>{activity}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <h4>Evita</h4>
-                    <ul>
-                      {level.avoid.map((activity) => (
-                        <li key={activity}>{activity}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                {level.features && (
-                  <div className="water-guide__features">
-                    <h4>Características que puede incorporar</h4>
-                    <ul>
-                      {level.features.map((feature) => (
-                        <li key={feature}>{feature}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                {level.note && (
-                  <p className="water-guide__level-note">{level.note}</p>
-                )}
-              </section>
-            ))}
+            {levels
+              .filter((level) => !level.optional)
+              .map((level) => (
+                <WaterResistanceLevelCard key={level.id} level={level} />
+              ))}
           </div>
+
+          <details className="water-guide__disclosure water-guide__advanced">
+            <summary>
+              <h3>300 metros o más</h3>
+            </summary>
+            <div className="water-guide__level-list">
+              {levels
+                .filter((level) => level.optional)
+                .map((level) => (
+                  <WaterResistanceLevelCard key={level.id} level={level} />
+                ))}
+            </div>
+          </details>
         </section>
 
         <section
@@ -289,6 +289,34 @@ function WaterResistanceGuide() {
             </li>
           </ul>
         </section>
+
+        <details className="water-guide__section water-guide__disclosure water-guide__basics">
+          <summary>
+            <h2 id="water-units-title">
+              BAR, ATM y metros: ¿son lo mismo?
+            </h2>
+          </summary>
+          <p>
+            Son formas relacionadas de expresar presión. <strong>BAR</strong>{' '}
+            es una unidad de presión, <strong>ATM</strong> significa
+            atmósferas y <strong>m</strong> muestra una equivalencia aproximada
+            con la presión del agua a cierta profundidad.
+          </p>
+          <ul className="water-guide__equivalences">
+            {equivalences.map(([bar, atm, meters]) => (
+              <li key={bar}>
+                <strong>{bar}</strong>
+                <span>{atm}</span>
+                <span>{meters}</span>
+              </li>
+            ))}
+          </ul>
+          <aside className="water-guide__notice">
+            <strong>Importante:</strong> son valores de referencia medidos bajo
+            condiciones controladas. No deben interpretarse como la profundidad
+            real a la que puedes llevar el reloj.
+          </aside>
+        </details>
 
         <p className="water-guide__closing">
           No se trata solamente de cuántos metros resiste un reloj, sino de
