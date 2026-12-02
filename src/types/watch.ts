@@ -1,6 +1,5 @@
 export type WatchBrand = 'Invicta' | 'TechnoMarine'
-export type CatalogMode = 'catalog' | 'blackfriday'
-export type SitePage = CatalogMode | 'water-resistance' | 'opinions'
+export type SitePage = 'catalog' | 'water-resistance' | 'opinions'
 
 export interface WatchImage {
   src: string
@@ -15,7 +14,6 @@ export interface WatchSpecification {
 
 export interface WatchPrice {
   regular: number
-  promotional: number
 }
 
 export interface Watch {

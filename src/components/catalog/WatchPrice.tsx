@@ -1,12 +1,8 @@
-import type {
-  CatalogMode,
-  WatchPrice as WatchPriceData,
-} from '../../types/watch'
+import type { WatchPrice as WatchPriceData } from '../../types/watch'
 
 interface WatchPriceProps {
   price: WatchPriceData
   variant?: 'card' | 'detail'
-  mode: CatalogMode
 }
 
 const priceFormatter = new Intl.NumberFormat('es-CO', {
@@ -19,35 +15,14 @@ function formatWatchPrice(amount: number) {
   return priceFormatter.format(amount)
 }
 
-function WatchPrice({
-  price,
-  variant = 'card',
-  mode,
-}: WatchPriceProps) {
+function WatchPrice({ price, variant = 'card' }: WatchPriceProps) {
   return (
     <p className={`watch-price watch-price--${variant}`}>
-      {mode === 'blackfriday' ? (
-        <>
-          <span className="watch-price__group">
-            <span className="watch-price__label">Precio normal</span>
-            <del className="watch-price__regular">
-              {formatWatchPrice(price.regular)}
-            </del>
-          </span>
-          <span className="watch-price__group">
-            <span className="watch-price__label">Precio Black Friday</span>
-            <strong className="watch-price__promotional">
-              {formatWatchPrice(price.promotional)}
-            </strong>
-          </span>
-        </>
-      ) : (
-        <span className="watch-price__group">
-          <strong className="watch-price__regular-price">
-            {formatWatchPrice(price.regular)}
-          </strong>
-        </span>
-      )}
+      <span className="watch-price__group">
+        <strong className="watch-price__regular-price">
+          {formatWatchPrice(price.regular)}
+        </strong>
+      </span>
     </p>
   )
 }

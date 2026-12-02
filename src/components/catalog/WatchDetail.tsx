@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { CatalogMode, Watch } from '../../types/watch'
+import type { Watch } from '../../types/watch'
 import WatchCard from './WatchCard'
 import WatchPrice from './WatchPrice'
 import WhatsAppLink from './WhatsAppLink'
@@ -8,10 +8,9 @@ import WatchReviews from './WatchReviews'
 interface WatchDetailProps {
   watch: Watch
   relatedWatches: readonly Watch[]
-  mode: CatalogMode
 }
 
-function WatchDetail({ watch, relatedWatches, mode }: WatchDetailProps) {
+function WatchDetail({ watch, relatedWatches }: WatchDetailProps) {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0)
   const selectedImage = watch.images[selectedImageIndex]
   const specifications = watch.specifications ?? []
@@ -67,7 +66,7 @@ function WatchDetail({ watch, relatedWatches, mode }: WatchDetailProps) {
             <p className="watch-detail__reference">{watch.reference}</p>
           )}
           {watch.price && (
-            <WatchPrice price={watch.price} variant="detail" mode={mode} />
+            <WatchPrice price={watch.price} variant="detail" />
           )}
           <WhatsAppLink watch={watch} />
 
@@ -106,7 +105,6 @@ function WatchDetail({ watch, relatedWatches, mode }: WatchDetailProps) {
             <WatchCard
               key={relatedWatch.id}
               watch={relatedWatch}
-              mode={mode}
             />
           ))}
         </div>

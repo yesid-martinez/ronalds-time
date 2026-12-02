@@ -442,27 +442,8 @@
   gap: 0.05rem;
 }
 
-.watch-price__label {
-  color: var(--rt-muted);
-  font-size: 0.78rem;
-  line-height: 1.15;
-}
-
-.watch-price__regular {
-  color: var(--rt-muted);
-  font-size: 0.98rem;
-  line-height: 1.25;
-  text-decoration-thickness: 1px;
-}
-
 .watch-price__regular-price {
   color: var(--rt-text);
-  font-size: 1.25rem;
-  line-height: 1.25;
-}
-
-.watch-price__promotional {
-  color: var(--rt-gold-deep);
   font-size: 1.25rem;
   line-height: 1.25;
 }
@@ -610,14 +591,6 @@
 .watch-price--detail {
   margin: 0 0 1.75rem;
   gap: 0.55rem;
-}
-
-.watch-price--detail .watch-price__regular {
-  font-size: 0.95rem;
-}
-
-.watch-price--detail .watch-price__promotional {
-  font-size: clamp(1.5rem, 5vw, 2rem);
 }
 
 .watch-detail__specifications {

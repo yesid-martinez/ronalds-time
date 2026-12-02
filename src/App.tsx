@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import './App.css'
-import type { CatalogMode, SitePage, Watch } from './types/watch'
+import type { SitePage, Watch } from './types/watch'
 import CatalogFilters, {
   type BrandFilter,
 } from './components/catalog/CatalogFilters'
@@ -21,10 +21,6 @@ function getWatchIdFromHash(hash: string) {
 
 function getSitePage(pathname: string): SitePage {
   const path = pathname.replace(/\/+$/, '') || '/'
-
-  if (path === '/blackfriday') {
-    return 'blackfriday'
-  }
 
   if (path === '/resistencia-al-agua') {
     return 'water-resistance'
@@ -71,14 +67,23 @@ function getRelatedWatches(watch: Watch) {
 
 function App() {
   const page = getSitePage(window.location.pathname)
-  const priceMode: CatalogMode =
-    page === 'blackfriday' ? 'blackfriday' : 'catalog'
   const [query, setQuery] = useState('')
   const [brand, setBrand] = useState<BrandFilter>('all')
   const [collection, setCollection] = useState('all')
   const [selectedWatchId, setSelectedWatchId] = useState(() =>
     getWatchIdFromHash(window.location.hash),
   )
+
+  useEffect(() => {
+    if (window.location.pathname.replace(/\/+$/, '') === '/blackfriday') {
+      window.history.replaceState(
+        null,
+        '',
+        `/catalogo${window.location.search}${window.location.hash}`,
+      )
+    }
+  }, [])
+
   const normalizedQuery = query.trim().toLocaleLowerCase('es')
   const collections = [
     ...new Set(
@@ -168,7 +173,6 @@ function App() {
           key={selectedWatch.id}
           watch={selectedWatch}
           relatedWatches={getRelatedWatches(selectedWatch)}
-          mode={priceMode}
         />
         <SiteFooter />
       </div>
@@ -239,7 +243,6 @@ function App() {
                 <WatchCard
                   key={watch.id}
                   watch={watch}
-                  mode={priceMode}
                   priority={index === 0}
                 />
               ))}

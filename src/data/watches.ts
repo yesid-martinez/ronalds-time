@@ -37,11 +37,8 @@ import technomarine225115Detail from '../assets/watches/TM-225115-2.webp'
 import technomarine225126 from '../assets/watches/TM-225126.webp'
 import type { Watch, WatchPrice } from '../types/watch'
 
-function watchPrice(regular: number, promotional: number): WatchPrice {
-  return {
-    regular,
-    promotional,
-  }
+function watchPrice(regular: number): WatchPrice {
+  return { regular }
 }
 
 function watchImages(
@@ -75,7 +72,7 @@ export const watches: Watch[] = [
       invicta14330Extra,
       invicta14330Final,
     ]),
-    price: watchPrice(380_000, 320_000),
+    price: watchPrice(380_000),
     imageScale: 0.78,
   },
   {
@@ -89,7 +86,7 @@ export const watches: Watch[] = [
       invicta20072Detail,
       invicta20072Back,
     ]),
-    price: watchPrice(420_000, 380_000),
+    price: watchPrice(420_000),
     imageScale: 0.78,
   },
   {
@@ -103,7 +100,7 @@ export const watches: Watch[] = [
       invicta23423Detail,
       invicta23423Back,
     ]),
-    price: watchPrice(430_000, 330_000),
+    price: watchPrice(430_000),
     imageScale: 0.78,
   },
   {
@@ -117,7 +114,7 @@ export const watches: Watch[] = [
       invicta25522Detail,
       invicta25522Back,
     ]),
-    price: watchPrice(450_000, 350_000),
+    price: watchPrice(450_000),
     imageScale: 0.78,
   },
   {
@@ -131,7 +128,7 @@ export const watches: Watch[] = [
       invicta29709Detail,
       invicta29709Back,
     ]),
-    price: watchPrice(600_000, 560_000),
+    price: watchPrice(600_000),
     imageScale: 0.78,
   },
   {
@@ -144,7 +141,7 @@ export const watches: Watch[] = [
       invicta49021,
       invicta49021Detail,
     ]),
-    price: watchPrice(700_000, 650_000),
+    price: watchPrice(700_000),
     imageScale: 0.78,
   },
   {
@@ -157,7 +154,7 @@ export const watches: Watch[] = [
       invicta46037,
       invicta46037Detail,
     ], { 1: 0.78 }),
-    price: watchPrice(450_000, 360_000),
+    price: watchPrice(450_000),
     imageScale: 0.78,
   },
   {
@@ -170,7 +167,7 @@ export const watches: Watch[] = [
       invicta69707,
       invicta69707Detail,
     ]),
-    price: watchPrice(320_000, 280_000),
+    price: watchPrice(320_000),
     imageScale: 0.78,
   },
   {
@@ -184,7 +181,7 @@ export const watches: Watch[] = [
       invicta48595Detail,
       invicta48595Back,
     ]),
-    price: watchPrice(420_000, 320_000),
+    price: watchPrice(420_000),
     imageScale: 0.78,
   },
   {
@@ -198,7 +195,7 @@ export const watches: Watch[] = [
       invicta48598Detail,
       invicta48598Back,
     ]),
-    price: watchPrice(420_000, 320_000),
+    price: watchPrice(420_000),
     imageScale: 0.78,
   },
   {
@@ -213,7 +210,7 @@ export const watches: Watch[] = [
       technomarine121154Back,
       technomarine121154Extra,
     ]),
-    price: watchPrice(520_000, 420_000),
+    price: watchPrice(520_000),
   },
   {
     id: 'technomarine-tm-225115',
@@ -225,7 +222,7 @@ export const watches: Watch[] = [
       technomarine225115,
       technomarine225115Detail,
     ]),
-    price: watchPrice(550_000, 480_000),
+    price: watchPrice(550_000),
   },
   {
     id: 'technomarine-tm-225126',
@@ -234,6 +231,6 @@ export const watches: Watch[] = [
     name: 'Manta Ray',
     collection: 'Manta Ray',
     images: watchImages('TechnoMarine', 'TM-225126', [technomarine225126]),
-    price: watchPrice(450_000, 380_000),
+    price: watchPrice(450_000),
   },
 ]

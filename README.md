@@ -11,7 +11,7 @@ A visual, fast, and easy-to-use catalog, starting with mobile screens. Customers
 - Browse watches in a clear grid that adapts to different screen sizes.
 - Find products with a simple search.
 - Filter by brand or collection to compare options.
-- Browse normal prices at `/catalogo` or Black Friday prices at `/blackfriday`.
+- Browse catalog prices at `/catalogo`.
 - Read the water-resistance guide at `/resistencia-al-agua`.
 - Open a watch page to browse its photos, confirmed specifications, and related watches.
 - Ask about a specific watch from its detail page through a prefilled WhatsApp message.
@@ -36,7 +36,7 @@ npm run build
 
 The catalog currently includes 13 men's watches from Invicta and TechnoMarine. Product data and images live in frontend files, so the MVP does not need a database.
 
-For available watches, the catalog uses the customer-facing normal and Black Friday prices recorded for each reference; the normal price is crossed out and the Black Friday price is emphasized. Purchase totals and other internal cost data are not displayed. Prices for other watches without an available row remain fictional local examples and must be replaced before publishing.
+The catalog displays normal prices only. Purchase totals and other internal cost data are not displayed. Prices for watches without an available row remain fictional local examples and must be replaced before publishing.
 
 This is a catalog, not a store with a cart or payment flow, and it should not promise real-time availability.
 

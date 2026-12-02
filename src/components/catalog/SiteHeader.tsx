@@ -22,11 +22,6 @@ function SiteHeader({ page, selectedWatchId, mobileFilters }: SiteHeaderProps) {
       current: page === 'catalog',
     },
     {
-      label: 'Black Friday',
-      href: `/blackfriday${detailHash}`,
-      current: page === 'blackfriday',
-    },
-    {
       label: 'Resistencia al agua',
       href: '/resistencia-al-agua',
       current: page === 'water-resistance',
@@ -102,9 +97,7 @@ function SiteHeader({ page, selectedWatchId, mobileFilters }: SiteHeaderProps) {
   function renderNavigation(className: string) {
     return (
       <nav className={className} aria-label="Secciones del sitio">
-        {navigationLinks
-          .filter((link) => link.label !== 'Black Friday')
-          .map((link) => (
+        {navigationLinks.map((link) => (
           <a
             key={link.href}
             href={link.href}
@@ -113,7 +106,7 @@ function SiteHeader({ page, selectedWatchId, mobileFilters }: SiteHeaderProps) {
           >
             {link.label}
           </a>
-          ))}
+        ))}
       </nav>
     )
   }
