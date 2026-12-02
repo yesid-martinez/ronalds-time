@@ -46,7 +46,7 @@ These local product images are references for the project:
 
 <p>
   <img src="src/assets/watches/20072.webp" alt="Invicta watch reference" width="160" />
-  <img src="src/assets/watches/TM-520003.webp" alt="TechnoMarine watch reference" width="160" />
+  <img src="src/assets/watches/TM-121154.webp" alt="TechnoMarine watch reference" width="160" />
 </p>
 
 For ideas on product presentation and collection layout, see:
