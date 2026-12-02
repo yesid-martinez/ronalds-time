@@ -34,7 +34,7 @@ npm run build
 
 ## First-release scope
 
-The catalog currently includes 13 men's watches from Invicta and TechnoMarine. Product data and images live in frontend files, so the MVP does not need a database.
+The catalog currently includes 13 men's watches from Invicta and TechnoMarine. The full inventory is kept locally in the ignored `docs/data.json`; regenerate the sanitized, versioned catalog with `npm run catalog:export` after changing it. The public export includes watch details and customer-facing prices, but excludes purchase costs, shipping, taxes, and promotional prices.
 
 The catalog displays normal prices only. Purchase totals and other internal cost data are not displayed. Prices for watches without an available row remain fictional local examples and must be replaced before publishing.
 
