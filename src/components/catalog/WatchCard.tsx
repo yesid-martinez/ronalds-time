@@ -7,21 +7,32 @@ interface WatchCardProps {
 }
 
 function WatchCard({ watch, priority = false }: WatchCardProps) {
+  const needsImageContainment = ['15252', '9211', '69707'].includes(
+    watch.reference,
+  )
+  const imageScale = watch.imageScale ?? 1
+
   return (
     <article className="watch-card">
       <a
         className="watch-card__link"
         href={`#reloj/${watch.id}`}
       >
-        <div className="watch-card__image-frame">
+        <div
+          className={`watch-card__image-frame${needsImageContainment ? ' watch-card__image-frame--contained' : ''}`}
+        >
           <img
-            className="watch-card__image"
+            className={`watch-card__image${needsImageContainment ? ' watch-image--centered' : ''}`}
             src={watch.images[0].src}
             alt={watch.images[0].alt}
-            style={{
-              width: `${(watch.imageScale ?? 1) * 100}%`,
-              height: `${(watch.imageScale ?? 1) * 100}%`,
-            }}
+            style={
+              needsImageContainment
+                ? { transform: `scale(${imageScale})` }
+                : {
+                    width: `${imageScale * 100}%`,
+                    height: `${imageScale * 100}%`,
+                  }
+            }
             loading={priority ? 'eager' : 'lazy'}
             fetchPriority={priority ? 'high' : 'auto'}
           />
