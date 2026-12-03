@@ -1,236 +1,237 @@
-import invicta20072 from '../assets/watches/20072.webp'
-import invicta20072Detail from '../assets/watches/20072-2.webp'
-import invicta20072Back from '../assets/watches/20072-3.webp'
-import invicta23423 from '../assets/watches/23423.webp'
-import invicta23423Detail from '../assets/watches/23423-2.webp'
-import invicta23423Back from '../assets/watches/23423-3.webp'
-import invicta25522 from '../assets/watches/25522.webp'
-import invicta25522Detail from '../assets/watches/25522-2.webp'
-import invicta25522Back from '../assets/watches/25522-3.webp'
-import invicta14330 from '../assets/watches/14330.webp'
-import invicta14330Detail from '../assets/watches/14330-2.webp'
-import invicta14330Back from '../assets/watches/14330-3.webp'
-import invicta14330Side from '../assets/watches/14330-4.webp'
-import invicta14330Extra from '../assets/watches/14330-5.webp'
-import invicta14330Final from '../assets/watches/14330-6.webp'
-import invicta29709 from '../assets/watches/29709.webp'
-import invicta29709Detail from '../assets/watches/29709-2.webp'
-import invicta29709Back from '../assets/watches/29709-3.webp'
-import invicta49021 from '../assets/watches/49021.webp'
-import invicta49021Detail from '../assets/watches/49021-2.webp'
-import invicta46037 from '../assets/watches/46037.webp'
-import invicta46037Detail from '../assets/watches/46037-2.webp'
-import invicta69707 from '../assets/watches/69707.webp'
-import invicta69707Detail from '../assets/watches/69707-2.webp'
-import invicta48595 from '../assets/watches/48595.webp'
-import invicta48595Detail from '../assets/watches/48595-2.webp'
-import invicta48595Back from '../assets/watches/48595-3.webp'
-import invicta48598 from '../assets/watches/48598.webp'
-import invicta48598Detail from '../assets/watches/48598-2.webp'
-import invicta48598Back from '../assets/watches/48598-3.webp'
-import technomarine121154 from '../assets/watches/TM-121154.webp'
-import technomarine121154Detail from '../assets/watches/TM-121154-2.webp'
-import technomarine121154Back from '../assets/watches/TM-121154-3.webp'
-import technomarine121154Extra from '../assets/watches/TM-121154-4.webp'
-import technomarine225115 from '../assets/watches/TM-225115.webp'
-import technomarine225115Detail from '../assets/watches/TM-225115-2.webp'
-import technomarine225126 from '../assets/watches/TM-225126.webp'
-import type { Watch, WatchPrice } from '../types/watch'
+import catalogData from '../../docs/data.json'
+import type {
+  Watch,
+  WatchBrand,
+  WatchPrice,
+  WatchSpecification,
+} from '../types/watch'
+
+interface CatalogWatch {
+  reference: string
+  name: string
+  normalPrice: number
+  specifications: Record<string, string>
+}
+
+const specificationLabels = {
+  movement: 'Movimiento',
+  waterResistance: 'Resistencia al agua',
+  diameter: 'Diámetro de caja',
+  caseMaterial: 'Caja',
+  strap: 'Correa / pulso',
+  rotatingBezel: 'Bisel giratorio',
+  chronograph: 'Cronógrafos',
+  calendar: 'Calendario',
+} satisfies Record<string, string>
+
+const specificationFields = Object.entries(specificationLabels).map(
+  ([key, label]) => ({ key, label }),
+)
+const allowedWatchKeys = new Set([
+  'reference',
+  'name',
+  'normalPrice',
+  'specifications',
+])
+const allowedSpecificationKeys = new Set(Object.keys(specificationLabels))
+const imageDisplayScales = new Map<string, number>([
+  ['14330-4.webp', 0.82],
+  ['14330-5.webp', 0.82],
+  ['20072-2.webp', 0.82],
+  ['23423-2.webp', 0.82],
+  ['25522-2.webp', 0.82],
+  ['29709-2.webp', 0.82],
+  ['49021-2.webp', 0.82],
+  ['69707-2.webp', 0.82],
+  ['48598-2.webp', 0.82],
+  ['48446-2.webp', 0.82],
+  ['8929OB-5.webp', 0.82],
+  ['8929OB-6.webp', 0.82],
+  ['TM-225115-2.webp', 0.82],
+  ['TM-121154-4.webp', 0.82],
+  ['9211-4.webp', 0.82],
+  ['15252-4.webp', 0.82],
+  ['15252-6.webp', 0.82],
+  ['9211-3.webp', 0.56],
+  ['15252-3.webp', 0.56],
+])
+const mainImageScales = new Map<string, number>([
+  ['15252', 0.78],
+  ['9211', 0.78],
+  ['69707', 0.78],
+])
+const watchImageUrls = import.meta.glob<string>(
+  [
+    '../assets/watches/14330*.webp',
+    '../assets/watches/20072*.webp',
+    '../assets/watches/23423*.webp',
+    '../assets/watches/25522*.webp',
+    '../assets/watches/29709*.webp',
+    '../assets/watches/49021*.webp',
+    '../assets/watches/46037*.webp',
+    '../assets/watches/69707*.webp',
+    '../assets/watches/48598*.webp',
+    '../assets/watches/48446*.webp',
+    '../assets/watches/48715*.webp',
+    '../assets/watches/8929OB*.webp',
+    '../assets/watches/9211*.webp',
+    '../assets/watches/15252*.webp',
+    '../assets/watches/TM-121154*.webp',
+    '../assets/watches/TM-225115*.webp',
+  ],
+  { eager: true, import: 'default', query: '?url' },
+)
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+function readCatalogWatches(value: unknown): CatalogWatch[] {
+  if (!Array.isArray(value)) {
+    throw new Error('docs/data.json must contain a watches array.')
+  }
+
+  const references = new Set<string>()
+  const watches = value.map((entry, index) => {
+    if (!isRecord(entry)) {
+      throw new Error(`Invalid catalog record at index ${index}.`)
+    }
+
+    if (Object.keys(entry).some((key) => !allowedWatchKeys.has(key))) {
+      throw new Error(
+        `Catalog record ${index} contains fields outside the public catalog schema.`,
+      )
+    }
+
+    const { reference, name, normalPrice, specifications } = entry
+    if (
+      typeof reference !== 'string' ||
+      !reference.trim() ||
+      typeof name !== 'string' ||
+      !name.trim() ||
+      typeof normalPrice !== 'number' ||
+      !Number.isFinite(normalPrice) ||
+      normalPrice <= 0 ||
+      !isRecord(specifications)
+    ) {
+      throw new Error(`Invalid public catalog data at index ${index}.`)
+    }
+
+    if (references.has(reference)) {
+      throw new Error(`Duplicate catalog reference: ${reference}.`)
+    }
+    references.add(reference)
+
+    const publicSpecifications: Record<string, string> = {}
+    for (const [key, specification] of Object.entries(specifications)) {
+      if (
+        !allowedSpecificationKeys.has(key) ||
+        typeof specification !== 'string'
+      ) {
+        throw new Error(
+          `Invalid specification "${key}" for catalog reference ${reference}.`,
+        )
+      }
+      if (specification.trim()) publicSpecifications[key] = specification
+    }
+
+    return { reference, name, normalPrice, specifications: publicSpecifications }
+  })
+
+  return watches
+}
+
+function getBrand(reference: string): WatchBrand {
+  return reference.startsWith('TM-') ? 'TechnoMarine' : 'Invicta'
+}
+
+function getCollection(name: string): string {
+  const model = name.replace(/^TechnoMarine\s+/, '')
+  const collections = [
+    { prefix: 'Gran Diver Ocean Voyage', name: 'Ocean Voyage' },
+    { prefix: 'Pro Diver', name: 'Pro Diver' },
+    { prefix: 'S1 Rally', name: 'S1 Rally' },
+    { prefix: 'Speedway', name: 'Speedway' },
+    { prefix: 'Specialty', name: 'Specialty' },
+    { prefix: 'Bolt', name: 'Bolt' },
+    { prefix: 'Racing', name: 'Racing' },
+    { prefix: 'Cruise', name: 'Cruise' },
+    { prefix: 'Aqua Quadrant', name: 'Aqua Quadrant' },
+  ]
+
+  return (
+    collections.find(({ prefix }) => model.startsWith(prefix))?.name ?? model
+  )
+}
+
+function getImageIndex(filename: string, reference: string): number | null {
+  if (filename === `${reference}.webp`) return 0
+
+  const numberedPrefix = `${reference}-`
+  if (!filename.startsWith(numberedPrefix) || !filename.endsWith('.webp')) {
+    return null
+  }
+
+  const number = filename.slice(numberedPrefix.length, -'.webp'.length)
+  return /^\d+$/.test(number) ? Number(number) : null
+}
+
+function getWatchImages(brand: WatchBrand, reference: string) {
+  const images = Object.entries(watchImageUrls)
+    .flatMap(([path, src]) => {
+      const filename = path.slice(path.lastIndexOf('/') + 1)
+      const index = getImageIndex(filename, reference)
+      return index === null ? [] : [{ src, index, filename }]
+    })
+    .sort((first, second) => first.index - second.index)
+
+  if (images.length === 0 || images[0].index !== 0) {
+    throw new Error(`Missing cover image for catalog reference ${reference}.`)
+  }
+
+  return images.map(({ src, index, filename }) => ({
+    src,
+    displayScale: imageDisplayScales.get(filename),
+    alt:
+      index === 0
+        ? `Reloj ${brand} referencia ${reference}`
+        : `Vista ${index - 1} del reloj ${brand} referencia ${reference}`,
+  }))
+}
 
 function watchPrice(regular: number): WatchPrice {
   return { regular }
 }
 
-function watchImages(
-  brand: string,
-  reference: string,
-  images: string[],
-  displayScales: Partial<Record<number, number>> = {},
-) {
-  return images.map((src, index) => ({
-    src,
-    displayScale: displayScales[index],
-    alt:
-      index === 0
-        ? `Reloj ${brand} referencia ${reference}`
-        : `Vista ${index + 1} del reloj ${brand} referencia ${reference}`,
-  }))
+function getSpecifications(
+  specifications: Record<string, string>,
+): WatchSpecification[] {
+  return specificationFields.flatMap(({ key, label }) => {
+    const value = specifications[key]
+    return value ? [{ label, value }] : []
+  })
 }
 
-export const watches: Watch[] = [
-  {
-    id: 'invicta-14330',
-    brand: 'Invicta',
-    reference: '14330',
-    name: 'Specialty Triple Pulsera Cuero',
-    collection: 'Specialty',
-    images: watchImages('Invicta', '14330', [
-      invicta14330,
-      invicta14330Detail,
-      invicta14330Back,
-      invicta14330Side,
-      invicta14330Extra,
-      invicta14330Final,
-    ]),
-    price: watchPrice(380_000),
-    imageScale: 0.78,
+export const watches: Watch[] = readCatalogWatches(catalogData.watches).map(
+  (catalogWatch) => {
+    const brand = getBrand(catalogWatch.reference)
+    const name =
+      brand === 'TechnoMarine'
+        ? catalogWatch.name.replace(/^TechnoMarine\s+/, '')
+        : catalogWatch.name
+
+    return {
+      id: `${brand.toLowerCase()}-${catalogWatch.reference.toLowerCase()}`,
+      brand,
+      reference: catalogWatch.reference,
+      name,
+      collection: getCollection(catalogWatch.name),
+      images: getWatchImages(brand, catalogWatch.reference),
+      price: watchPrice(catalogWatch.normalPrice),
+      ...(brand === 'Invicta'
+        ? { imageScale: mainImageScales.get(catalogWatch.reference) ?? 0.78 }
+        : {}),
+      specifications: getSpecifications(catalogWatch.specifications),
+    }
   },
-  {
-    id: 'invicta-20072',
-    brand: 'Invicta',
-    reference: '20072',
-    name: 'Speedway',
-    collection: 'Speedway',
-    images: watchImages('Invicta', '20072', [
-      invicta20072,
-      invicta20072Detail,
-      invicta20072Back,
-    ]),
-    price: watchPrice(420_000),
-    imageScale: 0.78,
-  },
-  {
-    id: 'invicta-23423',
-    brand: 'Invicta',
-    reference: '23423',
-    name: 'Pro Diver',
-    collection: 'Pro Diver',
-    images: watchImages('Invicta', '23423', [
-      invicta23423,
-      invicta23423Detail,
-      invicta23423Back,
-    ]),
-    price: watchPrice(430_000),
-    imageScale: 0.78,
-  },
-  {
-    id: 'invicta-25522',
-    brand: 'Invicta',
-    reference: '25522',
-    name: 'Bolt',
-    collection: 'Bolt',
-    images: watchImages('Invicta', '25522', [
-      invicta25522,
-      invicta25522Detail,
-      invicta25522Back,
-    ]),
-    price: watchPrice(450_000),
-    imageScale: 0.78,
-  },
-  {
-    id: 'invicta-29709',
-    brand: 'Invicta',
-    reference: '29709',
-    name: 'S1 Rally Dualshift',
-    collection: 'S1 Rally',
-    images: watchImages('Invicta', '29709', [
-      invicta29709,
-      invicta29709Detail,
-      invicta29709Back,
-    ]),
-    price: watchPrice(600_000),
-    imageScale: 0.78,
-  },
-  {
-    id: 'invicta-49021',
-    brand: 'Invicta',
-    reference: '49021',
-    name: 'S1 Rally',
-    collection: 'S1 Rally',
-    images: watchImages('Invicta', '49021', [
-      invicta49021,
-      invicta49021Detail,
-    ]),
-    price: watchPrice(700_000),
-    imageScale: 0.78,
-  },
-  {
-    id: 'invicta-46037',
-    brand: 'Invicta',
-    reference: '46037',
-    name: 'Bolt',
-    collection: 'Bolt',
-    images: watchImages('Invicta', '46037', [
-      invicta46037,
-      invicta46037Detail,
-    ], { 1: 0.78 }),
-    price: watchPrice(450_000),
-    imageScale: 0.78,
-  },
-  {
-    id: 'invicta-69707',
-    brand: 'Invicta',
-    reference: '69707',
-    name: 'Racing',
-    collection: 'Racing',
-    images: watchImages('Invicta', '69707', [
-      invicta69707,
-      invicta69707Detail,
-    ]),
-    price: watchPrice(320_000),
-    imageScale: 0.78,
-  },
-  {
-    id: 'invicta-48595',
-    brand: 'Invicta',
-    reference: '48595',
-    name: 'Gran Diver Ocean Voyage Coke',
-    collection: 'Ocean Voyage',
-    images: watchImages('Invicta', '48595', [
-      invicta48595,
-      invicta48595Detail,
-      invicta48595Back,
-    ]),
-    price: watchPrice(420_000),
-    imageScale: 0.78,
-  },
-  {
-    id: 'invicta-48598',
-    brand: 'Invicta',
-    reference: '48598',
-    name: 'Gran Diver Ocean Voyage Champagne',
-    collection: 'Ocean Voyage',
-    images: watchImages('Invicta', '48598', [
-      invicta48598,
-      invicta48598Detail,
-      invicta48598Back,
-    ]),
-    price: watchPrice(420_000),
-    imageScale: 0.78,
-  },
-  {
-    id: 'technomarine-tm-121154',
-    brand: 'TechnoMarine',
-    reference: 'TM-121154',
-    name: 'Cruise',
-    collection: 'Cruise',
-    images: watchImages('TechnoMarine', 'TM-121154', [
-      technomarine121154,
-      technomarine121154Detail,
-      technomarine121154Back,
-      technomarine121154Extra,
-    ]),
-    price: watchPrice(520_000),
-  },
-  {
-    id: 'technomarine-tm-225115',
-    brand: 'TechnoMarine',
-    reference: 'TM-225115',
-    name: 'Aqua Quadrant',
-    collection: 'Aqua Quadrant',
-    images: watchImages('TechnoMarine', 'TM-225115', [
-      technomarine225115,
-      technomarine225115Detail,
-    ]),
-    price: watchPrice(550_000),
-  },
-  {
-    id: 'technomarine-tm-225126',
-    brand: 'TechnoMarine',
-    reference: 'TM-225126',
-    name: 'Manta Ray',
-    collection: 'Manta Ray',
-    images: watchImages('TechnoMarine', 'TM-225126', [technomarine225126]),
-    price: watchPrice(450_000),
-  },
-]
+)
