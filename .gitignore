@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 docs/
+!docs/
+docs/*
+!docs/data.json
+.codex/
 
 # Editor directories and files
 .vscode/*
@@ -23,3 +27,5 @@ docs/
 *.njsproj
 *.sln
 *.sw?
+.vercel
+.env*

@@ -2,7 +2,7 @@
 
 A digital watch catalog designed to make it easy to browse, compare, and discover products. The first release will focus on men's watches from **Invicta** and **TechnoMarine**.
 
-> **Project status:** the catalog includes 13 watches, collection/model/reference search, brand and collection filters, and individual watch pages with related recommendations.
+> **Project status:** the catalog includes 16 available watches, collection/model/reference search, brand and collection filters, and individual watch pages with related recommendations.
 
 ## What we're building
 
@@ -34,9 +34,9 @@ npm run build
 
 ## First-release scope
 
-The catalog currently includes 13 men's watches from Invicta and TechnoMarine. The full inventory is kept locally in the ignored `docs/data.json`; regenerate the sanitized, versioned catalog with `npm run catalog:export` after changing it. The public export includes watch details and customer-facing prices, but excludes purchase costs, shipping, taxes, and promotional prices.
+The catalog currently includes 16 available watches from Invicta and TechnoMarine. `docs/data.json` is the source of truth for each watch's name, reference, normal price, and confirmed specifications. Product images live in `src/assets/watches/` and are matched by reference; the MVP does not need a database.
 
-The catalog displays normal prices only. Purchase totals and other internal cost data are not displayed. Prices for watches without an available row remain fictional local examples and must be replaced before publishing.
+The catalog displays normal prices only. Purchase totals and other internal cost data are not part of the catalog data.
 
 This is a catalog, not a store with a cart or payment flow, and it should not promise real-time availability.
 

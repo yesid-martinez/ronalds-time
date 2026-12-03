@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-03T03:19:23.303Z",
+  "watches": [
+    {
+      "reference": "14330",
+      "name": "Specialty Triple Pulsera Cuero",
+      "normalPrice": 380000,
+      "specifications": {}
+    },
+    {
+      "reference": "20072",
+      "name": "Speedway Gained Momentum",
+      "normalPrice": 420000,
+      "specifications": {}
+    },
+    {
+      "reference": "23423",
+      "name": "Pro Diver",
+      "normalPrice": 430000,
+      "specifications": {}
+    },
+    {
+      "reference": "25522",
+      "name": "Bolt",
+      "normalPrice": 450000,
+      "specifications": {}
+    },
+    {
+      "reference": "29709",
+      "name": "S1 Rally Dualshift",
+      "normalPrice": 600000,
+      "specifications": {}
+    },
+    {
+      "reference": "49021",
+      "name": "S1 Rally",
+      "normalPrice": 700000,
+      "specifications": {}
+    },
+    {
+      "reference": "46037",
+      "name": "Bolt",
+      "normalPrice": 450000,
+      "specifications": {}
+    },
+    {
+      "reference": "69707",
+      "name": "Racing",
+      "normalPrice": 320000,
+      "specifications": {}
+    },
+    {
+      "reference": "48598",
+      "name": "Gran Diver Ocean Voyage Champagne",
+      "normalPrice": 420000,
+      "specifications": {}
+    },
+    {
+      "reference": "48446",
+      "name": "Racing",
+      "normalPrice": 360000,
+      "specifications": {}
+    },
+    {
+      "reference": "48715",
+      "name": "Racing",
+      "normalPrice": 400000,
+      "specifications": {}
+    },
+    {
+      "reference": "8929OB",
+      "name": "Pro Diver Automático",
+      "normalPrice": 360000,
+      "specifications": {
+        "movement": "Automático",
+        "waterResistance": "200 metros",
+        "diameter": "40",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Acero inoxidable",
+        "rotatingBezel": "Sí",
+        "chronograph": "No",
+        "calendar": "Sí"
+      }
+    },
+    {
+      "reference": "9211",
+      "name": "Speedway",
+      "normalPrice": 350000,
+      "specifications": {
+        "movement": "Cuarzo",
+        "waterResistance": "200 metros",
+        "diameter": "39.5",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Acero inoxidable",
+        "rotatingBezel": "No",
+        "chronograph": "Sí",
+        "calendar": "Sí"
+      }
+    },
+    {
+      "reference": "15252",
+      "name": "Pro Diver Dama",
+      "normalPrice": 350000,
+      "specifications": {
+        "movement": "Cuarzo",
+        "waterResistance": "100 metros",
+        "diameter": "38",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Acero inoxidable",
+        "rotatingBezel": "No",
+        "chronograph": "No",
+        "calendar": "Sí"
+      }
+    },
+    {
+      "reference": "TM-121154",
+      "name": "TechnoMarine Cruise",
+      "normalPrice": 520000,
+      "specifications": {}
+    },
+    {
+      "reference": "TM-225115",
+      "name": "TechnoMarine Aqua Quadrant",
+      "normalPrice": 550000,
+      "specifications": {}
+    }
+  ]
+}
