@@ -10,6 +10,8 @@ import SiteFooter from './components/catalog/SiteFooter'
 import SiteHeader from './components/catalog/SiteHeader'
 import WaterResistanceGuide from './pages/WaterResistanceGuide'
 import OpinionsPage from './pages/OpinionsPage'
+import HomePage from './pages/HomePage'
+import AboutPage from './pages/AboutPage'
 import { getWatches } from './data/catalog'
 
 const catalogWatches = getWatches()
@@ -22,12 +24,24 @@ function getWatchIdFromHash(hash: string) {
 function getSitePage(pathname: string): SitePage {
   const path = pathname.replace(/\/+$/, '') || '/'
 
+  if (path === '/') {
+    return 'home'
+  }
+
+  if (path === '/catalogo') {
+    return 'catalog'
+  }
+
   if (path === '/resistencia-al-agua') {
     return 'water-resistance'
   }
 
   if (path === '/opiniones') {
     return 'opinions'
+  }
+
+  if (path === '/quienes-somos') {
+    return 'about'
   }
 
   return 'catalog'
@@ -112,6 +126,66 @@ function App() {
     (watch) => watch.id === selectedWatchId,
   )
 
+  useEffect(() => {
+    const metadata = {
+      home: {
+        title: "Relojes originales Invicta y TechnoMarine | Ronald's Time",
+        description:
+          'Encuentra relojes Invicta y TechnoMarine originales e importados en Colombia. Explora modelos, precios y especificaciones con atención directa.',
+      },
+      catalog: {
+        title: "Catálogo de relojes Invicta y TechnoMarine | Ronald's Time",
+        description:
+          'Explora relojes Invicta y TechnoMarine disponibles. Consulta modelos, precios y especificaciones con atención directa por WhatsApp.',
+      },
+      'water-resistance': {
+        title: "Guía de resistencia al agua para relojes | Ronald's Time",
+        description:
+          'Aprende qué significan los valores BAR, ATM y metros y cómo cuidar la resistencia al agua de tu reloj.',
+      },
+      opinions: {
+        title: "Redes y opiniones | Ronald's Time",
+        description:
+          'Conoce los canales oficiales de Ronald’s Time, nuevas referencias y transmisiones en vivo.',
+      },
+      about: {
+        title: "Quiénes somos | Ronald's Time",
+        description:
+          'Conoce Ronald’s Time, relojería de Invicta y TechnoMarine en Bogotá desde 2025.',
+      },
+    } satisfies Record<SitePage, { title: string; description: string }>
+    const watchTitle = selectedWatch
+      ? `${selectedWatch.name ?? selectedWatch.reference} ${selectedWatch.reference} | Ronald's Time`
+      : undefined
+    const title = watchTitle ?? metadata[page].title
+    const description = selectedWatch
+      ? `Consulta el reloj ${selectedWatch.name ?? selectedWatch.reference} referencia ${selectedWatch.reference}, sus fotos, precio y especificaciones en Ronald's Time.`
+      : metadata[page].description
+
+    document.title = title
+    const descriptionTag = document.querySelector<HTMLMetaElement>(
+      'meta[name="description"]',
+    )
+    if (descriptionTag) descriptionTag.content = description
+
+    const openGraphTitle = document.querySelector<HTMLMetaElement>(
+      'meta[property="og:title"]',
+    )
+    const openGraphDescription = document.querySelector<HTMLMetaElement>(
+      'meta[property="og:description"]',
+    )
+    const twitterTitle = document.querySelector<HTMLMetaElement>(
+      'meta[name="twitter:title"]',
+    )
+    const twitterDescription = document.querySelector<HTMLMetaElement>(
+      'meta[name="twitter:description"]',
+    )
+    if (openGraphTitle) openGraphTitle.content = title
+    if (openGraphDescription) openGraphDescription.content = description
+    if (twitterTitle) twitterTitle.content = title
+    if (twitterDescription) twitterDescription.content = description
+  }, [page, selectedWatch])
+
   const visibleWatches = catalogWatches.filter((watch) => {
     const matchesQuery =
       normalizedQuery.length === 0 ||
@@ -160,6 +234,26 @@ function App() {
       <div className="site-shell">
         <SiteHeader page={page} />
         <OpinionsPage />
+        <SiteFooter />
+      </div>
+    )
+  }
+
+  if (page === 'about') {
+    return (
+      <div className="site-shell">
+        <SiteHeader page={page} />
+        <AboutPage />
+        <SiteFooter />
+      </div>
+    )
+  }
+
+  if (page === 'home') {
+    return (
+      <div className="site-shell">
+        <SiteHeader page={page} />
+        <HomePage />
         <SiteFooter />
       </div>
     )
