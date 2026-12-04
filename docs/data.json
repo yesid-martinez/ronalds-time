@@ -1,36 +1,76 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T03:19:23.303Z",
+  "updatedAt": "2026-12-04T21:45:07.924Z",
   "watches": [
     {
       "reference": "14330",
       "name": "Specialty Triple Pulsera Cuero",
       "normalPrice": 380000,
-      "specifications": {}
+      "specifications": {
+        "movement": "Cuarzo",
+        "waterResistance": "30 metros",
+        "diameter": "43 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Cuero",
+        "rotatingBezel": "No",
+        "chronograph": "Sí",
+        "calendar": "Sí"
+      }
     },
     {
       "reference": "20072",
       "name": "Speedway Gained Momentum",
       "normalPrice": 420000,
-      "specifications": {}
+      "specifications": {
+        "movement": "Cuarzo suizo",
+        "waterResistance": "50 metros",
+        "diameter": "51 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Silicona de alta resistencia",
+        "rotatingBezel": "No",
+        "chronograph": "Sí",
+        "calendar": "Sí"
+      }
     },
     {
       "reference": "23423",
       "name": "Pro Diver",
       "normalPrice": 430000,
-      "specifications": {}
+      "specifications": {
+        "movement": "Cuarzo",
+        "waterResistance": "100 metros",
+        "diameter": "50 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Silicona de alta resistencia y acero inoxidable",
+        "rotatingBezel": "Sí",
+        "chronograph": "Sí",
+        "calendar": "No"
+      }
     },
     {
       "reference": "25522",
       "name": "Bolt",
       "normalPrice": 450000,
-      "specifications": {}
+      "specifications": {
+        "movement": "Cuarzo",
+        "waterResistance": "100 metros",
+        "diameter": "52 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Acero inoxidable",
+        "rotatingBezel": "No",
+        "chronograph": "Sí",
+        "calendar": "No"
+      }
     },
     {
       "reference": "29709",
       "name": "S1 Rally Dualshift",
       "normalPrice": 600000,
-      "specifications": {}
+      "specifications": {
+        "movement": "Cuarzo",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Silicona de alta resistencia"
+      }
     },
     {
       "reference": "49021",
@@ -75,7 +115,7 @@
       "specifications": {
         "movement": "Automático",
         "waterResistance": "200 metros",
-        "diameter": "40",
+        "diameter": "40 milímetros",
         "caseMaterial": "Acero inoxidable",
         "strap": "Acero inoxidable",
         "rotatingBezel": "Sí",
@@ -90,7 +130,7 @@
       "specifications": {
         "movement": "Cuarzo",
         "waterResistance": "200 metros",
-        "diameter": "39.5",
+        "diameter": "39.5 milímetros",
         "caseMaterial": "Acero inoxidable",
         "strap": "Acero inoxidable",
         "rotatingBezel": "No",
@@ -105,12 +145,57 @@
       "specifications": {
         "movement": "Cuarzo",
         "waterResistance": "100 metros",
-        "diameter": "38",
+        "diameter": "38 milímetros",
         "caseMaterial": "Acero inoxidable",
         "strap": "Acero inoxidable",
         "rotatingBezel": "No",
         "chronograph": "No",
         "calendar": "Sí"
+      }
+    },
+    {
+      "reference": "70101",
+      "name": "Celestial Deep Space Jupiter",
+      "normalPrice": 950000,
+      "specifications": {
+        "movement": "Automático",
+        "waterResistance": "50 metros",
+        "diameter": "46 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Silicona de alta resistencia",
+        "rotatingBezel": "No",
+        "chronograph": "No",
+        "calendar": "No"
+      }
+    },
+    {
+      "reference": "50739",
+      "name": "Reserve Deadpool",
+      "normalPrice": 1100000,
+      "specifications": {
+        "movement": "Cuarzo Suizo",
+        "waterResistance": "200 metros",
+        "diameter": "53 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Silicona de alta resistencia y acero inoxidable",
+        "rotatingBezel": "No",
+        "chronograph": "Sí",
+        "calendar": "Sí"
+      }
+    },
+    {
+      "reference": "70571",
+      "name": "S1 Rally Jailbreak",
+      "normalPrice": 650000,
+      "specifications": {
+        "movement": "Automático",
+        "waterResistance": "50 metros",
+        "diameter": "48 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Silicona de alta resistencia",
+        "rotatingBezel": "No",
+        "chronograph": "No",
+        "calendar": "No"
       }
     },
     {
