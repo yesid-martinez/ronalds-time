@@ -8,7 +8,8 @@ interface WatchPriceProps {
 const priceFormatter = new Intl.NumberFormat('es-CO', {
   style: 'currency',
   currency: 'COP',
-  maximumFractionDigits: 2,
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 0,
 })
 
 function formatWatchPrice(amount: number) {
