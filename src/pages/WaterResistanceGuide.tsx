@@ -187,7 +187,6 @@ function WaterResistanceGuide() {
 
       <article>
         <header className="water-guide__hero">
-          <p className="water-guide__eyebrow">Guía práctica</p>
           <h1>¿Qué significa la resistencia al agua de un reloj?</h1>
           <p>
             La resistencia al agua indica cuánta presión puede soportar un
@@ -224,7 +223,6 @@ function WaterResistanceGuide() {
           className="water-guide__section water-guide__levels"
           aria-labelledby="water-levels-title"
         >
-          <p className="water-guide__eyebrow">Guía de niveles</p>
           <h2 id="water-levels-title">¿Qué actividades puedes realizar?</h2>
           <p>
             Usa estas indicaciones como orientación general. El diseño del
@@ -258,7 +256,6 @@ function WaterResistanceGuide() {
           className="water-guide__section water-guide__care"
           aria-labelledby="water-care-title"
         >
-          <p className="water-guide__eyebrow">Cuida tu reloj</p>
           <h2 id="water-care-title">Antes de acercarlo al agua</h2>
           <ul>
             <li>

@@ -25,15 +25,6 @@
   padding-bottom: 0;
 }
 
-.water-guide__eyebrow {
-  margin: 0 0 0.6rem;
-  color: var(--rt-gold-deep);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 .water-guide__hero h1 {
   max-width: 18ch;
   margin: 0;
@@ -103,8 +94,7 @@
 
 .water-guide__notice {
   padding: 1rem 1.1rem;
-  border-left: 4px solid var(--rt-yellow);
-  background: #fff8df;
+  background: #f1eee5;
   color: var(--rt-text);
   line-height: 1.6;
 }
@@ -141,8 +131,7 @@
   min-width: 0;
   padding: 1.1rem;
   border: 1px solid var(--rt-line);
-  border-left: 3px solid var(--rt-gold);
-  border-radius: 2px;
+  border-radius: 0;
   background: var(--rt-white);
 }
 
@@ -184,17 +173,12 @@
 
 .water-guide__level-guidance > div {
   min-width: 0;
-  padding: 0.85rem;
-  border-radius: 2px;
-  background: var(--rt-paper);
+  padding: 0.65rem 0 0;
+  border-top: 1px solid var(--rt-line);
 }
 
 .water-guide__level-guidance > div:first-child {
-  background: #fff8df;
-}
-
-.water-guide__level-guidance > div:last-child {
-  background: #f1eee5;
+  border-top-color: var(--rt-gold);
 }
 
 .water-guide__level h4 {
@@ -217,9 +201,8 @@
 
 .water-guide__features {
   margin-top: 0.9rem;
-  padding: 0.85rem;
-  border: 1px solid var(--rt-line);
-  border-radius: 2px;
+  padding: 0.85rem 0 0;
+  border-top: 1px solid var(--rt-line);
 }
 
 .water-guide__features ul {
