@@ -1,7 +1,7 @@
 :root {
   --rt-ink: #11100d;
   --rt-ink-raised: #201e18;
-  --rt-yellow: #f3c51b;
+  --rt-yellow: #c4a15a;
   --rt-gold: #c4a15a;
   --rt-gold-deep: #80621f;
   --rt-paper: #f5f2e9;
@@ -12,6 +12,7 @@
   font-family: 'DM Sans', sans-serif;
   color: var(--rt-text);
   background: var(--rt-ink);
+  caret-color: var(--rt-gold-deep);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-text-size-adjust: 100%;
@@ -30,6 +31,8 @@ html {
   min-width: 320px;
   min-height: 100%;
   background: var(--rt-ink);
+  scroll-behavior: smooth;
+  scroll-padding-top: 1.5rem;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -73,6 +76,30 @@ img {
   max-width: 100%;
 }
 
+::selection {
+  background: var(--rt-yellow);
+  color: var(--rt-ink);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--rt-paper);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid var(--rt-paper);
+  background: var(--rt-gold);
+}
+
+input,
+textarea {
+  caret-color: var(--rt-gold-deep);
+}
+
 button,
 input,
 select {
@@ -82,4 +109,10 @@ select {
 :focus-visible {
   outline: 3px solid var(--rt-gold-deep);
   outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

@@ -17,9 +17,19 @@ function SiteHeader({ page, selectedWatchId, mobileFilters }: SiteHeaderProps) {
   const detailHash = selectedWatchId ? `#reloj/${selectedWatchId}` : ''
   const navigationLinks = [
     {
+      label: 'Inicio',
+      href: '/',
+      current: page === 'home',
+    },
+    {
       label: 'Catálogo',
       href: `/catalogo${detailHash}`,
       current: page === 'catalog',
+    },
+    {
+      label: 'Garantía',
+      href: '/#preguntas',
+      current: false,
     },
     {
       label: 'Resistencia al agua',
@@ -113,7 +123,7 @@ function SiteHeader({ page, selectedWatchId, mobileFilters }: SiteHeaderProps) {
 
   return (
     <header className="brand-header">
-      <a className="brand-header__home" href="/catalogo" aria-label="Ronald's Time">
+      <a className="brand-header__home" href="/" aria-label="Ronald's Time">
         <img
           className="brand-header__logo"
           src={brandLogo}
@@ -151,7 +161,7 @@ function SiteHeader({ page, selectedWatchId, mobileFilters }: SiteHeaderProps) {
       >
         <div className="brand-header__overlay-inner">
           <div className="brand-header__overlay-header">
-            <a href="/catalogo" aria-label="Ronald's Time">
+            <a href="/" aria-label="Ronald's Time">
               <img src={brandLogo} alt="Ronald's Time" />
             </a>
             <button

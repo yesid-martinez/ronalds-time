@@ -1,56 +1,37 @@
 import { getWhatsAppHref } from './whatsapp'
-
-const assurances = [
-  'Somos importadores directos',
-  'Compras seguras',
-  'Envíos a nivel nacional',
-  'Garantía en todas tus compras',
-]
-
-const upcomingSections = [
-  'Preguntas frecuentes',
-  'Términos y condiciones',
-  'Garantía',
-]
+import SocialLinks from '../SocialLinks'
+import PaymentMethods from '../PaymentMethods'
 
 function SiteFooter() {
   const contactHref = getWhatsAppHref(
     'Hola, quiero más información sobre Ronald’s Time.',
   )
-  const paymentHref = getWhatsAppHref(
-    'Hola, quisiera conocer los medios de pago disponibles.',
-  )
 
   return (
     <footer className="site-footer">
       <div className="site-footer__inner">
-        <section
-          className="site-footer__assurances"
-          aria-label="Beneficios de Ronald’s Time"
-        >
-          {assurances.map((assurance) => (
-            <p className="site-footer__assurance" key={assurance}>
-              <span aria-hidden="true">✓</span>
-              {assurance}
-            </p>
-          ))}
-        </section>
-
         <div className="site-footer__sections">
           <section className="site-footer__section">
-            <h2>Información</h2>
-            <ul className="site-footer__upcoming">
-              {upcomingSections.map((section) => (
-                <li key={section}>
-                  <span>{section}</span>
-                  <small>Próximamente</small>
-                </li>
-              ))}
-            </ul>
+            <h2>Ronald’s Time</h2>
+            <p>Relojería de Invicta y TechnoMarine en Bogotá.</p>
+            <SocialLinks className="social-links--footer" />
           </section>
 
           <section className="site-footer__section">
-            <h2>Contáctanos</h2>
+            <h2>Explora</h2>
+            <nav className="site-footer__links" aria-label="Enlaces del sitio">
+              <a href="/">Inicio</a>
+              <a href="/catalogo">Catálogo</a>
+              <a href="/#preguntas">Garantía y preguntas frecuentes</a>
+              <a href="/resistencia-al-agua">Resistencia al agua</a>
+              <a href="/opiniones">Opiniones</a>
+              <a href="/quienes-somos">Quiénes somos</a>
+            </nav>
+          </section>
+
+          <section className="site-footer__section">
+            <h2>Atención y pagos</h2>
+            <PaymentMethods className="payment-methods--footer" />
             <a
               className="site-footer__contact"
               href={contactHref}
@@ -59,34 +40,12 @@ function SiteFooter() {
             >
               Escríbenos por WhatsApp
             </a>
-            <h3>Redes sociales</h3>
-            <p>Muy pronto compartiremos nuestros perfiles oficiales.</p>
-          </section>
-
-          <section className="site-footer__section">
-            <h2>Medios de pago</h2>
-            <p>
-              Consulta las opciones disponibles al contactarnos. Te
-              confirmaremos los medios vigentes antes de tu compra.
-            </p>
-            <a
-              className="site-footer__contact"
-              href={paymentHref}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Consultar medios disponibles
-            </a>
           </section>
         </div>
 
         <div className="site-footer__bottom">
           <span>© {new Date().getFullYear()} Ronald’s Time</span>
-          <nav aria-label="Enlaces del pie de página">
-            <a href="/catalogo">Catálogo</a>
-            <a href="/resistencia-al-agua">Resistencia al agua</a>
-            <a href="/opiniones">Opiniones</a>
-          </nav>
+          <span>Bogotá, Colombia</span>
         </div>
       </div>
     </footer>
