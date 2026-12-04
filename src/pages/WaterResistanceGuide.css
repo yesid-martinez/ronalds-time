@@ -347,3 +347,67 @@
     padding: 1.6rem;
   }
 }
+
+/* Refresh to match the home-page rhythm */
+
+.water-guide {
+  width: min(100% - 2rem, 1040px);
+  padding: clamp(1.5rem, 4vw, 2.5rem) 0 clamp(4rem, 8vw, 5rem);
+}
+
+.water-guide__hero h1 {
+  max-width: 20ch;
+  font-size: clamp(2.8rem, 6vw, 4.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+.water-guide__section {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.water-guide__section h2 {
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+}
+
+.water-guide__equivalences {
+  gap: 1rem;
+}
+
+.water-guide__equivalences li {
+  padding: 1rem;
+  border: 0;
+  border-top: 2px solid var(--rt-gold);
+  border-radius: 0;
+  background: var(--rt-white);
+}
+
+.water-guide__level {
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  border: 0;
+  border-top: 2px solid var(--rt-gold);
+  border-radius: 0;
+  background: var(--rt-white);
+}
+
+.water-guide__notice {
+  border-left: 3px solid var(--rt-gold);
+}
+
+.water-guide__care {
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  border: 0;
+  border-top: 2px solid var(--rt-gold);
+  border-radius: 0;
+}
+
+.water-guide__closing {
+  color: var(--rt-gold-deep);
+}
+
+@media (min-width: 760px) {
+  .water-guide {
+    width: min(100% - 3rem, 1040px);
+    padding-top: clamp(2rem, 4vw, 3rem);
+  }
+}

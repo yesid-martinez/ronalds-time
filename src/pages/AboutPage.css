@@ -83,3 +83,13 @@
     gap: 0;
   }
 }
+
+/* Refresh spacing and accents to match the home page */
+
+.about-page {
+  padding-bottom: clamp(4rem, 8vw, 5rem);
+}
+
+.about-page__facts {
+  border-top: 2px solid var(--rt-gold);
+}

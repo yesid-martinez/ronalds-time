@@ -74,7 +74,7 @@
   width: 36px;
   height: 25px;
   place-items: center;
-  border: 1px solid rgb(196 161 90 / 50%);
+  border: 1px solid rgb(196 161 84 / 50%);
   background: var(--rt-ink-raised);
   color: var(--rt-gold);
   font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
@@ -196,7 +196,7 @@
   align-items: center;
   justify-content: space-between;
   padding-bottom: 0.8rem;
-  border-bottom: 1px solid rgb(196 161 90 / 48%);
+  border-bottom: 1px solid rgb(196 161 84 / 48%);
 }
 
 .brand-header__overlay-header img {
@@ -247,7 +247,7 @@
 
 .brand-header__overlay-nav {
   display: grid;
-  border-top: 1px solid rgb(196 161 90 / 35%);
+  border-top: 1px solid rgb(196 161 84 / 35%);
 }
 
 .brand-header__overlay-nav a {
@@ -255,7 +255,7 @@
   min-height: 64px;
   align-items: center;
   padding: 0.55rem 0.15rem;
-  border-bottom: 1px solid rgb(196 161 90 / 35%);
+  border-bottom: 1px solid rgb(196 161 84 / 35%);
   color: var(--rt-white);
   font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-size: clamp(1.8rem, 7vw, 2.65rem);
@@ -428,7 +428,7 @@
 .watch-card {
   min-width: 0;
   border: 1px solid var(--rt-line);
-  background: var(--rt-white);
+  background: var(--rt-white-pure);
 }
 
 .watch-card__link {
@@ -444,7 +444,7 @@
   place-items: center;
   overflow: hidden;
   border-bottom: 1px solid var(--rt-line);
-  background: var(--rt-white);
+  background: var(--rt-white-pure);
 }
 
 .watch-card__image-frame--contained {
@@ -600,7 +600,7 @@
   place-items: center;
   overflow: hidden;
   border: 1px solid var(--rt-line);
-  background: var(--rt-white);
+  background: var(--rt-white-pure);
 }
 
 .watch-detail__main-image--contained {
@@ -646,7 +646,7 @@
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--rt-line);
-  background: var(--rt-white);
+  background: var(--rt-white-pure);
   cursor: pointer;
   touch-action: manipulation;
 }
@@ -1189,7 +1189,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.8rem 1rem;
   padding-bottom: 1.5rem;
-  border-bottom: 1px solid rgb(196 161 90 / 44%);
+  border-bottom: 1px solid rgb(196 161 84 / 44%);
 }
 
 .site-footer__assurance {
@@ -1275,7 +1275,7 @@
   justify-content: space-between;
   gap: 0.75rem 1.2rem;
   padding-top: 1.1rem;
-  border-top: 1px solid rgb(196 161 90 / 44%);
+  border-top: 1px solid rgb(196 161 84 / 44%);
   color: #c3bdaf;
   font-size: 0.82rem;
 }
@@ -1596,7 +1596,7 @@
   grid-template-columns: 1fr;
   gap: 0;
   padding: 0 0 1.5rem;
-  border-bottom: 1px solid rgb(196 161 90 / 44%);
+  border-bottom: 1px solid rgb(196 161 84 / 44%);
 }
 
 .site-footer__assurance {
@@ -1651,7 +1651,7 @@
 
 .site-footer__bottom {
   padding-top: 1.25rem;
-  border-top-color: rgb(196 161 90 / 44%);
+  border-top-color: rgb(196 161 84 / 44%);
 }
 
 .brand-header :focus-visible,
@@ -1714,6 +1714,335 @@
   .watch-card,
   .site-footer__links a,
   .social-links a {
+    transition: none;
+  }
+}
+/* Catalog, watch detail, and reviews visual refresh */
+
+.catalog-page {
+  width: min(100% - 2rem, 1200px);
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(4rem, 9vw, 6rem);
+}
+
+.catalog-intro {
+  max-width: 820px;
+  margin-bottom: clamp(2rem, 4vw, 2.75rem);
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.catalog-intro__eyebrow {
+  margin: 0 0 0.8rem;
+  color: var(--rt-gold-deep);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.catalog-intro h1 {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  white-space: normal;
+}
+
+.catalog-intro h1::after {
+  display: none;
+}
+
+.catalog-intro p:not(.catalog-intro__eyebrow) {
+  max-width: 58ch;
+  margin: 1rem 0 0;
+  color: var(--rt-muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.catalog-page .catalog-filters {
+  gap: 1rem;
+  margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+  padding: clamp(1rem, 2vw, 1.25rem);
+  border-top: 2px solid var(--rt-gold);
+  background: var(--rt-white);
+}
+
+.catalog-page .catalog-filters__field {
+  gap: 0.45rem;
+}
+
+.catalog-page .catalog-filters__field label {
+  color: var(--rt-gold-deep);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.catalog-page .catalog-filters__field input,
+.catalog-page .catalog-filters__field select {
+  min-height: 50px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--rt-line);
+  border-radius: 0;
+  background: var(--rt-white);
+  transition: border-color 160ms ease-out;
+}
+
+.catalog-page .catalog-filters__field input:focus-visible,
+.catalog-page .catalog-filters__field select:focus-visible {
+  border-color: var(--rt-gold);
+  outline: 2px solid var(--rt-gold-deep);
+  outline-offset: 1px;
+}
+
+.catalog-results__heading {
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--rt-gold);
+}
+
+.catalog-results__heading h2 {
+  padding-bottom: 0;
+  font-size: clamp(1.8rem, 3vw, 2.35rem);
+  line-height: 1.05;
+}
+
+.watch-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.watch-card {
+  border: 0;
+  background: var(--rt-white-pure);
+}
+
+.watch-card__link {
+  height: 100%;
+  transition: box-shadow 180ms ease-out;
+}
+
+.watch-card__image-frame {
+  border-bottom: 0;
+  background: var(--rt-white-pure);
+}
+
+.watch-card__image-frame::after {
+  display: none;
+}
+
+.watch-card__image {
+  padding: 0.65rem;
+}
+
+.watch-card__details {
+  padding: 0.9rem 1rem 1.15rem;
+}
+
+.watch-card__brand {
+  color: var(--rt-gold-deep);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.watch-card__name {
+  margin-top: 0.3rem;
+  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+}
+
+.watch-card__reference {
+  margin-top: 0.2rem;
+  font-size: 0.82rem;
+}
+
+.whatsapp-cta {
+  border-radius: 0;
+}
+
+.catalog-empty {
+  padding: clamp(2rem, 5vw, 3rem);
+  border-top: 2px solid var(--rt-gold);
+  background: var(--rt-white);
+}
+
+.catalog-empty button {
+  border-radius: 0;
+  color: var(--rt-white);
+}
+
+.watch-detail {
+  width: min(100% - 2rem, 1200px);
+  padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(4rem, 9vw, 6rem);
+}
+
+.watch-detail__back {
+  color: var(--rt-muted);
+  font-size: 0.85rem;
+}
+
+.watch-detail__layout {
+  gap: clamp(2rem, 5vw, 4.5rem);
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+}
+
+.watch-detail__main-image {
+  border: 0;
+  background: var(--rt-white-pure);
+}
+
+.watch-detail__main-image::after {
+  display: none;
+}
+
+.watch-detail__main-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: auto;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.watch-detail__thumbnails {
+  gap: 0.6rem;
+  padding-top: 0.85rem;
+}
+
+.watch-detail__thumbnail {
+  border: 1px solid transparent;
+  background: var(--rt-white-pure);
+}
+
+.watch-detail__thumbnail[aria-pressed='true'] {
+  border-color: var(--rt-gold);
+  box-shadow: inset 0 0 0 1px var(--rt-gold);
+}
+
+.watch-detail__thumbnail img {
+  padding: 0.15rem;
+}
+
+.watch-detail__information {
+  border: 0;
+  border-top: 2px solid var(--rt-gold);
+  background: var(--rt-white);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.watch-detail__name {
+  font-size: clamp(2rem, 5vw, 2.8rem);
+}
+
+.watch-detail__specifications {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rt-line);
+}
+
+.watch-detail__specifications h2 {
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+}
+
+.watch-detail__related h2 {
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--rt-gold);
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+
+.reviews-page {
+  width: min(100% - 2rem, 1040px);
+  padding: clamp(1.5rem, 4vw, 2.5rem) 0 clamp(4rem, 8vw, 5rem);
+}
+
+.reviews-page__intro {
+  max-width: 760px;
+  margin: clamp(1.5rem, 4vw, 2.5rem) 0 clamp(2rem, 5vw, 3rem);
+}
+
+.reviews-page__intro h1 {
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+.reviews-page__eyebrow,
+.reviews-section__eyebrow {
+  margin-bottom: 0.7rem;
+  color: var(--rt-gold-deep);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.reviews-page .reviews-section,
+.watch-detail .reviews-section {
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 0;
+  border-top: 2px solid var(--rt-gold);
+  background: var(--rt-white);
+}
+
+.reviews-page .reviews-section {
+  margin-top: 0;
+}
+
+.reviews-section__field textarea {
+  border-color: var(--rt-line);
+  border-radius: 0;
+  background: var(--rt-white);
+}
+
+.reviews-section__stars button {
+  border-radius: 0;
+  background: var(--rt-white);
+}
+
+@media (min-width: 640px) {
+  .catalog-page {
+    width: min(100% - 3rem, 1200px);
+  }
+
+  .watch-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 1000px) {
+  .watch-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .watch-card__link:hover {
+    box-shadow: 0 16px 32px -26px rgb(17 16 13 / 55%);
+  }
+
+  .watch-card:hover {
+    border-color: transparent;
+  }
+
+  .whatsapp-cta:hover {
+    background: var(--rt-gold-deep);
+    color: var(--rt-white);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catalog-page .catalog-filters__field input,
+  .catalog-page .catalog-filters__field select,
+  .watch-card__link {
     transition: none;
   }
 }

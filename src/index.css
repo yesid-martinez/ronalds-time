@@ -1,11 +1,12 @@
 :root {
   --rt-ink: #11100d;
   --rt-ink-raised: #201e18;
-  --rt-yellow: #c4a15a;
-  --rt-gold: #c4a15a;
+  --rt-yellow: #c4a154;
+  --rt-gold: #c4a154;
   --rt-gold-deep: #80621f;
   --rt-paper: #f5f2e9;
   --rt-white: #fffefa;
+  --rt-white-pure: #ffffff;
   --rt-text: #211f19;
   --rt-muted: #6e6a60;
   --rt-line: #ded9cc;

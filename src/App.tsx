@@ -311,6 +311,7 @@ function App() {
 
       <main className="catalog-page" id="catalogo">
         <section className="catalog-intro" aria-labelledby="catalog-title">
+          <p className="catalog-intro__eyebrow">Catálogo</p>
           <h1 id="catalog-title">Relojería Invicta y TechnoMarine</h1>
           <p>Explora nuestros modelos disponibles.</p>
         </section>
