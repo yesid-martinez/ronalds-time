@@ -1,4 +1,5 @@
 import WatchReviews from '../components/catalog/WatchReviews'
+import SocialLinks from '../components/SocialLinks'
 
 function OpinionsPage() {
   return (
@@ -7,12 +8,13 @@ function OpinionsPage() {
         Volver al catálogo
       </a>
       <header className="reviews-page__intro">
-        <p className="reviews-page__eyebrow">La comunidad</p>
-        <h1>Opiniones</h1>
+        <h1>Conoce Ronald’s Time de cerca.</h1>
         <p>
-          Pronto podrás compartir tu experiencia y descubrir lo que otros
-          piensan de sus relojes.
+          Compartimos novedades, relojes y transmisiones en nuestros canales
+          oficiales. Las recomendaciones que recibimos en redes no se publican
+          aquí como reseñas verificadas.
         </p>
+        <SocialLinks className="social-links--light" />
       </header>
       <WatchReviews />
     </main>
