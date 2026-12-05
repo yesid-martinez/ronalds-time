@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { Watch } from '../../types/watch'
 import WatchPrice from './WatchPrice'
 
@@ -7,10 +8,17 @@ interface WatchCardProps {
 }
 
 function WatchCard({ watch, priority = false }: WatchCardProps) {
+  const [imageLoaded, setImageLoaded] = useState(false)
   const needsImageContainment = ['15252', '9211', '69707'].includes(
     watch.reference,
   )
   const imageScale = watch.cardImageScale ?? watch.imageScale ?? 1
+
+  function handleImageRef(node: HTMLImageElement | null) {
+    if (node?.complete && !imageLoaded) {
+      setImageLoaded(true)
+    }
+  }
 
   return (
     <article className="watch-card">
@@ -19,10 +27,12 @@ function WatchCard({ watch, priority = false }: WatchCardProps) {
         href={`#reloj/${watch.id}`}
       >
         <div
-          className={`watch-card__image-frame${needsImageContainment ? ' watch-card__image-frame--contained' : ''}`}
+          className={`watch-card__image-frame${needsImageContainment ? ' watch-card__image-frame--contained' : ''}${imageLoaded ? ' watch-card__image-frame--loaded' : ''}`}
         >
+          <span className="watch-card__skeleton" aria-hidden="true" />
           <img
-            className={`watch-card__image${needsImageContainment ? ' watch-image--centered' : ''}`}
+            className={`watch-card__image${needsImageContainment ? ' watch-image--centered' : ''}${imageLoaded ? ' watch-card__image--loaded' : ''}`}
+            ref={handleImageRef}
             src={watch.images[0].src}
             alt={watch.images[0].alt}
             style={
@@ -35,6 +45,9 @@ function WatchCard({ watch, priority = false }: WatchCardProps) {
             }
             loading={priority ? 'eager' : 'lazy'}
             fetchPriority={priority ? 'high' : 'auto'}
+            decoding="async"
+            onLoad={() => setImageLoaded(true)}
+            onError={() => setImageLoaded(true)}
           />
         </div>
         <div className="watch-card__details">

@@ -5,8 +5,35 @@
   background: var(--rt-paper);
 }
 
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 .site-shell > main {
   flex: 1;
+  animation: page-enter 240ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-shell > main {
+    animation: page-fade 160ms ease both;
+  }
 }
 
 .brand-header {
@@ -464,12 +491,60 @@
   content: '';
 }
 
+.watch-card__skeleton {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    100deg,
+    #f5f2e9 20%,
+    #fffefa 45%,
+    #f5f2e9 70%
+  );
+  background-size: 220% 100%;
+  animation: watch-skeleton 1.2s ease-in-out infinite;
+  transition: opacity 220ms ease-out;
+}
+
+.watch-card__image-frame--loaded .watch-card__skeleton {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes watch-skeleton {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
 .watch-card__image {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   padding: 0.25rem;
+  opacity: 0;
   object-fit: contain;
-  transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition:
+    opacity 220ms ease-out,
+    transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.watch-card__image--loaded {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .watch-card__skeleton {
+    animation: none;
+  }
+
+  .watch-card__image {
+    transition: none;
+  }
 }
 
 .watch-image--centered {

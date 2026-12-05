@@ -80,7 +80,8 @@ function getRelatedWatches(watch: Watch) {
 }
 
 function App() {
-  const page = getSitePage(window.location.pathname)
+  const [pathname, setPathname] = useState(() => window.location.pathname)
+  const page = getSitePage(pathname)
   const [query, setQuery] = useState('')
   const [brand, setBrand] = useState<BrandFilter>('all')
   const [collection, setCollection] = useState('all')
@@ -89,12 +90,72 @@ function App() {
   )
 
   useEffect(() => {
-    if (window.location.pathname.replace(/\/+$/, '') === '/blackfriday') {
+    if (pathname.replace(/\/+$/, '') === '/blackfriday') {
       window.history.replaceState(
         null,
         '',
         `/catalogo${window.location.search}${window.location.hash}`,
       )
+    }
+  }, [pathname])
+
+  useEffect(() => {
+    function handleDocumentClick(event: MouseEvent) {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return
+      }
+
+      const target = event.target
+      if (!(target instanceof Element)) return
+
+      const anchor = target.closest('a')
+      if (!anchor) return
+      if (anchor.target && anchor.target !== '_self') return
+      if (anchor.hasAttribute('download')) return
+
+      const url = new URL(anchor.href, window.location.href)
+      if (url.origin !== window.location.origin) return
+
+      const currentPath = window.location.pathname.replace(/\/+$/, '') || '/'
+      const nextPath = url.pathname.replace(/\/+$/, '') || '/'
+      if (
+        nextPath === currentPath &&
+        url.search === window.location.search
+      ) {
+        if (url.hash) return
+        event.preventDefault()
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+        return
+      }
+
+      event.preventDefault()
+      window.history.pushState(
+        null,
+        '',
+        `${url.pathname}${url.search}${url.hash}`,
+      )
+      setPathname(url.pathname)
+      setSelectedWatchId(getWatchIdFromHash(url.hash))
+    }
+
+    function handlePopState() {
+      setPathname(window.location.pathname)
+      setSelectedWatchId(getWatchIdFromHash(window.location.hash))
+    }
+
+    document.addEventListener('click', handleDocumentClick)
+    window.addEventListener('popstate', handlePopState)
+
+    return () => {
+      document.removeEventListener('click', handleDocumentClick)
+      window.removeEventListener('popstate', handlePopState)
     }
   }, [])
 
@@ -119,8 +180,20 @@ function App() {
   useEffect(() => {
     if (selectedWatchId) {
       window.scrollTo(0, 0)
+      return
     }
-  }, [selectedWatchId])
+
+    if (window.location.hash) {
+      const elementId = decodeURIComponent(window.location.hash.slice(1))
+      const frame = requestAnimationFrame(() => {
+        document.getElementById(elementId)?.scrollIntoView({ block: 'start' })
+      })
+
+      return () => cancelAnimationFrame(frame)
+    }
+
+    window.scrollTo(0, 0)
+  }, [pathname, selectedWatchId])
 
   const selectedWatch = catalogWatches.find(
     (watch) => watch.id === selectedWatchId,
