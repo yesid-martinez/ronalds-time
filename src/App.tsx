@@ -202,7 +202,7 @@ function App() {
   useEffect(() => {
     const metadata = {
       home: {
-        title: "Relojes originales Invicta y TechnoMarine | Ronald's Time",
+        title: "Relojería Ronald's Time | Invicta y TechnoMarine",
         description:
           'Encuentra relojes Invicta y TechnoMarine originales e importados en Colombia. Explora modelos, precios y especificaciones con atención directa.',
       },
