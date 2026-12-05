@@ -31,4 +31,5 @@ export interface Watch {
   price?: WatchPrice
   specifications?: WatchSpecification[]
   imageScale?: number
+  cardImageScale?: number
 }

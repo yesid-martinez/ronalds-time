@@ -10,7 +10,7 @@ function WatchCard({ watch, priority = false }: WatchCardProps) {
   const needsImageContainment = ['15252', '9211', '69707'].includes(
     watch.reference,
   )
-  const imageScale = watch.imageScale ?? 1
+  const imageScale = watch.cardImageScale ?? watch.imageScale ?? 1
 
   return (
     <article className="watch-card">

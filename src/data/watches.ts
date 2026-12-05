@@ -51,6 +51,9 @@ const imageDisplayScales = new Map<string, number>([
   ['TM-121154-4.webp', 0.82],
   ['70101-2.webp', 0.82],
   ['70571-2.webp', 0.82],
+  ['50739-2.webp', 0.9],
+  ['50739-3.webp', 0.9],
+  ['48117-4.webp', 0.9],
   ['9211-4.webp', 0.82],
   ['15252-4.webp', 0.82],
   ['15252-6.webp', 0.82],
@@ -61,6 +64,9 @@ const mainImageScales = new Map<string, number>([
   ['15252', 0.78],
   ['9211', 0.78],
   ['69707', 0.78],
+])
+const cardImageScales = new Map<string, number>([
+  ['50739', 0.86],
 ])
 const watchImageUrls = import.meta.glob<string>(
   [
@@ -81,6 +87,7 @@ const watchImageUrls = import.meta.glob<string>(
     '../assets/watches/70101*.webp',
     '../assets/watches/50739*.webp',
     '../assets/watches/70571*.webp',
+    '../assets/watches/48117*.webp',
     '../assets/watches/TM-121154*.webp',
     '../assets/watches/TM-225115*.webp',
   ],
@@ -236,6 +243,7 @@ export const watches: Watch[] = readCatalogWatches(catalogData.watches).map(
       ...(brand === 'Invicta'
         ? { imageScale: mainImageScales.get(catalogWatch.reference) ?? 0.78 }
         : {}),
+      cardImageScale: cardImageScales.get(catalogWatch.reference),
       specifications: getSpecifications(catalogWatch.specifications),
     }
   },

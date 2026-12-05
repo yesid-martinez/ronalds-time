@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T21:45:07.924Z",
+  "updatedAt": "2026-12-05T01:45:14.542Z",
   "watches": [
     {
       "reference": "14330",
@@ -197,6 +197,12 @@
         "chronograph": "No",
         "calendar": "No"
       }
+    },
+    {
+      "reference": "48117",
+      "name": "Pro Diver Pepsi",
+      "normalPrice": 350000,
+      "specifications": {}
     },
     {
       "reference": "TM-121154",
