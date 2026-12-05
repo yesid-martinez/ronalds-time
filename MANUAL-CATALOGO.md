@@ -101,7 +101,7 @@ Sirve para agrandar o reducir la portada únicamente en el listado, sin cambiar 
 
 ```ts
 const cardImageScales = new Map<string, number>([
-  ['50739', 0.86],
+  ['50739', 0.95],
 ])
 ```
 

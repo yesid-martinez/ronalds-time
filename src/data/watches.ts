@@ -54,6 +54,7 @@ const imageDisplayScales = new Map<string, number>([
   ['50739-2.webp', 0.9],
   ['50739-3.webp', 0.9],
   ['48117-4.webp', 0.9],
+  ['48117-3.webp', 0.9],
   ['9211-4.webp', 0.82],
   ['15252-4.webp', 0.82],
   ['15252-6.webp', 0.82],
@@ -66,7 +67,7 @@ const mainImageScales = new Map<string, number>([
   ['69707', 0.78],
 ])
 const cardImageScales = new Map<string, number>([
-  ['50739', 0.86],
+  ['50739', 0.95],
 ])
 const watchImageUrls = import.meta.glob<string>(
   [
