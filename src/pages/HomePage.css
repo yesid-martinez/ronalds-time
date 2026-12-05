@@ -754,7 +754,12 @@
 
 .home-final h2 {
   max-width: 20ch;
-  font-size: clamp(2.15rem, 3.4vw, 3rem);
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-size: clamp(2.2rem, 4vw, 3.6rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 0.98;
+  text-wrap: balance;
 }
 
 .home-final > div > p {
