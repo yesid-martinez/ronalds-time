@@ -60,6 +60,10 @@ const imageDisplayScales = new Map<string, number>([
   ['15252-6.webp', 0.82],
   ['9211-3.webp', 0.56],
   ['15252-3.webp', 0.56],
+  ['25857-2.webp', 0.82],
+  ['25857-3.webp', 0.82],
+  ['25857-4.webp', 0.68],
+  ['25857-5.webp', 0.82],
 ])
 const mainImageScales = new Map<string, number>([
   ['15252', 0.78],
@@ -91,6 +95,7 @@ const watchImageUrls = import.meta.glob<string>(
     '../assets/watches/48117*.webp',
     '../assets/watches/TM-121154*.webp',
     '../assets/watches/TM-225115*.webp',
+    '../assets/watches/25857*.webp'
   ],
   { eager: true, import: 'default', query: '?url' },
 )
