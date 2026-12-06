@@ -48,6 +48,12 @@
       }
     },
     {
+      "reference": "6981",
+      "name": "Pro Diver",
+      "normalPrice": 380000,
+      "specifications": {}
+    },
+    {
       "reference": "25522",
       "name": "Bolt",
       "normalPrice": 450000,
