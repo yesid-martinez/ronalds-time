@@ -3,34 +3,37 @@
   "updatedAt": "2026-12-05T02:14:58.519Z",
   "watches": [
     {
-      "reference": "14330",
-      "name": "Specialty Tonneau",
+      "reference": "6981",
+      "name": "Pro Diver",
       "normalPrice": 380000,
+      "specifications": {}
+    },
+    {
+      "reference": "8929OB",
+      "name": "Pro Diver Automático",
+      "normalPrice": 360000,
       "specifications": {
-        "movement": "Cuarzo",
-        "waterResistance": "30 metros",
-        "diameter": "43 milímetros",
+        "movement": "Automático",
+        "waterResistance": "200 metros",
+        "diameter": "40 milímetros",
         "caseMaterial": "Acero inoxidable",
-        "strap": "Cuero",
-        "rotatingBezel": "No",
-        "chronograph": "Sí",
+        "strap": "Acero inoxidable",
+        "rotatingBezel": "Sí",
+        "chronograph": "No",
         "calendar": "Sí"
       }
     },
     {
-      "reference": "20072",
-      "name": "Speedway Gained Momentum",
-      "normalPrice": 420000,
-      "specifications": {
-        "movement": "Cuarzo suizo",
-        "waterResistance": "50 metros",
-        "diameter": "51 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Silicona de alta resistencia",
-        "rotatingBezel": "No",
-        "chronograph": "Sí",
-        "calendar": "Sí"
-      }
+      "reference": "48117",
+      "name": "Pro Diver",
+      "normalPrice": 350000,
+      "specifications": {}
+    },
+    {
+      "reference": "25857",
+      "name": "Pro Diver",
+      "normalPrice": 450000,
+      "specifications": {}
     },
     {
       "reference": "23423",
@@ -48,83 +51,16 @@
       }
     },
     {
-      "reference": "6981",
-      "name": "Pro Diver",
-      "normalPrice": 380000,
-      "specifications": {}
-    },
-    {
-      "reference": "25522",
-      "name": "Bolt",
-      "normalPrice": 450000,
+      "reference": "15252",
+      "name": "Pro Diver Dama",
+      "normalPrice": 350000,
       "specifications": {
         "movement": "Cuarzo",
         "waterResistance": "100 metros",
-        "diameter": "52 milímetros",
+        "diameter": "38 milímetros",
         "caseMaterial": "Acero inoxidable",
         "strap": "Acero inoxidable",
         "rotatingBezel": "No",
-        "chronograph": "Sí",
-        "calendar": "No"
-      }
-    },
-    {
-      "reference": "29709",
-      "name": "S1 Rally Dualshift",
-      "normalPrice": 600000,
-      "specifications": {
-        "movement": "Cuarzo",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Silicona de alta resistencia"
-      }
-    },
-    {
-      "reference": "49021",
-      "name": "S1 Rally",
-      "normalPrice": 700000,
-      "specifications": {}
-    },
-    {
-      "reference": "46037",
-      "name": "Bolt",
-      "normalPrice": 450000,
-      "specifications": {}
-    },
-    {
-      "reference": "69707",
-      "name": "Racing",
-      "normalPrice": 320000,
-      "specifications": {}
-    },
-    {
-      "reference": "48598",
-      "name": "Gran Diver Ocean Voyage Champagne",
-      "normalPrice": 420000,
-      "specifications": {}
-    },
-    {
-      "reference": "48446",
-      "name": "Racing",
-      "normalPrice": 360000,
-      "specifications": {}
-    },
-    {
-      "reference": "48715",
-      "name": "Racing",
-      "normalPrice": 400000,
-      "specifications": {}
-    },
-    {
-      "reference": "8929OB",
-      "name": "Pro Diver Automático",
-      "normalPrice": 360000,
-      "specifications": {
-        "movement": "Automático",
-        "waterResistance": "200 metros",
-        "diameter": "40 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Acero inoxidable",
-        "rotatingBezel": "Sí",
         "chronograph": "No",
         "calendar": "Sí"
       }
@@ -145,19 +81,50 @@
       }
     },
     {
-      "reference": "15252",
-      "name": "Pro Diver Dama",
-      "normalPrice": 350000,
+      "reference": "20072",
+      "name": "Speedway",
+      "normalPrice": 420000,
       "specifications": {
-        "movement": "Cuarzo",
-        "waterResistance": "100 metros",
-        "diameter": "38 milímetros",
+        "movement": "Cuarzo suizo",
+        "waterResistance": "50 metros",
+        "diameter": "51 milímetros",
         "caseMaterial": "Acero inoxidable",
-        "strap": "Acero inoxidable",
+        "strap": "Silicona de alta resistencia",
         "rotatingBezel": "No",
-        "chronograph": "No",
+        "chronograph": "Sí",
         "calendar": "Sí"
       }
+    },
+    {
+      "reference": "29709",
+      "name": "S1 Rally Dualshift",
+      "normalPrice": 600000,
+      "specifications": {
+        "movement": "Cuarzo",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Silicona de alta resistencia"
+      }
+    },
+    {
+      "reference": "70571",
+      "name": "S1 Rally Jailbreak",
+      "normalPrice": 650000,
+      "specifications": {
+        "movement": "Automático",
+        "waterResistance": "50 metros",
+        "diameter": "48 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Silicona de alta resistencia",
+        "rotatingBezel": "No",
+        "chronograph": "No",
+        "calendar": "No"
+      }
+    },
+    {
+      "reference": "49021",
+      "name": "S1 Rally",
+      "normalPrice": 700000,
+      "specifications": {}
     },
     {
       "reference": "70101",
@@ -190,30 +157,63 @@
       }
     },
     {
-      "reference": "70571",
-      "name": "S1 Rally Jailbreak",
-      "normalPrice": 650000,
+      "reference": "48715",
+      "name": "Racing",
+      "normalPrice": 400000,
+      "specifications": {}
+    },
+    {
+      "reference": "48446",
+      "name": "Racing",
+      "normalPrice": 360000,
+      "specifications": {}
+    },
+    {
+      "reference": "69707",
+      "name": "Racing",
+      "normalPrice": 320000,
+      "specifications": {}
+    },
+    {
+      "reference": "25522",
+      "name": "Bolt",
+      "normalPrice": 450000,
       "specifications": {
-        "movement": "Automático",
-        "waterResistance": "50 metros",
-        "diameter": "48 milímetros",
+        "movement": "Cuarzo",
+        "waterResistance": "100 metros",
+        "diameter": "52 milímetros",
         "caseMaterial": "Acero inoxidable",
-        "strap": "Silicona de alta resistencia",
+        "strap": "Acero inoxidable",
         "rotatingBezel": "No",
-        "chronograph": "No",
+        "chronograph": "Sí",
         "calendar": "No"
       }
     },
     {
-      "reference": "48117",
-      "name": "Pro Diver Pepsi",
-      "normalPrice": 350000,
+      "reference": "46037",
+      "name": "Bolt",
+      "normalPrice": 450000,
       "specifications": {}
     },
     {
-      "reference": "25857",
-      "name": "Pro Diver",
-      "normalPrice": 450000,
+      "reference": "14330",
+      "name": "Specialty Tonneau",
+      "normalPrice": 380000,
+      "specifications": {
+        "movement": "Cuarzo",
+        "waterResistance": "30 metros",
+        "diameter": "43 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Cuero",
+        "rotatingBezel": "No",
+        "chronograph": "Sí",
+        "calendar": "Sí"
+      }
+    },
+    {
+      "reference": "48598",
+      "name": "Gran Diver Ocean Voyage Champagne",
+      "normalPrice": 420000,
       "specifications": {}
     },
     {
