@@ -3,7 +3,19 @@
   "updatedAt": "2026-12-05T02:14:58.519Z",
   "watches": [
     {
+      "reference": "17885",
+      "name": "Pro Diver",
+      "normalPrice": 380000,
+      "specifications": {}
+    },
+    {
       "reference": "6981",
+      "name": "Pro Diver",
+      "normalPrice": 380000,
+      "specifications": {}
+    },
+    {
+      "reference": "6983",
       "name": "Pro Diver",
       "normalPrice": 380000,
       "specifications": {}
@@ -24,6 +36,12 @@
       }
     },
     {
+      "reference": "1771",
+      "name": "Pro Diver",
+      "normalPrice": 350000,
+      "specifications": {}
+    },
+    {
       "reference": "48117",
       "name": "Pro Diver",
       "normalPrice": 350000,
@@ -34,21 +52,6 @@
       "name": "Pro Diver",
       "normalPrice": 450000,
       "specifications": {}
-    },
-    {
-      "reference": "23423",
-      "name": "Pro Diver",
-      "normalPrice": 430000,
-      "specifications": {
-        "movement": "Cuarzo",
-        "waterResistance": "100 metros",
-        "diameter": "50 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Silicona de alta resistencia y acero inoxidable",
-        "rotatingBezel": "Sí",
-        "chronograph": "Sí",
-        "calendar": "No"
-      }
     },
     {
       "reference": "15252",
@@ -81,29 +84,21 @@
       }
     },
     {
-      "reference": "20072",
-      "name": "Speedway",
-      "normalPrice": 420000,
+      "reference": "69003",
+      "name": "S1 Rally",
+      "normalPrice": 650000,
       "specifications": {
-        "movement": "Cuarzo suizo",
-        "waterResistance": "50 metros",
-        "diameter": "51 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Silicona de alta resistencia",
-        "rotatingBezel": "No",
-        "chronograph": "Sí",
-        "calendar": "Sí"
-      }
-    },
-    {
-      "reference": "29709",
-      "name": "S1 Rally Dualshift",
-      "normalPrice": 600000,
-      "specifications": {
-        "movement": "Cuarzo",
+        "movement": "Automático",
+        "diameter": "48 milímetros",
         "caseMaterial": "Acero inoxidable",
         "strap": "Silicona de alta resistencia"
       }
+    },
+    {
+      "reference": "49021",
+      "name": "S1 Rally",
+      "normalPrice": 700000,
+      "specifications": {}
     },
     {
       "reference": "70571",
@@ -119,12 +114,6 @@
         "chronograph": "No",
         "calendar": "No"
       }
-    },
-    {
-      "reference": "49021",
-      "name": "S1 Rally",
-      "normalPrice": 700000,
-      "specifications": {}
     },
     {
       "reference": "70101",
@@ -151,6 +140,52 @@
         "diameter": "53 milímetros",
         "caseMaterial": "Acero inoxidable",
         "strap": "Silicona de alta resistencia y acero inoxidable",
+        "rotatingBezel": "No",
+        "chronograph": "Sí",
+        "calendar": "Sí"
+      }
+    },
+    {
+      "reference": "29709",
+      "name": "S1 Rally Dualshift",
+      "normalPrice": 600000,
+      "specifications": {
+        "movement": "Cuarzo",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Silicona de alta resistencia"
+      }
+    },
+    {
+      "reference": "TM-225115",
+      "name": "TechnoMarine Aqua Quadrant",
+      "normalPrice": 550000,
+      "specifications": {}
+    },
+    {
+      "reference": "23423",
+      "name": "Pro Diver",
+      "normalPrice": 430000,
+      "specifications": {
+        "movement": "Cuarzo",
+        "waterResistance": "100 metros",
+        "diameter": "50 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Silicona de alta resistencia y acero inoxidable",
+        "rotatingBezel": "Sí",
+        "chronograph": "Sí",
+        "calendar": "No"
+      }
+    },
+    {
+      "reference": "20072",
+      "name": "Speedway",
+      "normalPrice": 420000,
+      "specifications": {
+        "movement": "Cuarzo suizo",
+        "waterResistance": "50 metros",
+        "diameter": "51 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Silicona de alta resistencia",
         "rotatingBezel": "No",
         "chronograph": "Sí",
         "calendar": "Sí"
@@ -213,19 +248,13 @@
     {
       "reference": "48598",
       "name": "Gran Diver Ocean Voyage Champagne",
-      "normalPrice": 420000,
+      "normalPrice": 380000,
       "specifications": {}
     },
     {
       "reference": "TM-121154",
       "name": "TechnoMarine Cruise",
       "normalPrice": 520000,
-      "specifications": {}
-    },
-    {
-      "reference": "TM-225115",
-      "name": "TechnoMarine Aqua Quadrant",
-      "normalPrice": 550000,
       "specifications": {}
     }
   ]
