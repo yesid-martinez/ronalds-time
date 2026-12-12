@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T08:05:51.000Z",
+  "updatedAt": "2026-12-12T18:40:39.000Z",
   "watches": [
     {
       "reference": "20292",
@@ -16,7 +16,7 @@
     {
       "reference": "25520",
       "name": "Bolt",
-      "normalPrice": 400000,
+      "normalPrice": 430000,
       "specifications": {
         "waterResistance": "100 metros",
         "diameter": "52 milímetros",
@@ -27,7 +27,7 @@
     {
       "reference": "28122",
       "name": "Aviator",
-      "normalPrice": 400000,
+      "normalPrice": 420000,
       "specifications": {
         "waterResistance": "100 metros",
         "diameter": "50.5 milímetros",
@@ -88,7 +88,7 @@
     {
       "reference": "0133",
       "name": "Wildflower Dama",
-      "normalPrice": 250000,
+      "normalPrice": 300000,
       "specifications": {
         "waterResistance": "50 metros",
         "diameter": "21.5 milímetros",
@@ -215,6 +215,94 @@
       "name": "Gran Diver Ocean Voyage Champagne",
       "normalPrice": 380000,
       "specifications": {}
+    },
+    {
+      "reference": "48472",
+      "name": "Racing",
+      "normalPrice": 450000,
+      "specifications": {
+        "waterResistance": "50 metros",
+        "diameter": "43 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Silicona de alta resistencia"
+      }
+    },
+    {
+      "reference": "0071",
+      "name": "Pro Diver",
+      "normalPrice": 380000,
+      "specifications": {
+        "waterResistance": "200 metros",
+        "diameter": "48 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Acero inoxidable"
+      }
+    },
+    {
+      "reference": "0073",
+      "name": "Pro Diver",
+      "normalPrice": 380000,
+      "specifications": {
+        "waterResistance": "200 metros",
+        "diameter": "48 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Acero inoxidable"
+      }
+    },
+    {
+      "reference": "47237",
+      "name": "Pro Diver",
+      "normalPrice": 380000,
+      "specifications": {
+        "waterResistance": "200 metros",
+        "diameter": "48 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Acero inoxidable"
+      }
+    },
+    {
+      "reference": "6621",
+      "name": "Specialty",
+      "normalPrice": 350000,
+      "specifications": {
+        "waterResistance": "100 metros",
+        "diameter": "45 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Acero inoxidable"
+      }
+    },
+    {
+      "reference": "44594",
+      "name": "Cerberus",
+      "normalPrice": 1200000,
+      "specifications": {
+        "waterResistance": "100 metros",
+        "diameter": "47.00 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Acero inoxidable"
+      }
+    },
+    {
+      "reference": "49010",
+      "name": "S1 Rally Interstellar",
+      "normalPrice": 750000,
+      "specifications": {
+        "waterResistance": "30 metros",
+        "diameter": "41 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Silicona de alta resistencia"
+      }
+    },
+    {
+      "reference": "48142",
+      "name": "Angel Dama",
+      "normalPrice": 320000,
+      "specifications": {
+        "waterResistance": "30 metros",
+        "diameter": "19.50 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Acero inoxidable"
+      }
     }
   ]
 }

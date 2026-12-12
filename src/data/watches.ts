@@ -55,7 +55,8 @@ const imageDisplayScales = new Map<string, number>([
 ])
 const mainImageScales = new Map<string, number>([
   ['15252', 0.78],
-  ['0133', 0.56]
+  ['0133', 0.56],
+  ['48142', 0.56],
 ])
 const cardImageScales = new Map<string, number>([
   ['50739', 0.95],
@@ -83,6 +84,14 @@ const watchImageUrls = import.meta.glob<string>(
     '../assets/watches/25520*.webp',
     '../assets/watches/28122*.webp',
     '../assets/watches/49851*.webp',
+    '../assets/watches/0071*.webp',
+    '../assets/watches/0073*.webp',
+    '../assets/watches/6621*.webp',
+    '../assets/watches/44594*.webp',
+    '../assets/watches/47237*.webp',
+    '../assets/watches/48142*.webp',
+    '../assets/watches/48472*.webp',
+    '../assets/watches/49010*.webp',
   ],
   { eager: true, import: 'default', query: '?url' },
 )
