@@ -9,9 +9,7 @@ interface WatchCardProps {
 
 function WatchCard({ watch, priority = false }: WatchCardProps) {
   const [imageLoaded, setImageLoaded] = useState(false)
-  const needsImageContainment = ['15252', '9211', '69707'].includes(
-    watch.reference,
-  )
+  const needsImageContainment = ['15252'].includes(watch.reference)
   const imageScale = watch.cardImageScale ?? watch.imageScale ?? 1
 
   function handleImageRef(node: HTMLImageElement | null) {

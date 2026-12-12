@@ -7,7 +7,7 @@ import heroMobile from '../assets/hero-mobile-img.webp'
 import './HomePage.css'
 
 const catalogWatches = getWatches()
-const featuredReferences = ['8929OB', '9211', 'TM-121154', '48715']
+const featuredReferences = ['TM-121154']
 const featuredWatches = featuredReferences
   .map((reference) =>
     catalogWatches.find((watch) => watch.reference === reference),

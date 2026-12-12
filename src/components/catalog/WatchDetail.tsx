@@ -10,8 +10,6 @@ const desktopContainedImages = new Set([
   '14330:1',
   '14330:2',
   '49021:0',
-  '8929OB:0',
-  '8929OB:2',
 ])
 
 type WatchImageStyle = CSSProperties & {
@@ -33,8 +31,8 @@ function WatchDetail({ watch, relatedWatches }: WatchDetailProps) {
     (selectedImageIndex === 0 ? watch.imageScale : 0.68)
   const needsImageCentering =
     (selectedImageIndex === 0 &&
-      ['15252', '9211', '69707'].includes(watch.reference)) ||
-    (selectedImageIndex === 2 && ['9211', '15252'].includes(watch.reference))
+      ['15252'].includes(watch.reference)) ||
+    (selectedImageIndex === 2 && ['15252'].includes(watch.reference))
   const useContainedImage =
     needsImageCentering || selectedImage.displayScale !== undefined
   const needsDesktopImageContainment = desktopContainedImages.has(

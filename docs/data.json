@@ -1,15 +1,9 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T02:14:58.519Z",
+  "updatedAt": "2026-12-12T04:30:53.662Z",
   "watches": [
     {
       "reference": "17885",
-      "name": "Pro Diver",
-      "normalPrice": 380000,
-      "specifications": {}
-    },
-    {
-      "reference": "6981",
       "name": "Pro Diver",
       "normalPrice": 380000,
       "specifications": {}
@@ -21,36 +15,9 @@
       "specifications": {}
     },
     {
-      "reference": "8929OB",
-      "name": "Pro Diver Automático",
-      "normalPrice": 360000,
-      "specifications": {
-        "movement": "Automático",
-        "waterResistance": "200 metros",
-        "diameter": "40 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Acero inoxidable",
-        "rotatingBezel": "Sí",
-        "chronograph": "No",
-        "calendar": "Sí"
-      }
-    },
-    {
       "reference": "1771",
       "name": "Pro Diver",
       "normalPrice": 350000,
-      "specifications": {}
-    },
-    {
-      "reference": "48117",
-      "name": "Pro Diver",
-      "normalPrice": 350000,
-      "specifications": {}
-    },
-    {
-      "reference": "25857",
-      "name": "Pro Diver",
-      "normalPrice": 450000,
       "specifications": {}
     },
     {
@@ -65,21 +32,6 @@
         "strap": "Acero inoxidable",
         "rotatingBezel": "No",
         "chronograph": "No",
-        "calendar": "Sí"
-      }
-    },
-    {
-      "reference": "9211",
-      "name": "Speedway",
-      "normalPrice": 350000,
-      "specifications": {
-        "movement": "Cuarzo",
-        "waterResistance": "200 metros",
-        "diameter": "39.5 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Acero inoxidable",
-        "rotatingBezel": "No",
-        "chronograph": "Sí",
         "calendar": "Sí"
       }
     },
@@ -99,21 +51,6 @@
       "name": "S1 Rally",
       "normalPrice": 700000,
       "specifications": {}
-    },
-    {
-      "reference": "70571",
-      "name": "S1 Rally Jailbreak",
-      "normalPrice": 650000,
-      "specifications": {
-        "movement": "Automático",
-        "waterResistance": "50 metros",
-        "diameter": "48 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Silicona de alta resistencia",
-        "rotatingBezel": "No",
-        "chronograph": "No",
-        "calendar": "No"
-      }
     },
     {
       "reference": "70101",
@@ -162,21 +99,6 @@
       "specifications": {}
     },
     {
-      "reference": "23423",
-      "name": "Pro Diver",
-      "normalPrice": 430000,
-      "specifications": {
-        "movement": "Cuarzo",
-        "waterResistance": "100 metros",
-        "diameter": "50 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Silicona de alta resistencia y acero inoxidable",
-        "rotatingBezel": "Sí",
-        "chronograph": "Sí",
-        "calendar": "No"
-      }
-    },
-    {
       "reference": "20072",
       "name": "Speedway",
       "normalPrice": 420000,
@@ -190,24 +112,6 @@
         "chronograph": "Sí",
         "calendar": "Sí"
       }
-    },
-    {
-      "reference": "48715",
-      "name": "Racing",
-      "normalPrice": 400000,
-      "specifications": {}
-    },
-    {
-      "reference": "48446",
-      "name": "Racing",
-      "normalPrice": 360000,
-      "specifications": {}
-    },
-    {
-      "reference": "69707",
-      "name": "Racing",
-      "normalPrice": 320000,
-      "specifications": {}
     },
     {
       "reference": "25522",

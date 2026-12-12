@@ -21,12 +21,12 @@ Guarda las imágenes en `src/assets/watches/` con el nombre exacto de la referen
 - Portada obligatoria: `<referencia>.webp`
 - Vistas adicionales: `<referencia>-2.webp`, `<referencia>-3.webp`, etc.
 
-Ejemplo para la referencia `48117`:
+Ejemplo para la referencia `15252`:
 
 ```text
-src/assets/watches/48117.webp      ← portada obligatoria
-src/assets/watches/48117-2.webp
-src/assets/watches/48117-3.webp
+src/assets/watches/15252.webp      ← portada obligatoria
+src/assets/watches/15252-2.webp
+src/assets/watches/15252-3.webp
 ```
 
 Recomendaciones:
@@ -45,8 +45,8 @@ Abre `docs/data.json` y agrega un objeto dentro de `watches`:
 
 ```json
 {
-  "reference": "48117",
-  "name": "Pro Diver Pepsi",
+  "reference": "15252",
+  "name": "Pro Diver Dama",
   "normalPrice": 350000,
   "specifications": {}
 }
@@ -70,10 +70,10 @@ Orden recomendado:
 Dentro de `watchImageUrls`, agrega una línea con el patrón de esa referencia:
 
 ```ts
-'../assets/watches/48117*.webp',
+'../assets/watches/15252*.webp',
 ```
 
-Con eso la app carga la portada y todas las vistas que empiecen con `48117`.
+Con eso la app carga la portada y todas las vistas que empiecen con `15252`.
 
 ### Paso 4: ajustar el tamaño visual (opcional)
 
@@ -90,8 +90,6 @@ Controla la portada tanto en la tarjeta de `/catalogo` como en la portada del de
 ```ts
 const mainImageScales = new Map<string, number>([
   ['15252', 0.78],
-  ['9211', 0.78],
-  ['69707', 0.78],
 ])
 ```
 
@@ -120,7 +118,6 @@ Controla el tamaño de las imágenes secundarias en `/catalogo#reloj/<id>`.
 const imageDisplayScales = new Map<string, number>([
   ['50739-2.webp', 0.9],
   ['50739-3.webp', 0.9],
-  // ['48117-3.webp', 0.82],
 ])
 ```
 
@@ -160,16 +157,16 @@ Todas las claves son opcionales. Las que no existan o estén vacías no se muest
 
 ```json
 {
-  "reference": "48117",
-  "name": "Pro Diver Pepsi",
+  "reference": "15252",
+  "name": "Pro Diver Dama",
   "normalPrice": 350000,
   "specifications": {
     "movement": "Cuarzo",
-    "waterResistance": "200 metros",
-    "diameter": "43 milímetros",
+    "waterResistance": "100 metros",
+    "diameter": "38 milímetros",
     "caseMaterial": "Acero inoxidable",
     "strap": "Acero inoxidable",
-    "rotatingBezel": "Sí",
+    "rotatingBezel": "No",
     "chronograph": "No",
     "calendar": "Sí"
   }
@@ -211,7 +208,7 @@ Borra el objeto completo de ese reloj dentro de `watches`. Verifica que no quede
 Elimina la línea correspondiente dentro de `watchImageUrls`:
 
 ```ts
-'../assets/watches/48117*.webp',
+'../assets/watches/<referencia>*.webp',
 ```
 
 Si no la quitas, las imágenes se seguirán incluyendo en el build aunque el reloj ya no aparezca.
@@ -232,9 +229,9 @@ No es obligatorio, pero deja el archivo más limpio.
 Si ya no se usarán, elimina sus archivos de `src/assets/watches/`:
 
 ```text
-src/assets/watches/48117.webp
-src/assets/watches/48117-2.webp
-src/assets/watches/48117-3.webp
+src/assets/watches/<referencia>.webp
+src/assets/watches/<referencia>-2.webp
+src/assets/watches/<referencia>-3.webp
 ```
 
 No borres imágenes que otra referencia siga usando.
