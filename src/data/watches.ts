@@ -9,7 +9,7 @@ import type {
 interface CatalogWatch {
   reference: string
   name: string
-  normalPrice: number
+  normalPrice?: number
   specifications: Record<string, string>
 }
 
@@ -50,9 +50,12 @@ const imageDisplayScales = new Map<string, number>([
   ['15252-4.webp', 0.82],
   ['15252-6.webp', 0.82],
   ['15252-3.webp', 0.56],
+  ['0133-2.webp', 0.5],
+  ['20292-5.webp', 0.82],
 ])
 const mainImageScales = new Map<string, number>([
   ['15252', 0.78],
+  ['0133', 0.56]
 ])
 const cardImageScales = new Map<string, number>([
   ['50739', 0.95],
@@ -75,6 +78,11 @@ const watchImageUrls = import.meta.glob<string>(
     '../assets/watches/69003*.webp',
     '../assets/watches/1771*.webp',
     '../assets/watches/17885*.webp',
+    '../assets/watches/0133*.webp',
+    '../assets/watches/20292*.webp',
+    '../assets/watches/25520*.webp',
+    '../assets/watches/28122*.webp',
+    '../assets/watches/49851*.webp',
   ],
   { eager: true, import: 'default', query: '?url' },
 )
@@ -106,9 +114,10 @@ function readCatalogWatches(value: unknown): CatalogWatch[] {
       !reference.trim() ||
       typeof name !== 'string' ||
       !name.trim() ||
-      typeof normalPrice !== 'number' ||
-      !Number.isFinite(normalPrice) ||
-      normalPrice <= 0 ||
+      (normalPrice !== undefined &&
+        (typeof normalPrice !== 'number' ||
+          !Number.isFinite(normalPrice) ||
+          normalPrice <= 0)) ||
       !isRecord(specifications)
     ) {
       throw new Error(`Invalid public catalog data at index ${index}.`)
@@ -132,7 +141,12 @@ function readCatalogWatches(value: unknown): CatalogWatch[] {
       if (specification.trim()) publicSpecifications[key] = specification
     }
 
-    return { reference, name, normalPrice, specifications: publicSpecifications }
+    return {
+      reference,
+      name,
+      ...(normalPrice === undefined ? {} : { normalPrice }),
+      specifications: publicSpecifications,
+    }
   })
 
   return watches
@@ -182,17 +196,17 @@ function getWatchImages(brand: WatchBrand, reference: string) {
     })
     .sort((first, second) => first.index - second.index)
 
-  if (images.length === 0 || images[0].index !== 0) {
-    throw new Error(`Missing cover image for catalog reference ${reference}.`)
+  if (images.length === 0) {
+    throw new Error(`Missing images for catalog reference ${reference}.`)
   }
 
-  return images.map(({ src, index, filename }) => ({
+  return images.map(({ src, filename }, position) => ({
     src,
     displayScale: imageDisplayScales.get(filename),
     alt:
-      index === 0
+      position === 0
         ? `Reloj ${brand} referencia ${reference}`
-        : `Vista ${index - 1} del reloj ${brand} referencia ${reference}`,
+        : `Vista ${position} del reloj ${brand} referencia ${reference}`,
   }))
 }
 
@@ -224,7 +238,9 @@ export const watches: Watch[] = readCatalogWatches(catalogData.watches).map(
       name,
       collection: getCollection(catalogWatch.name),
       images: getWatchImages(brand, catalogWatch.reference),
-      price: watchPrice(catalogWatch.normalPrice),
+      ...(catalogWatch.normalPrice === undefined
+        ? {}
+        : { price: watchPrice(catalogWatch.normalPrice) }),
       ...(brand === 'Invicta'
         ? { imageScale: mainImageScales.get(catalogWatch.reference) ?? 0.78 }
         : {}),

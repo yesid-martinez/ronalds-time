@@ -4,7 +4,7 @@ Guía para agregar, editar o eliminar relojes sin tocar la interfaz. El catálog
 
 | Archivo | Para qué sirve |
 | --- | --- |
-| `docs/data.json` | Datos públicos del catálogo: referencia, nombre, precio y especificaciones. |
+| `docs/data.json` | Datos públicos del catálogo: referencia, nombre, precio (opcional) y especificaciones. |
 | `src/assets/watches/` | Imágenes de producto. |
 | `src/data/watches.ts` | Carga las imágenes y define ajustes visuales por referencia. |
 
@@ -18,13 +18,14 @@ Guía para agregar, editar o eliminar relojes sin tocar la interfaz. El catálog
 
 Guarda las imágenes en `src/assets/watches/` con el nombre exacto de la referencia:
 
-- Portada obligatoria: `<referencia>.webp`
+- Portada recomendada: `<referencia>.webp`
 - Vistas adicionales: `<referencia>-2.webp`, `<referencia>-3.webp`, etc.
+- También sirven nombres desde `<referencia>-1.webp`: la app ordena las imágenes por número y usa la primera como portada.
 
 Ejemplo para la referencia `15252`:
 
 ```text
-src/assets/watches/15252.webp      ← portada obligatoria
+src/assets/watches/15252.webp      ← portada
 src/assets/watches/15252-2.webp
 src/assets/watches/15252-3.webp
 ```
@@ -35,7 +36,7 @@ Recomendaciones:
 - Sin espacios ni acentos en el nombre. Usa exactamente el mismo texto de la referencia, respetando mayúsculas y guiones (por ejemplo `TM-121154.webp`).
 - Fondo blanco o transparente y el reloj centrado.
 - Tamaño sugerido: 850 px en el lado más largo.
-- La portada no puede faltar: si falta, la app falla con `Missing cover image for catalog reference ...`.
+- La referencia debe tener al menos una imagen: si no tiene ninguna, la app falla con `Missing images for catalog reference ...`.
 
 > **Importante:** no renombres una imagen existente para otra referencia. Si dos relojes comparten una foto, usa otro nombre de archivo o pide una imagen propia.
 
@@ -56,7 +57,7 @@ Reglas:
 
 - `reference`: texto, único en todo el catálogo. No puede repetirse.
 - `name`: nombre visible del reloj.
-- `normalPrice`: número entero mayor que cero, en pesos colombianos (sin puntos ni símbolos). Si no tienes precio confirmado, no publiques el reloj.
+- `normalPrice`: opcional. Número entero mayor que cero, en pesos colombianos (sin puntos ni símbolos). Si no tienes precio confirmado, omite el campo: la ficha se muestra sin precio.
 - `specifications`: objeto con las especificaciones confirmadas. Puede quedar vacío (`{}`).
 
 Orden recomendado:
@@ -130,7 +131,7 @@ npm run lint
 npm run build
 ```
 
-Si `npm run build` pasa, revisa `/catalogo` y el detalle del reloj. No publiques si falta la portada o el precio.
+Si `npm run build` pasa, revisa `/catalogo` y el detalle del reloj. No publiques si falta la portada; si el precio no está confirmado, omítelo.
 
 ---
 
@@ -251,9 +252,9 @@ Revisa que el catálogo y el detalle sigan funcionando y que no queden enlaces a
 
 | Síntoma | Causa probable | Solución |
 | --- | --- | --- |
-| `Missing cover image for catalog reference ...` | No existe `<referencia>.webp` en `src/assets/watches/`. | Agrega la portada con el nombre exacto. |
+| `Missing images for catalog reference ...` | No existe ninguna imagen de esa referencia en `src/assets/watches/`. | Agrega al menos `<referencia>.webp` o `<referencia>-N.webp`. |
 | `Duplicate catalog reference` | La referencia está repetida en `docs/data.json`. | Deja una sola entrada por referencia. |
-| `Invalid public catalog data at index ...` | Falta un campo, el precio es 0 o el nombre está vacío. | Completa `reference`, `name` y un `normalPrice` mayor que cero. |
+| `Invalid public catalog data at index ...` | Falta un campo, el nombre está vacío o el precio es 0 o negativo. | Completa `reference` y `name`; usa un `normalPrice` mayor que cero u omítelo. |
 | `Invalid specification ...` | Hay una clave no permitida o un valor que no es texto. | Usa solo las claves de la tabla y valores entre comillas. |
 | La imagen no aparece | El patrón glob no incluye esa referencia. | Agrega `'../assets/watches/<referencia>*.webp'`. |
 | La imagen se ve muy pequeña | Falta un ajuste en `mainImageScales`, `cardImageScales` o `imageDisplayScales`. | Ajusta la escala según la sección 1, paso 4. |
@@ -263,10 +264,10 @@ Revisa que el catálogo y el detalle sigan funcionando y que no queden enlaces a
 
 ## 5. Checklist rápido
 
-- [ ] Imagen de portada `<referencia>.webp` en `src/assets/watches/`.
+- [ ] Al menos una imagen de la referencia (`<referencia>.webp` o `<referencia>-N.webp`) en `src/assets/watches/`.
 - [ ] Vistas adicionales con el patrón `<referencia>-N.webp`.
 - [ ] Registro agregado en `docs/data.json`.
-- [ ] `normalPrice` confirmado y mayor que cero.
+- [ ] `normalPrice` confirmado y mayor que cero, u omitido si aún no hay precio.
 - [ ] Especificaciones solo con datos confirmados y claves permitidas.
 - [ ] Patrón glob agregado en `src/data/watches.ts`.
 - [ ] Ajustes visuales revisados si hace falta.

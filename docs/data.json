@@ -1,7 +1,51 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T04:30:53.662Z",
+  "updatedAt": "2026-12-12T08:05:51.000Z",
   "watches": [
+    {
+      "reference": "20292",
+      "name": "Pro Diver",
+      "normalPrice": 380000,
+      "specifications": {
+        "waterResistance": "100 metros",
+        "diameter": "48 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Silicona de alta resistencia y acero inoxidable"
+      }
+    },
+    {
+      "reference": "25520",
+      "name": "Bolt",
+      "normalPrice": 400000,
+      "specifications": {
+        "waterResistance": "100 metros",
+        "diameter": "52 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Acero inoxidable"
+      }
+    },
+    {
+      "reference": "28122",
+      "name": "Aviator",
+      "normalPrice": 400000,
+      "specifications": {
+        "waterResistance": "100 metros",
+        "diameter": "50.5 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Acero inoxidable"
+      }
+    },
+    {
+      "reference": "49851",
+      "name": "Aviator Monte Carlo Casino",
+      "normalPrice": 400000,
+      "specifications": {
+        "waterResistance": "100 metros",
+        "diameter": "50 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Silicona de alta resistencia"
+      }
+    },
     {
       "reference": "17885",
       "name": "Pro Diver",
@@ -21,6 +65,12 @@
       "specifications": {}
     },
     {
+      "reference": "TM-121154",
+      "name": "TechnoMarine Cruise",
+      "normalPrice": 520000,
+      "specifications": {}
+    },
+    {
       "reference": "15252",
       "name": "Pro Diver Dama",
       "normalPrice": 350000,
@@ -33,6 +83,17 @@
         "rotatingBezel": "No",
         "chronograph": "No",
         "calendar": "Sí"
+      }
+    },
+    {
+      "reference": "0133",
+      "name": "Wildflower Dama",
+      "normalPrice": 250000,
+      "specifications": {
+        "waterResistance": "50 metros",
+        "diameter": "21.5 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Acero inoxidable"
       }
     },
     {
@@ -153,12 +214,6 @@
       "reference": "48598",
       "name": "Gran Diver Ocean Voyage Champagne",
       "normalPrice": 380000,
-      "specifications": {}
-    },
-    {
-      "reference": "TM-121154",
-      "name": "TechnoMarine Cruise",
-      "normalPrice": 520000,
       "specifications": {}
     }
   ]
