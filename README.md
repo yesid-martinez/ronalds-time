@@ -2,7 +2,7 @@
 
 A digital watch catalog designed to make it easy to browse, compare, and discover products. The first release will focus on men's watches from **Invicta** and **TechnoMarine**.
 
-> **Project status:** the catalog includes 16 available watches, collection/model/reference search, brand and collection filters, and individual watch pages with related recommendations.
+> **Project status:** the catalog includes 21 available watches, collection/model/reference search, brand and collection filters, and individual watch pages with related recommendations.
 
 ## What we're building
 
@@ -34,34 +34,8 @@ npm run build
 
 ## First-release scope
 
-The catalog currently includes 16 available watches from Invicta and TechnoMarine. `docs/data.json` is the source of truth for each watch's name, reference, normal price, and confirmed specifications. Product images live in `src/assets/watches/` and are matched by reference; the MVP does not need a database.
+The catalog currently includes 21 available watches from Invicta and TechnoMarine. `docs/data.json` is the source of truth for each watch's name, reference, normal price, and confirmed specifications. Product images live in `src/assets/watches/` and are matched by reference; the MVP does not need a database.
 
 The catalog displays normal prices only. Purchase totals and other internal cost data are not part of the catalog data.
 
 This is a catalog, not a store with a cart or payment flow, and it should not promise real-time availability.
-
-## Visual references
-
-These local product images are references for the project:
-
-<p>
-  <img src="src/assets/watches/20072.webp" alt="Invicta watch reference" width="160" />
-  <img src="src/assets/watches/TM-121154.webp" alt="TechnoMarine watch reference" width="160" />
-</p>
-
-For ideas on product presentation and collection layout, see:
-
-- [Ashford's Invicta collection](https://www.ashford.com/en-co/collections/invicta)
-- [Invicta Colombia men's watches](https://invicta.com.co/collections/relojes-para-hombre)
-
-These are research references only. Do not copy their designs, text, or images; Ronald's Time should have its own identity.
-
-## Catalog principles
-
-- Design for small screens first, then adapt the experience for tablets and desktop.
-- Keep product data separate from visual components and give each watch a stable identifier.
-- Show accurate product information; leave unconfirmed details blank.
-- Derive search, filters, and sorting from the catalog rather than duplicating product data.
-- Prioritize accessibility, fast loading, and reserved image space to prevent layout shifts.
-
-For project guidelines and development rules, see [`AGENTS.md`](AGENTS.md).
