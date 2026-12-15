@@ -3,6 +3,39 @@
   "updatedAt": "2026-12-12T18:40:39.000Z",
   "watches": [
     {
+      "reference": "0071",
+      "name": "Pro Diver",
+      "normalPrice": 380000,
+      "specifications": {
+        "waterResistance": "200 metros",
+        "diameter": "48 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Acero inoxidable"
+      }
+    },
+    {
+      "reference": "0073",
+      "name": "Pro Diver",
+      "normalPrice": 380000,
+      "specifications": {
+        "waterResistance": "200 metros",
+        "diameter": "48 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Acero inoxidable"
+      }
+    },
+    {
+      "reference": "47237",
+      "name": "Pro Diver",
+      "normalPrice": 380000,
+      "specifications": {
+        "waterResistance": "200 metros",
+        "diameter": "48 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Acero inoxidable"
+      }
+    },
+    {
       "reference": "20292",
       "name": "Pro Diver",
       "normalPrice": 380000,
@@ -11,6 +44,17 @@
         "diameter": "48 milímetros",
         "caseMaterial": "Acero inoxidable",
         "strap": "Silicona de alta resistencia y acero inoxidable"
+      }
+    },
+    {
+      "reference": "6621",
+      "name": "Specialty",
+      "normalPrice": 350000,
+      "specifications": {
+        "waterResistance": "100 metros",
+        "diameter": "45 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Acero inoxidable"
       }
     },
     {
@@ -53,45 +97,18 @@
       "specifications": {}
     },
     {
-      "reference": "6983",
-      "name": "Pro Diver",
-      "normalPrice": 380000,
-      "specifications": {}
-    },
-    {
       "reference": "1771",
       "name": "Pro Diver",
       "normalPrice": 350000,
       "specifications": {}
     },
     {
-      "reference": "TM-121154",
-      "name": "TechnoMarine Cruise",
-      "normalPrice": 520000,
-      "specifications": {}
-    },
-    {
-      "reference": "15252",
-      "name": "Pro Diver Dama",
-      "normalPrice": 350000,
+      "reference": "44594",
+      "name": "Cerberus",
+      "normalPrice": 1200000,
       "specifications": {
-        "movement": "Cuarzo",
         "waterResistance": "100 metros",
-        "diameter": "38 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Acero inoxidable",
-        "rotatingBezel": "No",
-        "chronograph": "No",
-        "calendar": "Sí"
-      }
-    },
-    {
-      "reference": "0133",
-      "name": "Wildflower Dama",
-      "normalPrice": 300000,
-      "specifications": {
-        "waterResistance": "50 metros",
-        "diameter": "21.5 milímetros",
+        "diameter": "47.00 milímetros",
         "caseMaterial": "Acero inoxidable",
         "strap": "Acero inoxidable"
       }
@@ -154,6 +171,23 @@
       }
     },
     {
+      "reference": "70571",
+      "name": "S1 Rally Glacier",
+      "normalPrice": 650000,
+      "specifications": {
+        "waterResistance": "50 metros",
+        "diameter": "48 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Caucho"
+      }
+    },
+    {
+      "reference": "TM-121154",
+      "name": "TechnoMarine Cruise",
+      "normalPrice": 520000,
+      "specifications": {}
+    },
+    {
       "reference": "TM-225115",
       "name": "TechnoMarine Aqua Quadrant",
       "normalPrice": 550000,
@@ -172,21 +206,6 @@
         "rotatingBezel": "No",
         "chronograph": "Sí",
         "calendar": "Sí"
-      }
-    },
-    {
-      "reference": "25522",
-      "name": "Bolt",
-      "normalPrice": 450000,
-      "specifications": {
-        "movement": "Cuarzo",
-        "waterResistance": "100 metros",
-        "diameter": "52 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Acero inoxidable",
-        "rotatingBezel": "No",
-        "chronograph": "Sí",
-        "calendar": "No"
       }
     },
     {
@@ -217,6 +236,43 @@
       "specifications": {}
     },
     {
+      "reference": "15252",
+      "name": "Pro Diver Dama",
+      "normalPrice": 350000,
+      "specifications": {
+        "movement": "Cuarzo",
+        "waterResistance": "100 metros",
+        "diameter": "38 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Acero inoxidable",
+        "rotatingBezel": "No",
+        "chronograph": "No",
+        "calendar": "Sí"
+      }
+    },
+    {
+      "reference": "0133",
+      "name": "Wildflower Dama",
+      "normalPrice": 300000,
+      "specifications": {
+        "waterResistance": "50 metros",
+        "diameter": "21.5 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Acero inoxidable"
+      }
+    },
+    {
+      "reference": "48142",
+      "name": "Angel Dama",
+      "normalPrice": 320000,
+      "specifications": {
+        "waterResistance": "30 metros",
+        "diameter": "19.50 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Acero inoxidable"
+      }
+    },
+    {
       "reference": "48472",
       "name": "Racing",
       "normalPrice": 450000,
@@ -225,61 +281,6 @@
         "diameter": "43 milímetros",
         "caseMaterial": "Acero inoxidable",
         "strap": "Silicona de alta resistencia"
-      }
-    },
-    {
-      "reference": "0071",
-      "name": "Pro Diver",
-      "normalPrice": 380000,
-      "specifications": {
-        "waterResistance": "200 metros",
-        "diameter": "48 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Acero inoxidable"
-      }
-    },
-    {
-      "reference": "0073",
-      "name": "Pro Diver",
-      "normalPrice": 380000,
-      "specifications": {
-        "waterResistance": "200 metros",
-        "diameter": "48 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Acero inoxidable"
-      }
-    },
-    {
-      "reference": "47237",
-      "name": "Pro Diver",
-      "normalPrice": 380000,
-      "specifications": {
-        "waterResistance": "200 metros",
-        "diameter": "48 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Acero inoxidable"
-      }
-    },
-    {
-      "reference": "6621",
-      "name": "Specialty",
-      "normalPrice": 350000,
-      "specifications": {
-        "waterResistance": "100 metros",
-        "diameter": "45 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Acero inoxidable"
-      }
-    },
-    {
-      "reference": "44594",
-      "name": "Cerberus",
-      "normalPrice": 1200000,
-      "specifications": {
-        "waterResistance": "100 metros",
-        "diameter": "47.00 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Acero inoxidable"
       }
     },
     {
@@ -294,15 +295,25 @@
       }
     },
     {
-      "reference": "48142",
-      "name": "Angel Dama",
-      "normalPrice": 320000,
+      "reference": "25522",
+      "name": "Bolt",
+      "normalPrice": 450000,
       "specifications": {
-        "waterResistance": "30 metros",
-        "diameter": "19.50 milímetros",
+        "movement": "Cuarzo",
+        "waterResistance": "100 metros",
+        "diameter": "52 milímetros",
         "caseMaterial": "Acero inoxidable",
-        "strap": "Acero inoxidable"
+        "strap": "Acero inoxidable",
+        "rotatingBezel": "No",
+        "chronograph": "Sí",
+        "calendar": "No"
       }
+    },
+    {
+      "reference": "6983",
+      "name": "Pro Diver",
+      "normalPrice": 380000,
+      "specifications": {}
     }
   ]
 }

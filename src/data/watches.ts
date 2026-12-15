@@ -92,6 +92,7 @@ const watchImageUrls = import.meta.glob<string>(
     '../assets/watches/48142*.webp',
     '../assets/watches/48472*.webp',
     '../assets/watches/49010*.webp',
+    '../assets/watches/70571*.webp',
   ],
   { eager: true, import: 'default', query: '?url' },
 )
