@@ -3,28 +3,6 @@
   "updatedAt": "2026-12-12T18:40:39.000Z",
   "watches": [
     {
-      "reference": "0071",
-      "name": "Pro Diver",
-      "normalPrice": 380000,
-      "specifications": {
-        "waterResistance": "200 metros",
-        "diameter": "48 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Acero inoxidable"
-      }
-    },
-    {
-      "reference": "0073",
-      "name": "Pro Diver",
-      "normalPrice": 380000,
-      "specifications": {
-        "waterResistance": "200 metros",
-        "diameter": "48 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Acero inoxidable"
-      }
-    },
-    {
       "reference": "47237",
       "name": "Pro Diver",
       "normalPrice": 380000,
@@ -80,23 +58,6 @@
       }
     },
     {
-      "reference": "49851",
-      "name": "Aviator Monte Carlo Casino",
-      "normalPrice": 400000,
-      "specifications": {
-        "waterResistance": "100 metros",
-        "diameter": "50 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Silicona de alta resistencia"
-      }
-    },
-    {
-      "reference": "17885",
-      "name": "Pro Diver",
-      "normalPrice": 380000,
-      "specifications": {}
-    },
-    {
       "reference": "1771",
       "name": "Pro Diver",
       "normalPrice": 350000,
@@ -114,23 +75,6 @@
       }
     },
     {
-      "reference": "69003",
-      "name": "S1 Rally",
-      "normalPrice": 650000,
-      "specifications": {
-        "movement": "Automático",
-        "diameter": "48 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Silicona de alta resistencia"
-      }
-    },
-    {
-      "reference": "49021",
-      "name": "S1 Rally",
-      "normalPrice": 700000,
-      "specifications": {}
-    },
-    {
       "reference": "70101",
       "name": "Celestial Deep Space Jupiter",
       "normalPrice": 950000,
@@ -143,21 +87,6 @@
         "rotatingBezel": "No",
         "chronograph": "No",
         "calendar": "No"
-      }
-    },
-    {
-      "reference": "50739",
-      "name": "Reserve Deadpool",
-      "normalPrice": 1100000,
-      "specifications": {
-        "movement": "Cuarzo Suizo",
-        "waterResistance": "200 metros",
-        "diameter": "53 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Silicona de alta resistencia y acero inoxidable",
-        "rotatingBezel": "No",
-        "chronograph": "Sí",
-        "calendar": "Sí"
       }
     },
     {
@@ -234,21 +163,6 @@
       "name": "Gran Diver Ocean Voyage Champagne",
       "normalPrice": 380000,
       "specifications": {}
-    },
-    {
-      "reference": "15252",
-      "name": "Pro Diver Dama",
-      "normalPrice": 350000,
-      "specifications": {
-        "movement": "Cuarzo",
-        "waterResistance": "100 metros",
-        "diameter": "38 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Acero inoxidable",
-        "rotatingBezel": "No",
-        "chronograph": "No",
-        "calendar": "Sí"
-      }
     },
     {
       "reference": "0133",
