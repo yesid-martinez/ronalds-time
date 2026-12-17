@@ -47,17 +47,6 @@
       }
     },
     {
-      "reference": "28122",
-      "name": "Aviator",
-      "normalPrice": 420000,
-      "specifications": {
-        "waterResistance": "100 metros",
-        "diameter": "50.5 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Acero inoxidable"
-      }
-    },
-    {
       "reference": "1771",
       "name": "Pro Diver",
       "normalPrice": 350000,
@@ -207,27 +196,6 @@
         "caseMaterial": "Acero inoxidable",
         "strap": "Silicona de alta resistencia"
       }
-    },
-    {
-      "reference": "25522",
-      "name": "Bolt",
-      "normalPrice": 450000,
-      "specifications": {
-        "movement": "Cuarzo",
-        "waterResistance": "100 metros",
-        "diameter": "52 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Acero inoxidable",
-        "rotatingBezel": "No",
-        "chronograph": "Sí",
-        "calendar": "No"
-      }
-    },
-    {
-      "reference": "6983",
-      "name": "Pro Diver",
-      "normalPrice": 380000,
-      "specifications": {}
     }
   ]
 }
