@@ -12,9 +12,16 @@ import WaterResistanceGuide from './pages/WaterResistanceGuide'
 import OpinionsPage from './pages/OpinionsPage'
 import HomePage from './pages/HomePage'
 import AboutPage from './pages/AboutPage'
-import { getWatches } from './data/catalog'
+import { catalogUpdatedAt, getWatches } from './data/catalog'
 
 const catalogWatches = getWatches()
+const catalogUpdateDate = new Date(catalogUpdatedAt)
+const catalogUpdateLabel = Number.isNaN(catalogUpdateDate.getTime())
+  ? null
+  : new Intl.DateTimeFormat('es-CO', {
+      dateStyle: 'long',
+      timeZone: 'UTC',
+    }).format(catalogUpdateDate)
 
 function getWatchIdFromHash(hash: string) {
   const match = hash.match(/^#reloj\/(.+)$/)
@@ -387,6 +394,12 @@ function App() {
           <p className="catalog-intro__eyebrow">Catálogo</p>
           <h1 id="catalog-title">Relojería Invicta y TechnoMarine</h1>
           <p>Explora nuestros modelos disponibles.</p>
+          {catalogUpdateLabel && (
+            <p>
+              Catálogo actualizado el{' '}
+              <time dateTime={catalogUpdatedAt}>{catalogUpdateLabel}</time>
+            </p>
+          )}
         </section>
 
         <CatalogFilters
