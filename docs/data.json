@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T18:40:39.000Z",
+  "updatedAt": "2026-12-18",
   "watches": [
     {
       "reference": "47237",
@@ -9,6 +9,29 @@
       "specifications": {
         "waterResistance": "200 metros",
         "diameter": "48 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Acero inoxidable"
+      }
+    },
+    {
+      "reference": "48117",
+      "name": "Pro Diver",
+      "normalPrice": 350000,
+      "specifications": {
+        "waterResistance": "100 metros",
+        "diameter": "43 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Acero inoxidable"
+      }
+    },
+    {
+      "reference": "8929OB",
+      "name": "Pro Diver Automático",
+      "normalPrice": 350000,
+      "specifications": {
+        "waterResistance": "200 metros",
+        "diameter": "40 milímetros",
+        "movement": "Automático",
         "caseMaterial": "Acero inoxidable",
         "strap": "Acero inoxidable"
       }
@@ -53,14 +76,35 @@
       "specifications": {}
     },
     {
-      "reference": "44594",
-      "name": "Cerberus",
-      "normalPrice": 1200000,
+      "reference": "29709",
+      "name": "S1 Rally Dualshift",
+      "normalPrice": 600000,
       "specifications": {
-        "waterResistance": "100 metros",
-        "diameter": "47.00 milímetros",
+        "movement": "Cuarzo",
         "caseMaterial": "Acero inoxidable",
-        "strap": "Acero inoxidable"
+        "strap": "Silicona de alta resistencia"
+      }
+    },
+    {
+      "reference": "69003",
+      "name": "S1 Rally",
+      "normalPrice": 650000,
+      "specifications": {
+        "movement": "Automático",
+        "diameter": "48 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Silicona de alta resistencia"
+      }
+    },
+    {
+      "reference": "70571",
+      "name": "S1 Rally Glacier",
+      "normalPrice": 650000,
+      "specifications": {
+        "waterResistance": "50 metros",
+        "diameter": "48 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Caucho"
       }
     },
     {
@@ -79,24 +123,14 @@
       }
     },
     {
-      "reference": "29709",
-      "name": "S1 Rally Dualshift",
-      "normalPrice": 600000,
+      "reference": "44594",
+      "name": "Cerberus",
+      "normalPrice": 1200000,
       "specifications": {
-        "movement": "Cuarzo",
+        "waterResistance": "100 metros",
+        "diameter": "47 milímetros",
         "caseMaterial": "Acero inoxidable",
-        "strap": "Silicona de alta resistencia"
-      }
-    },
-    {
-      "reference": "70571",
-      "name": "S1 Rally Glacier",
-      "normalPrice": 650000,
-      "specifications": {
-        "waterResistance": "50 metros",
-        "diameter": "48 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Caucho"
+        "strap": "Acero inoxidable"
       }
     },
     {
@@ -149,7 +183,7 @@
     },
     {
       "reference": "48598",
-      "name": "Gran Diver Ocean Voyage Champagne",
+      "name": "Gran Diver Ocean Voyage",
       "normalPrice": 380000,
       "specifications": {}
     },
@@ -176,9 +210,48 @@
       }
     },
     {
+      "reference": "49010",
+      "name": "S1 Rally Interstellar",
+      "specifications": {
+        "waterResistance": "30 metros",
+        "diameter": "41 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Silicona de alta resistencia"
+      }
+    },
+    {
+      "reference": "49031",
+      "name": "S1 Rally",
+      "specifications": {
+        "waterResistance": "30 metros",
+        "diameter": "44 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Silicona de alta resistencia"
+      }
+    },
+    {
+      "reference": "49024",
+      "name": "S1 Rally",
+      "specifications": {
+        "waterResistance": "30 metros",
+        "diameter": "41 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Silicona de alta resistencia"
+      }
+    },
+    {
+      "reference": "49605",
+      "name": "Aviator Zulu Time Hombre",
+      "specifications": {
+        "waterResistance": "100 metros",
+        "diameter": "50 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Acero inoxidable"
+      }
+    },
+    {
       "reference": "48472",
       "name": "Racing",
-      "normalPrice": 450000,
       "specifications": {
         "waterResistance": "50 metros",
         "diameter": "43 milímetros",
@@ -187,12 +260,69 @@
       }
     },
     {
-      "reference": "49010",
-      "name": "S1 Rally Interstellar",
-      "normalPrice": 750000,
+      "reference": "48477",
+      "name": "Racing",
+      "specifications": {
+        "waterResistance": "50 metros",
+        "diameter": "43 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Silicona de alta resistencia"
+      }
+    },
+    {
+      "reference": "69663",
+      "name": "Racing",
+      "specifications": {
+        "waterResistance": "50 metros",
+        "diameter": "43.5 milímetros",
+        "strap": "Silicona de alta resistencia"
+      }
+    },
+    {
+      "reference": "69660",
+      "name": "Racing",
+      "specifications": {
+        "waterResistance": "50 metros",
+        "diameter": "43.5 milímetros",
+        "strap": "Silicona de alta resistencia"
+      }
+    },
+    {
+      "reference": "69837",
+      "name": "Speedway",
       "specifications": {
         "waterResistance": "30 metros",
-        "diameter": "41 milímetros",
+        "diameter": "50 milímetros",
+        "caseMaterial": "Acero",
+        "strap": "Silicona de alta resistencia"
+      }
+    },
+    {
+      "reference": "69834",
+      "name": "Speedway",
+      "specifications": {
+        "waterResistance": "30 metros",
+        "diameter": "50 milímetros",
+        "caseMaterial": "Acero",
+        "strap": "Silicona de alta resistencia"
+      }
+    },
+    {
+      "reference": "69838",
+      "name": "Speedway",
+      "specifications": {
+        "waterResistance": "30 metros",
+        "diameter": "50 milímetros",
+        "caseMaterial": "Acero",
+        "strap": "Silicona de alta resistencia"
+      }
+    },
+    {
+      "reference": "50678",
+      "name": "Speedway",
+      "specifications": {
+        "waterResistance": "100 metros",
+        "diameter": "50 milímetros",
         "caseMaterial": "Acero inoxidable",
         "strap": "Silicona de alta resistencia"
       }

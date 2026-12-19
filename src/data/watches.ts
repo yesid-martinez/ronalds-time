@@ -65,27 +65,17 @@ const watchImageUrls = import.meta.glob<string>(
   [
     '../assets/watches/14330*.webp',
     '../assets/watches/20072*.webp',
-    '../assets/watches/25522*.webp',
     '../assets/watches/29709*.webp',
-    '../assets/watches/49021*.webp',
     '../assets/watches/46037*.webp',
     '../assets/watches/48598*.webp',
-    '../assets/watches/15252*.webp',
     '../assets/watches/70101*.webp',
-    '../assets/watches/50739*.webp',
     '../assets/watches/TM-121154*.webp',
     '../assets/watches/TM-225115*.webp',
-    '../assets/watches/6983*.webp',
     '../assets/watches/69003*.webp',
     '../assets/watches/1771*.webp',
-    '../assets/watches/17885*.webp',
     '../assets/watches/0133*.webp',
     '../assets/watches/20292*.webp',
     '../assets/watches/25520*.webp',
-    '../assets/watches/28122*.webp',
-    '../assets/watches/49851*.webp',
-    '../assets/watches/0071*.webp',
-    '../assets/watches/0073*.webp',
     '../assets/watches/6621*.webp',
     '../assets/watches/44594*.webp',
     '../assets/watches/47237*.webp',
@@ -93,6 +83,30 @@ const watchImageUrls = import.meta.glob<string>(
     '../assets/watches/48472*.webp',
     '../assets/watches/49010*.webp',
     '../assets/watches/70571*.webp',
+    '../assets/watches/49605*.webp',
+    '../assets/watches/8929OB*.webp',
+    '../assets/watches/48117*.webp',
+    '../assets/watches/48477*.webp',
+    '../assets/watches/49024*.webp',
+    '../assets/watches/69663*.webp',
+    '../assets/watches/69837*.webp',
+    '../assets/watches/49031*.webp',
+    '../assets/watches/69834*.webp',
+    '../assets/watches/69838*.webp',
+    '../assets/watches/50678*.webp',
+    '../assets/watches/69660*.webp',
+
+    // Referencias no disponibles
+    // '../assets/watches/0071*.webp',
+    // '../assets/watches/0073*.webp',
+    // '../assets/watches/6983*.webp',
+    // '../assets/watches/15252*.webp',
+    // '../assets/watches/17885*.webp',
+    // '../assets/watches/25522*.webp',
+    // '../assets/watches/28122*.webp',
+    // '../assets/watches/49021*.webp',
+    // '../assets/watches/49851*.webp',
+    // '../assets/watches/50739*.webp',
   ],
   { eager: true, import: 'default', query: '?url' },
 )
@@ -206,10 +220,6 @@ function getWatchImages(brand: WatchBrand, reference: string) {
     })
     .sort((first, second) => first.index - second.index)
 
-  if (images.length === 0) {
-    throw new Error(`Missing images for catalog reference ${reference}.`)
-  }
-
   return images.map(({ src, filename }, position) => ({
     src,
     displayScale: imageDisplayScales.get(filename),
@@ -233,29 +243,34 @@ function getSpecifications(
   })
 }
 
-export const watches: Watch[] = readCatalogWatches(catalogData.watches).map(
-  (catalogWatch) => {
+export const watches = readCatalogWatches(catalogData.watches).flatMap(
+  (catalogWatch): Watch[] => {
     const brand = getBrand(catalogWatch.reference)
+    const images = getWatchImages(brand, catalogWatch.reference)
+    if (!images.length) return []
+
     const name =
       brand === 'TechnoMarine'
         ? catalogWatch.name.replace(/^TechnoMarine\s+/, '')
         : catalogWatch.name
 
-    return {
-      id: `${brand.toLowerCase()}-${catalogWatch.reference.toLowerCase()}`,
-      brand,
-      reference: catalogWatch.reference,
-      name,
-      collection: getCollection(catalogWatch.name),
-      images: getWatchImages(brand, catalogWatch.reference),
-      ...(catalogWatch.normalPrice === undefined
-        ? {}
-        : { price: watchPrice(catalogWatch.normalPrice) }),
-      ...(brand === 'Invicta'
-        ? { imageScale: mainImageScales.get(catalogWatch.reference) ?? 0.78 }
-        : {}),
-      cardImageScale: cardImageScales.get(catalogWatch.reference),
-      specifications: getSpecifications(catalogWatch.specifications),
-    }
+    return [
+      {
+        id: `${brand.toLowerCase()}-${catalogWatch.reference.toLowerCase()}`,
+        brand,
+        reference: catalogWatch.reference,
+        name,
+        collection: getCollection(catalogWatch.name),
+        images,
+        ...(catalogWatch.normalPrice === undefined
+          ? {}
+          : { price: watchPrice(catalogWatch.normalPrice) }),
+        ...(brand === 'Invicta'
+          ? { imageScale: mainImageScales.get(catalogWatch.reference) ?? 0.78 }
+          : {}),
+        cardImageScale: cardImageScales.get(catalogWatch.reference),
+        specifications: getSpecifications(catalogWatch.specifications),
+      },
+    ]
   },
 )
