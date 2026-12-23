@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-22",
   "watches": [
     {
       "reference": "47237",
@@ -37,25 +37,25 @@
       }
     },
     {
-      "reference": "20292",
-      "name": "Pro Diver",
-      "normalPrice": 380000,
+      "reference": "49605",
+      "name": "Aviator Zulu Time",
+      "normalPrice": 600000,
       "specifications": {
         "waterResistance": "100 metros",
-        "diameter": "48 milímetros",
+        "diameter": "50 milímetros",
         "caseMaterial": "Acero inoxidable",
-        "strap": "Silicona de alta resistencia y acero inoxidable"
+        "strap": "Acero inoxidable"
       }
     },
     {
-      "reference": "6621",
-      "name": "Specialty",
-      "normalPrice": 350000,
+      "reference": "48472",
+      "name": "Racing",
+      "normalPrice": 420000,
       "specifications": {
-        "waterResistance": "100 metros",
-        "diameter": "45 milímetros",
+        "waterResistance": "50 metros",
+        "diameter": "43 milímetros",
         "caseMaterial": "Acero inoxidable",
-        "strap": "Acero inoxidable"
+        "strap": "Silicona de alta resistencia"
       }
     },
     {
@@ -140,12 +140,6 @@
       "specifications": {}
     },
     {
-      "reference": "TM-225115",
-      "name": "TechnoMarine Aqua Quadrant",
-      "normalPrice": 550000,
-      "specifications": {}
-    },
-    {
       "reference": "20072",
       "name": "Speedway",
       "normalPrice": 420000,
@@ -167,27 +161,6 @@
       "specifications": {}
     },
     {
-      "reference": "14330",
-      "name": "Specialty Tonneau",
-      "normalPrice": 380000,
-      "specifications": {
-        "movement": "Cuarzo",
-        "waterResistance": "30 metros",
-        "diameter": "43 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Cuero",
-        "rotatingBezel": "No",
-        "chronograph": "Sí",
-        "calendar": "Sí"
-      }
-    },
-    {
-      "reference": "48598",
-      "name": "Gran Diver Ocean Voyage",
-      "normalPrice": 380000,
-      "specifications": {}
-    },
-    {
       "reference": "0133",
       "name": "Wildflower Dama",
       "normalPrice": 300000,
@@ -204,7 +177,7 @@
       "normalPrice": 320000,
       "specifications": {
         "waterResistance": "30 metros",
-        "diameter": "19.50 milímetros",
+        "diameter": "19.5 milímetros",
         "caseMaterial": "Acero inoxidable",
         "strap": "Acero inoxidable"
       }
@@ -221,17 +194,6 @@
       }
     },
     {
-      "reference": "49031",
-      "name": "S1 Rally",
-      "normalPrice": 650000,
-      "specifications": {
-        "waterResistance": "30 metros",
-        "diameter": "44 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Silicona de alta resistencia"
-      }
-    },
-    {
       "reference": "49024",
       "name": "S1 Rally",
       "normalPrice": 700000,
@@ -243,23 +205,12 @@
       }
     },
     {
-      "reference": "49605",
-      "name": "Aviator Zulu Time Hombre",
-      "normalPrice": 600000,
+      "reference": "49031",
+      "name": "S1 Rally",
+      "normalPrice": 650000,
       "specifications": {
-        "waterResistance": "100 metros",
-        "diameter": "50 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Acero inoxidable"
-      }
-    },
-    {
-      "reference": "48472",
-      "name": "Racing",
-      "normalPrice": 420000,
-      "specifications": {
-        "waterResistance": "50 metros",
-        "diameter": "43 milímetros",
+        "waterResistance": "30 metros",
+        "diameter": "44 milímetros",
         "caseMaterial": "Acero inoxidable",
         "strap": "Silicona de alta resistencia"
       }
@@ -340,70 +291,59 @@
       }
     },
     {
-      "reference": "35680",
-      "name": "Specialty",
-      "normalPrice": 280000,
+      "reference": "37634",
+      "name": "Aviator",
+      "normalPrice": 320000,
       "specifications": {
         "waterResistance": "100 metros",
-        "diameter": "45 milímetros",
+        "diameter": "49 milímetros",
         "caseMaterial": "Acero inoxidable",
         "strap": "Silicona de alta resistencia"
+      }
+    },
+    {
+      "reference": "48900",
+      "name": "Specialty",
+      "normalPrice": 500000,
+      "specifications": {
+        "waterResistance": "30 metros",
+        "diameter": "46 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Acero inoxidable"
+      }
+    },
+    {
+      "reference": "21660",
+      "name": "Specialty",
+      "normalPrice": 350000,
+      "specifications": {
+        "waterResistance": "100 metros",
+        "diameter": "44 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Acero inoxidable"
+      }
+    },
+    {
+      "reference": "34020",
+      "name": "I-Force",
+      "normalPrice": 350000,
+      "specifications": {
+        "waterResistance": "100 metros",
+        "diameter": "50 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Silicona de alta resistencia y acero inoxidable"
+      }
+    },
+    {
+      "reference": "48114",
+      "name": "Bolt Dama",
+      "normalPrice": 320000,
+      "specifications": {
+        "waterResistance": "100 metros",
+        "diameter": "37 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Acero inoxidable"
+      }
     }
-  },
-  {
-    "reference": "37634",
-    "name": "Aviator",
-    "normalPrice": 320000,
-    "specifications": {
-      "waterResistance": "100 metros",
-      "diameter": "49 milímetros",
-      "caseMaterial": "Acero inoxidable",
-      "strap": "Silicona de alta resistencia"
-    }
-  },
-  {
-    "reference": "48900",
-    "name": "Specialty",
-    "normalPrice": 500000,
-    "specifications": {
-      "waterResistance": "30 metros",
-      "diameter": "46 milímetros",
-      "caseMaterial": "Acero inoxidable",
-      "strap": "Acero inoxidable"
-    }
-  },
-  {
-    "reference": "21660",
-    "name": "Specialty",
-    "normalPrice": 350000,
-    "specifications": {
-      "waterResistance": "100 metros",
-      "diameter": "44 milímetros",
-      "caseMaterial": "Acero inoxidable",
-      "strap": "Acero inoxidable"
-    }
-  },
-  {
-    "reference": "34020",
-    "name": "I-Force",
-    "normalPrice": 350000,
-    "specifications": {
-      "waterResistance": "100 metros",
-      "diameter": "50 milímetros",
-      "caseMaterial": "Acero inoxidable",
-      "strap": "Silicona de alta resistencia y acero inoxidable"
-    }
-  },
-  {
-    "reference": "48114",
-    "name": "Bolt Dama",
-    "normalPrice": 320000,
-    "specifications": {
-      "waterResistance": "100 metros",
-      "diameter": "37 milímetros",
-      "caseMaterial": "Acero inoxidable",
-      "strap": "Acero inoxidable"
-    }
-  }
   ]
 }

@@ -35,48 +35,51 @@ const allowedWatchKeys = new Set([
 ])
 const allowedSpecificationKeys = new Set(Object.keys(specificationLabels))
 const imageDisplayScales = new Map<string, number>([
-  ['14330-4.webp', 0.82],
-  ['14330-5.webp', 0.82],
   ['20072-2.webp', 0.82],
-  ['25522-2.webp', 0.82],
   ['29709-2.webp', 0.82],
-  ['49021-2.webp', 0.82],
-  ['48598-2.webp', 0.82],
-  ['TM-225115-2.webp', 0.82],
   ['TM-121154-4.webp', 0.82],
   ['70101-2.webp', 0.82],
-  ['50739-2.webp', 0.9],
-  ['50739-3.webp', 0.9],
-  ['15252-4.webp', 0.82],
-  ['15252-6.webp', 0.82],
-  ['15252-3.webp', 0.56],
   ['0133-2.webp', 0.5],
-  ['20292-5.webp', 0.82],
+
+  // Referencias no disponibles
+  // ['14330-4.webp', 0.82],
+  // ['14330-5.webp', 0.82],
+  // ['25522-2.webp', 0.82],
+  // ['49021-2.webp', 0.82],
+  // ['48598-2.webp', 0.82],
+  // ['TM-225115-2.webp', 0.82],
+  // ['50739-2.webp', 0.9],
+  // ['50739-3.webp', 0.9],
+  // ['15252-4.webp', 0.82],
+  // ['15252-6.webp', 0.82],
+  // ['15252-3.webp', 0.56],
+  // ['20292-5.webp', 0.82],
 ])
 const mainImageScales = new Map<string, number>([
-  ['15252', 0.78],
   ['0133', 0.56],
   ['48142', 0.56],
+  ['48114', 0.7],
+
+  // Referencias no disponibles
+  // ['15252', 0.78],
 ])
 const cardImageScales = new Map<string, number>([
-  ['50739', 0.95],
+  ['9211', 0.7],
+
+  // Referencias no disponibles
+  // ['50739', 0.95],
 ])
 const watchImageUrls = import.meta.glob<string>(
   [
-    '../assets/watches/14330*.webp',
     '../assets/watches/20072*.webp',
     '../assets/watches/29709*.webp',
     '../assets/watches/46037*.webp',
-    '../assets/watches/48598*.webp',
     '../assets/watches/70101*.webp',
     '../assets/watches/TM-121154*.webp',
-    '../assets/watches/TM-225115*.webp',
     '../assets/watches/69003*.webp',
     '../assets/watches/1771*.webp',
     '../assets/watches/0133*.webp',
-    '../assets/watches/20292*.webp',
     '../assets/watches/25520*.webp',
-    '../assets/watches/6621*.webp',
     '../assets/watches/44594*.webp',
     '../assets/watches/47237*.webp',
     '../assets/watches/48142*.webp',
@@ -95,7 +98,6 @@ const watchImageUrls = import.meta.glob<string>(
     '../assets/watches/50678*.webp',
     '../assets/watches/69660*.webp',
     '../assets/watches/9211*.webp',
-    '../assets/watches/35680*.webp',
     '../assets/watches/37634*.webp',
     '../assets/watches/48900*.webp',
     '../assets/watches/21660*.webp',
@@ -105,15 +107,21 @@ const watchImageUrls = import.meta.glob<string>(
     // Referencias no disponibles
     // '../assets/watches/0071*.webp',
     // '../assets/watches/0073*.webp',
+    // '../assets/watches/6621*.webp',
     // '../assets/watches/6983*.webp',
+    // '../assets/watches/14330*.webp',
     // '../assets/watches/15252*.webp',
     // '../assets/watches/17885*.webp',
+    // '../assets/watches/20292*.webp',
     // '../assets/watches/25522*.webp',
     // '../assets/watches/28122*.webp',
+    // '../assets/watches/35680*.webp',
     // '../assets/watches/48477*.webp',
+    // '../assets/watches/48598*.webp',
     // '../assets/watches/49021*.webp',
     // '../assets/watches/49851*.webp',
     // '../assets/watches/50739*.webp',
+    // '../assets/watches/TM-225115*.webp',
   ],
   { eager: true, import: 'default', query: '?url' },
 )

@@ -29,3 +29,5 @@ docs/*
 *.sw?
 .vercel
 .env*
+
+old-data.json
