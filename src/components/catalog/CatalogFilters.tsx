@@ -18,7 +18,6 @@ interface Props {
   watches: readonly Watch[]
   filters: Filters
   onChange: (next: Filters) => void
-  count: number
 }
 
 function unique(values: (string | undefined)[]) {
@@ -36,11 +35,9 @@ export default function CatalogFilters({
   watches,
   filters,
   onChange,
-  count,
 }: Props) {
   const panel = useRef<HTMLDialogElement>(null)
   const active = (Object.keys(labels) as Key[]).filter((k) => filters[k])
-  const result = count === 1 ? '1 reloj' : `${count} relojes`
 
   function change(key: keyof Filters, value: string) {
     const next = { ...filters, [key]: value }
@@ -133,21 +130,20 @@ export default function CatalogFilters({
         <div className="panel-actions">
           <button onClick={() => onChange(defaults)}>Limpiar</button>
           <button className="button" onClick={() => panel.current?.close()}>
-            Ver {result}
+            Ver resultados
           </button>
         </div>
       </dialog>
-      <div className="active-filters">
-        <span role="status">{result}</span>
-        {active.map((key) => (
-          <button key={key} onClick={() => change(key, '')}>
-            {labels[key]} · {display(key, filters[key])} ×
-          </button>
-        ))}
-        {(active.length > 0 || filters.sort) && (
+      {(active.length > 0 || filters.sort) && (
+        <div className="active-filters">
+          {active.map((key) => (
+            <button key={key} onClick={() => change(key, '')}>
+              {labels[key]} · {display(key, filters[key])} ×
+            </button>
+          ))}
           <button onClick={() => onChange(defaults)}>Restablecer</button>
-        )}
-      </div>
+        </div>
+      )}
     </>
   )
 }

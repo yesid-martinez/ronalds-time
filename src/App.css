@@ -250,7 +250,10 @@ dialog::backdrop {
   align-items: center;
   flex-wrap: wrap;
   gap: 0.6rem;
-  padding-block: 1rem;
+  margin-top: 1rem;
+}
+.catalog-results {
+  margin-top: 1.5rem;
 }
 .active-filters button {
   background: var(--paper);
@@ -575,6 +578,10 @@ dialog::backdrop {
   }
 }
 @media (min-width: 1024px) {
+  .zoom {
+    width: min(90vw, 56rem);
+    height: min(90dvh, 50rem);
+  }
   .header-inner {
     display: flex;
     justify-content: space-between;

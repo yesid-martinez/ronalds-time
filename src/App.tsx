@@ -69,7 +69,6 @@ function App() {
           watches={catalogWatches}
           filters={filters}
           onChange={setFilters}
-          count={visibleWatches.length}
         />
         <section className="catalog-results" aria-labelledby="results-title">
           <div className="sr-only">
