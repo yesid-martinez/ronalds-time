@@ -16,7 +16,11 @@ const socialProfiles = [
   },
 ] as const
 
-function SocialIcon({ name }: { name: (typeof socialProfiles)[number]['icon'] }) {
+function SocialIcon({
+  name,
+}: {
+  name: (typeof socialProfiles)[number]['icon']
+}) {
   if (name === 'instagram') {
     return (
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -50,7 +54,14 @@ function SocialIcon({ name }: { name: (typeof socialProfiles)[number]['icon'] })
 
 function SocialLinks({ className = '' }: { className?: string }) {
   return (
-    <nav className={`social-links ${className}`.trim()} aria-label="Redes sociales">
+    <nav
+      className={`social-links ${className}`.trim()}
+      aria-label={
+        className === 'social-links--footer'
+          ? 'Redes sociales del pie'
+          : 'Redes sociales'
+      }
+    >
       {socialProfiles.map((profile) => (
         <a
           key={profile.name}

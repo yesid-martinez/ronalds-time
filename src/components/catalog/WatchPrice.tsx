@@ -12,16 +12,12 @@ const priceFormatter = new Intl.NumberFormat('es-CO', {
   maximumFractionDigits: 0,
 })
 
-function formatWatchPrice(amount: number) {
-  return priceFormatter.format(amount)
-}
-
 function WatchPrice({ price, variant = 'card' }: WatchPriceProps) {
   return (
     <p className={`watch-price watch-price--${variant}`}>
       <span className="watch-price__group">
         <strong className="watch-price__regular-price">
-          {formatWatchPrice(price.regular)}
+          {priceFormatter.format(price.regular)}
         </strong>
       </span>
     </p>

@@ -22,16 +22,16 @@ function SiteFooter() {
             <nav className="site-footer__links" aria-label="Enlaces del sitio">
               <a href="/">Inicio</a>
               <a href="/catalogo">Catálogo</a>
-              <a href="/#preguntas">Garantía y preguntas frecuentes</a>
+              <a href="/preguntas-frecuentes">Preguntas frecuentes</a>
               <a href="/resistencia-al-agua">Resistencia al agua</a>
-              <a href="/opiniones">Opiniones</a>
+              <a href="/garantia">Garantía</a>
               <a href="/quienes-somos">Quiénes somos</a>
             </nav>
           </section>
 
           <section className="site-footer__section">
             <h2>Atención y pagos</h2>
-            <PaymentMethods className="payment-methods--footer" />
+            <PaymentMethods />
             <a
               className="site-footer__contact"
               href={contactHref}

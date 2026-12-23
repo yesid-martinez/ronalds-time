@@ -1,99 +1,153 @@
-import type { WatchBrand } from '../../types/watch'
+import { Search, SlidersHorizontal, X } from 'lucide-react'
+import { useRef } from 'react'
+import { defaults, type Filters } from '../../data/discovery'
+import type { Watch } from '../../types/watch'
 
-export type BrandFilter = 'all' | WatchBrand
+const labels = {
+  query: 'Buscar',
+  brand: 'Marca',
+  collection: 'Colección',
+  movement: 'Movimiento',
+  size: 'Diámetro de caja',
+  audience: 'Género',
+}
+type Key = keyof typeof labels
+const facets = ['brand', 'collection', 'movement', 'size', 'audience'] as const
 
-interface CatalogFiltersProps {
-  variant?: 'full' | 'mobile-facets'
-  query: string
-  brand: BrandFilter
-  collection: string
-  collections: readonly string[]
-  onQueryChange: (query: string) => void
-  onBrandChange: (brand: BrandFilter) => void
-  onCollectionChange: (collection: string) => void
+interface Props {
+  watches: readonly Watch[]
+  filters: Filters
+  onChange: (next: Filters) => void
+  count: number
 }
 
-function getBrandFilter(value: string): BrandFilter {
-  if (value === 'Invicta' || value === 'TechnoMarine') {
-    return value
-  }
-
-  return 'all'
-}
-
-function getCollectionFilter(
-  value: string,
-  collections: readonly string[],
-): string {
-  return collections.includes(value) ? value : 'all'
-}
-
-function CatalogFilters({
-  variant = 'full',
-  query,
-  brand,
-  collection,
-  collections,
-  onQueryChange,
-  onBrandChange,
-  onCollectionChange,
-}: CatalogFiltersProps) {
-  const idPrefix = variant === 'mobile-facets' ? 'mobile-' : ''
-
-  return (
-    <div className={`catalog-filters catalog-filters--${variant}`}>
-      <div className="catalog-filters__field catalog-filters__search">
-        <label htmlFor={`${idPrefix}watch-search`}>
-          Buscar por colección, modelo o referencia
-        </label>
-        <input
-          id={`${idPrefix}watch-search`}
-          type="search"
-          value={query}
-          onChange={(event) => onQueryChange(event.target.value)}
-          placeholder="Ej. Pro Diver, S1 Rally o 20072"
-          autoComplete="off"
-        />
-      </div>
-
-      <div className="catalog-filters__field catalog-filters__brand">
-        <label htmlFor={`${idPrefix}brand-filter`}>Filtrar por marca</label>
-        <select
-          id={`${idPrefix}brand-filter`}
-          value={brand}
-          onChange={(event) =>
-            onBrandChange(getBrandFilter(event.currentTarget.value))
-          }
-        >
-          <option value="all">Todas las marcas</option>
-          <option value="Invicta">Invicta</option>
-          <option value="TechnoMarine">TechnoMarine</option>
-        </select>
-      </div>
-
-      <div className="catalog-filters__field catalog-filters__collection">
-        <label htmlFor={`${idPrefix}collection-filter`}>
-          Filtrar por colección
-        </label>
-        <select
-          id={`${idPrefix}collection-filter`}
-          value={collection}
-          onChange={(event) =>
-            onCollectionChange(
-              getCollectionFilter(event.currentTarget.value, collections),
-            )
-          }
-        >
-          <option value="all">Todas las colecciones</option>
-          {collections.map((item) => (
-            <option key={item} value={item}>
-              {item}
-            </option>
-          ))}
-        </select>
-      </div>
-    </div>
+function unique(values: (string | undefined)[]) {
+  return Array.from(new Set(values.filter((v): v is string => !!v))).sort(
+    (a, b) => a.localeCompare(b, 'es', { numeric: true }),
   )
 }
 
-export default CatalogFilters
+function display(key: Key, value: string) {
+  if (key === 'size') return value.replace('.', ',') + ' mm'
+  return value
+}
+
+export default function CatalogFilters({
+  watches,
+  filters,
+  onChange,
+  count,
+}: Props) {
+  const panel = useRef<HTMLDialogElement>(null)
+  const active = (Object.keys(labels) as Key[]).filter((k) => filters[k])
+  const result = count === 1 ? '1 reloj' : `${count} relojes`
+
+  function change(key: keyof Filters, value: string) {
+    const next = { ...filters, [key]: value }
+    if (key === 'brand') next.collection = ''
+    onChange(next)
+  }
+
+  return (
+    <>
+      <div className="tools">
+        <div className="search">
+          <Search size={19} />
+          <input
+            id="watch-search"
+            type="search"
+            aria-label="Buscar por marca, modelo o referencia"
+            placeholder="Buscar modelo o referencia"
+            value={filters.query}
+            onChange={(e) => change('query', e.target.value)}
+          />
+        </div>
+        <button
+          type="button"
+          onClick={() => panel.current?.showModal()}
+          aria-haspopup="dialog"
+        >
+          <SlidersHorizontal size={18} /> Filtros
+          {active.length ? ` (${active.length})` : ''}
+        </button>
+        <select
+          aria-label="Ordenar por"
+          value={filters.sort}
+          onChange={(e) => change('sort', e.target.value)}
+        >
+          <option value="">Ordenar por</option>
+          <option value="asc">Menor precio</option>
+          <option value="desc">Mayor precio</option>
+        </select>
+      </div>
+      <dialog
+        className="filter-panel"
+        ref={panel}
+        aria-labelledby="filter-title"
+      >
+        <div className="panel-heading">
+          <h2 id="filter-title">Filtros</h2>
+          <button
+            onClick={() => panel.current?.close()}
+            aria-label="Cerrar filtros"
+            className="icon"
+          >
+            <X />
+          </button>
+        </div>
+        <div className="filter-fields">
+          <p className="filter-hint">
+            Los filtros solo incluyen relojes con ese dato confirmado.
+          </p>
+          {facets.map((key) => {
+            const candidates =
+              key === 'collection' && filters.brand
+                ? watches.filter((w) => w.brand === filters.brand)
+                : watches
+            const options = unique(
+              candidates.map((w) =>
+                key === 'size' ? w.diameter?.toString() : w[key],
+              ),
+            )
+            return (
+              options.length > 0 && (
+                <label key={key}>
+                  {labels[key]}
+                  <select
+                    id={key + '-filter'}
+                    value={filters[key]}
+                    onChange={(e) => change(key, e.target.value)}
+                  >
+                    <option value="">Cualquiera</option>
+                    {options.map((v) => (
+                      <option value={v} key={v}>
+                        {display(key, v)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )
+            )
+          })}
+        </div>
+        <div className="panel-actions">
+          <button onClick={() => onChange(defaults)}>Limpiar</button>
+          <button className="button" onClick={() => panel.current?.close()}>
+            Ver {result}
+          </button>
+        </div>
+      </dialog>
+      <div className="active-filters">
+        <span role="status">{result}</span>
+        {active.map((key) => (
+          <button key={key} onClick={() => change(key, '')}>
+            {labels[key]} · {display(key, filters[key])} ×
+          </button>
+        ))}
+        {(active.length > 0 || filters.sort) && (
+          <button onClick={() => onChange(defaults)}>Restablecer</button>
+        )}
+      </div>
+    </>
+  )
+}

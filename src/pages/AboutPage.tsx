@@ -1,66 +1,55 @@
+import wordmark from '../assets/wordmark.webp'
 import SocialLinks from '../components/SocialLinks'
-import './AboutPage.css'
+import { getWhatsAppHref } from '../components/catalog/whatsapp'
 
-interface DeliveryStory {
-  kind: 'image' | 'video'
-  src: string
-  alt: string
-  poster?: string
-}
+const photoPath = '../assets/relojeria-bogota.webp'
+const photos = import.meta.glob<string>('../assets/relojeria-bogota.webp', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+})
+const photo = photos[photoPath]
 
-const deliveryStories: DeliveryStory[] = []
-
-function DeliveryMediaGallery() {
-  if (deliveryStories.length === 0) return null
-
+export default function AboutPage() {
   return (
-    <div className="about-page__media">
-      {deliveryStories.map((story) => (
-        <figure key={story.src}>
-          {story.kind === 'video' ? (
-            <video
-              controls
-              playsInline
-              preload="none"
-              poster={story.poster}
-              aria-label={story.alt}
-            >
-              <source src={story.src} />
-            </video>
+    <main className="editorial about">
+      <div className="about-intro">
+        <div>
+          <p className="eyebrow">Bogotá, Colombia</p>
+          <h1>Somos Ronald’s Time</h1>
+          <p className="lead">
+            Desde 2025 nos especializamos en relojes originales e importados de
+            Invicta y TechnoMarine.
+          </p>
+          <p>
+            Hemos gestionado más de 100 referencias. Te atendemos directamente
+            desde Bogotá y enviamos a toda Colombia.
+          </p>
+        </div>
+        <div className="about-photo">
+          {photo ? (
+            <img src={photo} alt="Ronald’s Time en Bogotá" />
           ) : (
-            <img src={story.src} alt={story.alt} loading="lazy" />
+            <img className="about-wordmark" src={wordmark} alt="" />
           )}
-          {story.kind === 'image' && <figcaption>{story.alt}</figcaption>}
-        </figure>
-      ))}
-    </div>
-  )
-}
-
-function AboutPage() {
-  return (
-    <main className="about-page">
-      <section className="about-page__intro" aria-labelledby="about-title">
-        <h1 id="about-title">Quiénes somos</h1>
-        <p>
-          Ronald’s Time es una relojería en Bogotá enfocada en relojes Invicta y
-          TechnoMarine. Desde 2025, asesoramos a quienes buscan una pieza para
-          uso diario o para regalar.
-        </p>
-        <p>
-          Hemos gestionado más de 100 referencias y compartimos novedades en
-          nuestros canales oficiales.
-        </p>
-        <SocialLinks className="social-links--light" />
-      </section>
-
-      <div className="about-page__facts">
-        <p>Atención directa desde Bogotá</p>
-        <p>Envíos a toda Colombia</p>
+        </div>
       </div>
-      <DeliveryMediaGallery />
+      <h2>Una referencia para cada muñeca</h2>
+      <p>
+        ¿Buscas tu primer automático o un regalo? Cuéntanos qué te gusta y
+        cuánto quieres invertir. Te ayudamos a comparar el tamaño de la caja,
+        los materiales y las funciones de los modelos que te interesan.
+      </p>
+      <h2 id="canales-oficiales" tabIndex={-1}>Canales oficiales</h2>
+      <p>
+        Para recibir asesoría o coordinar un envío, escríbenos por WhatsApp.
+        Compartimos novedades en nuestras redes y mostramos los relojes en vivo
+        por TikTok.
+      </p>
+      <a className="button" href={getWhatsAppHref()}>
+        WhatsApp · +57 350 728 8655
+      </a>
+      <SocialLinks />
     </main>
   )
 }
-
-export default AboutPage

@@ -28,7 +28,7 @@
 .water-guide__hero h1 {
   max-width: 18ch;
   margin: 0;
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: var(--serif);
   font-size: clamp(2.15rem, 5.5vw, 3.5rem);
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -57,7 +57,7 @@
 
 .water-guide__section h2 {
   margin: 0;
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: var(--serif);
   font-size: clamp(1.9rem, 5vw, 2.7rem);
   font-weight: 600;
   line-height: 1.05;
@@ -145,7 +145,7 @@
 
 .water-guide__level-header h3 {
   margin: 0;
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: var(--serif);
   font-size: 1.8rem;
   font-weight: 600;
   line-height: 1;
@@ -270,7 +270,7 @@
 
 .water-guide__advanced > summary h3 {
   margin: 0;
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: var(--serif);
   font-size: 1.5rem;
   font-weight: 600;
   line-height: 1.1;
@@ -312,7 +312,7 @@
   margin: 2.5rem 0 0;
   padding: 1.25rem 0 0;
   border-top: 2px solid var(--rt-gold);
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: var(--serif);
   font-size: clamp(1.7rem, 5vw, 2.4rem);
   font-weight: 600;
   line-height: 1.15;

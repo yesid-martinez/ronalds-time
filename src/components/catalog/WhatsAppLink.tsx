@@ -1,3 +1,5 @@
+import { WhatsAppIcon } from '../WhatsAppIcon'
+import { availability } from './availability'
 import type { Watch } from '../../types/watch'
 import { getWhatsAppHref } from './whatsapp'
 
@@ -6,19 +8,20 @@ interface WhatsAppLinkProps {
 }
 
 function WhatsAppLink({ watch }: WhatsAppLinkProps) {
-  const product = `${watch.brand} ${watch.name ?? ''}`.trim()
-  const message = `Hola, estoy interesado en ${product}, referencia ${watch.reference}. ¿Me pueden dar más información?`
+  const product = `${watch.brand} ${watch.name}`.trim()
+  const status = availability[watch.availability]
+  const message = `Hola, estoy interesado en ${product}, referencia ${watch.reference}. ${status.question}${watch.price ? '' : ' ¿Cuál es el precio?'}`
   const href = getWhatsAppHref(message)
 
   return (
     <a
-      className="whatsapp-cta"
+      className="whatsapp-cta button"
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`Consultar por WhatsApp: ${product}, referencia ${watch.reference}`}
+      aria-label={`${status.action}: ${product}, referencia ${watch.reference}`}
     >
-      Consultar por WhatsApp
+      <WhatsAppIcon /> {status.action}
     </a>
   )
 }

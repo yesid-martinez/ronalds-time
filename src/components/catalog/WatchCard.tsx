@@ -1,64 +1,50 @@
-import { useState } from 'react'
 import type { Watch } from '../../types/watch'
 import WatchPrice from './WatchPrice'
+import { availability } from './availability'
 
-interface WatchCardProps {
+export default function WatchCard({
+  watch,
+  priority = false,
+}: {
   watch: Watch
   priority?: boolean
-}
-
-function WatchCard({ watch, priority = false }: WatchCardProps) {
-  const [imageLoaded, setImageLoaded] = useState(false)
-  const needsImageContainment = ['15252'].includes(watch.reference)
-  const imageScale = watch.cardImageScale ?? watch.imageScale ?? 1
-
-  function handleImageRef(node: HTMLImageElement | null) {
-    if (node?.complete && !imageLoaded) {
-      setImageLoaded(true)
-    }
-  }
-
+}) {
+  const photo = watch.images[0]
+  const summary = [
+    watch.diameter && watch.diameter.toLocaleString('es-CO') + ' mm',
+    watch.movement,
+  ].filter(Boolean)
   return (
     <article className="watch-card">
-      <a
-        className="watch-card__link"
-        href={`#reloj/${watch.id}`}
-      >
-        <div
-          className={`watch-card__image-frame${needsImageContainment ? ' watch-card__image-frame--contained' : ''}${imageLoaded ? ' watch-card__image-frame--loaded' : ''}`}
-        >
-          <span className="watch-card__skeleton" aria-hidden="true" />
+      <a className="watch-card__link" href={'/catalogo#reloj/' + watch.id}>
+        <div className="card-photo">
           <img
-            className={`watch-card__image${needsImageContainment ? ' watch-image--centered' : ''}${imageLoaded ? ' watch-card__image--loaded' : ''}`}
-            ref={handleImageRef}
-            src={watch.images[0].src}
-            alt={watch.images[0].alt}
-            style={
-              needsImageContainment
-                ? { transform: `scale(${imageScale})` }
-                : {
-                    width: `${imageScale * 100}%`,
-                    height: `${imageScale * 100}%`,
-                  }
-            }
+            src={photo.src}
+            alt={photo.alt}
             loading={priority ? 'eager' : 'lazy'}
             fetchPriority={priority ? 'high' : 'auto'}
             decoding="async"
-            onLoad={() => setImageLoaded(true)}
-            onError={() => setImageLoaded(true)}
+            style={{
+              height:
+                (watch.cardImageScale ?? watch.imageScale ?? 0.9) * 100 + '%',
+            }}
           />
         </div>
-        <div className="watch-card__details">
-          <p className="watch-card__brand">{watch.brand}</p>
-          <h2 className="watch-card__name">{watch.name ?? watch.reference}</h2>
-          {watch.name && (
-            <p className="watch-card__reference">{watch.reference}</p>
-          )}
-          {watch.price && <WatchPrice price={watch.price} />}
+        <div className="card-line">
+          <span>{watch.brand}</span>
+          <span>Ref. {watch.reference}</span>
         </div>
+        <h3>{watch.name}</h3>
+        {summary.length > 0 && <p className="summary">{summary.join(' · ')}</p>}
+        {watch.price ? (
+          <WatchPrice price={watch.price} />
+        ) : (
+          <p>Consultar precio</p>
+        )}
+        <small className="stock" data-state={watch.availability}>
+          {availability[watch.availability].label}
+        </small>
       </a>
     </article>
   )
 }
-
-export default WatchCard

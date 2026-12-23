@@ -3,7 +3,8 @@ export type SitePage =
   | 'home'
   | 'catalog'
   | 'water-resistance'
-  | 'opinions'
+  | 'help'
+  | 'warranty'
   | 'about'
 
 export interface WatchImage {
@@ -21,15 +22,22 @@ export interface WatchPrice {
   regular: number
 }
 
+export type Availability = 'available' | 'incoming'
+
 export interface Watch {
+  availability: Availability
+  source?: string
+  diameter?: number
+  movement?: string
+  audience?: string
   id: string
   brand: WatchBrand
   reference: string
-  name?: string
-  collection?: string
-  images: WatchImage[]
+  name: string
+  collection: string
+  images: [WatchImage, ...WatchImage[]]
   price?: WatchPrice
-  specifications?: WatchSpecification[]
+  specifications: WatchSpecification[]
   imageScale?: number
   cardImageScale?: number
 }

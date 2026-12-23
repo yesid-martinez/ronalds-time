@@ -1,9 +1,4 @@
-import catalogData from '../../docs/data.json'
-import { watches } from './watches'
-import type { Watch } from '../types/watch'
+import { catalog } from 'virtual:catalog'
 
-export const catalogUpdatedAt = catalogData.updatedAt
-
-export function getWatches(): readonly Watch[] {
-  return watches
-}
+export const catalogUpdatedAt = catalog.updatedAt
+export const getWatches = () => catalog.watches

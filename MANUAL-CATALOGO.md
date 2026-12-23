@@ -1,12 +1,12 @@
 # Manual del catálogo — Ronald's Time
 
-Guía para agregar, editar o eliminar relojes sin tocar la interfaz. El catálogo es local: no hay base de datos ni panel de administración. Todo se controla desde tres lugares:
+El catálogo local se mantiene en estos archivos.
 
 | Archivo | Para qué sirve |
 | --- | --- |
 | `docs/data.json` | Datos públicos del catálogo: referencia, nombre, precio (opcional) y especificaciones. |
 | `src/assets/watches/` | Imágenes de producto. |
-| `src/data/watches.ts` | Carga las imágenes y define ajustes visuales por referencia. |
+| `src/data/watches.ts` | Valida y transforma el catálogo y define las escalas de las fotos. |
 
 > **Regla de oro:** en `docs/data.json` solo van datos públicos. Nunca agregues costos de compra, envíos, comisiones, fechas de compra, estado de inventario, notas ni datos privados.
 
@@ -49,6 +49,7 @@ Abre `docs/data.json` y agrega un objeto dentro de `watches`:
   "reference": "15252",
   "name": "Pro Diver Dama",
   "normalPrice": 350000,
+  "availability": "available",
   "specifications": {}
 }
 ```
@@ -57,6 +58,7 @@ Reglas:
 
 - `reference`: texto, único en todo el catálogo. No puede repetirse.
 - `name`: nombre visible del reloj.
+- `availability`: obligatorio. Usa `available` para entrega inmediata o `incoming` para una referencia en camino. Cuando se venda, retira el registro del catálogo.
 - `normalPrice`: opcional. Número entero mayor que cero, en pesos colombianos (sin puntos ni símbolos). Si no tienes precio confirmado, omite el campo: la ficha se muestra sin precio.
 - `specifications`: objeto con las especificaciones confirmadas. Puede quedar vacío (`{}`).
 
@@ -66,19 +68,19 @@ Orden recomendado:
 - Las TechnoMarine (`TM-...`) van al final.
 - Conserva el orden existente del resto del catálogo.
 
-### Paso 3: registrar las imágenes en `src/data/watches.ts`
+### Paso 3: verificar la referencia y la fecha
 
-Dentro de `watchImageUrls`, agrega una línea con el patrón de esa referencia:
+Vite vincula las fotos por referencia exacta y sufijo numérico. Solo incluye las fotos de referencias del JSON. Una referencia duplicada, dos fotos con el mismo índice o un producto sin imágenes impiden compilar.
 
-```ts
-'../assets/watches/15252*.webp',
-```
+Mantén `version` en 1 y `updatedAt` con la fecha real de la actualización del catálogo (AAAA-MM-DD o fecha y hora UTC terminada en Z). Conserva la fecha al trabajar únicamente en la interfaz.
 
-Con eso la app carga la portada y todas las vistas que empiecen con `15252`.
+Fuente opcional por reloj
+
+- `source` enlaza la ficha oficial de la referencia en Invicta o TechnoMarine. Confirma el modelo exacto y el enlace antes de añadirlo.
 
 ### Paso 4: ajustar el tamaño visual (opcional)
 
-Hay dos mapas en `src/data/watches.ts`:
+Hay tres mapas en `src/data/watches.ts`:
 
 #### `mainImageScales` — tamaño base de la portada
 
@@ -110,7 +112,7 @@ En este ejemplo, la referencia `50739` se ve un poco más grande en `/catalogo`,
 
 Controla el tamaño de las imágenes secundarias en `/catalogo#reloj/<id>`.
 
-- Si una vista no tiene entrada aquí, se muestra al `0.68` por defecto.
+- Si una vista no tiene entrada aquí, se muestra al `0.78` por defecto.
 - Valores mayores agrandan la vista; por ejemplo `0.82` o `0.9`.
 - Para imágenes muy alargadas y horizontales suele funcionar `0.82`.
 - Para imágenes muy altas y angostas suele funcionar `0.56`.
@@ -122,12 +124,13 @@ const imageDisplayScales = new Map<string, number>([
 ])
 ```
 
-> Al definir una escala para una vista secundaria, la app la centra y la contiene dentro del marco con `transform: scale(...)`. Sin entrada, usa el tamaño por defecto de `0.68`.
+> Al definir una escala para una vista secundaria, la app la centra y la contiene dentro del marco según su altura. Sin entrada, usa el tamaño por defecto de `0.78`.
 
 ### Paso 5: verificar
 
 ```bash
 npm run lint
+npm test
 npm run build
 ```
 
@@ -149,8 +152,15 @@ Las especificaciones se editan únicamente en `docs/data.json`, dentro del objet
 | `caseMaterial` | Caja |
 | `strap` | Correa / pulso |
 | `rotatingBezel` | Bisel giratorio |
-| `chronograph` | Cronógrafos |
+| `chronograph` | Cronógrafo |
 | `calendar` | Calendario |
+| `thickness` | Grosor de caja |
+| `crystal` | Cristal |
+| `adjustable` | Ajuste del pulso |
+| `functions` | Funciones |
+| `audience` | Género según la ficha del modelo |
+| `style` | Estilo |
+| `packaging` | Contenido del empaque |
 
 Todas las claves son opcionales. Las que no existan o estén vacías no se muestran.
 
@@ -161,6 +171,7 @@ Todas las claves son opcionales. Las que no existan o estén vacías no se muest
   "reference": "15252",
   "name": "Pro Diver Dama",
   "normalPrice": 350000,
+  "availability": "available",
   "specifications": {
     "movement": "Cuarzo",
     "waterResistance": "100 metros",
@@ -204,15 +215,9 @@ Así se evita inventar información y la sección muestra únicamente lo confirm
 
 Borra el objeto completo de ese reloj dentro de `watches`. Verifica que no quede una coma suelta antes o después.
 
-### Paso 2: quitar su patrón de imágenes de `src/data/watches.ts`
+### Paso 2: revisar la selección de inicio
 
-Elimina la línea correspondiente dentro de `watchImageUrls`:
-
-```ts
-'../assets/watches/<referencia>*.webp',
-```
-
-Si no la quitas, las imágenes se seguirán incluyendo en el build aunque el reloj ya no aparezca.
+Comprueba la selección editorial en `src/pages/HomePage.tsx`. Las referencias retiradas o agotadas se omiten y la sección de destacados se completa con otros productos.
 
 ### Paso 3: limpiar ajustes visuales (opcional)
 
@@ -241,6 +246,7 @@ No borres imágenes que otra referencia siga usando.
 
 ```bash
 npm run lint
+npm test
 npm run build
 ```
 
@@ -256,7 +262,6 @@ Revisa que el catálogo y el detalle sigan funcionando y que no queden enlaces a
 | `Duplicate catalog reference` | La referencia está repetida en `docs/data.json`. | Deja una sola entrada por referencia. |
 | `Invalid public catalog data at index ...` | Falta un campo, el nombre está vacío o el precio es 0 o negativo. | Completa `reference` y `name`; usa un `normalPrice` mayor que cero u omítelo. |
 | `Invalid specification ...` | Hay una clave no permitida o un valor que no es texto. | Usa solo las claves de la tabla y valores entre comillas. |
-| La imagen no aparece | El patrón glob no incluye esa referencia. | Agrega `'../assets/watches/<referencia>*.webp'`. |
 | La imagen se ve muy pequeña | Falta un ajuste en `mainImageScales`, `cardImageScales` o `imageDisplayScales`. | Ajusta la escala según la sección 1, paso 4. |
 | El archivo de imagen no se reconoce | Tiene espacios, otro formato o un nombre distinto. | Renómbralo a `<referencia>.webp` o `<referencia>-N.webp`. |
 
@@ -269,7 +274,19 @@ Revisa que el catálogo y el detalle sigan funcionando y que no queden enlaces a
 - [ ] Registro agregado en `docs/data.json`.
 - [ ] `normalPrice` confirmado y mayor que cero, u omitido si aún no hay precio.
 - [ ] Especificaciones solo con datos confirmados y claves permitidas.
-- [ ] Patrón glob agregado en `src/data/watches.ts`.
 - [ ] Ajustes visuales revisados si hace falta.
 - [ ] `npm run lint` y `npm run build` sin errores.
 - [ ] Revisión visual en `/catalogo` y en el detalle.
+
+## Procedencia y revisión V2
+
+Las URL de fabricante se guardan en `source`. Para la referencia [69003](https://www.invictawatch.com/watches/detail/69003-s1-rally-men) se corrigió el diámetro de 48 a 43 mm según Invicta. Invicta Stores también indica 43 mm, pero el título menciona blanco y la foto local muestra un reloj negro. Confirmar la foto contra el reloj físico antes de publicar.
+
+Fichas adicionales de Invicta Stores usadas para contrastar movimiento, género y cristal. Los precios y condiciones de esas tiendas son ajenos al catálogo de Ronald’s Time.
+
+[47237](https://invictastores.com/collections/watches/products/invicta-pro-diver-atlas-men-s-watch-48mm-pf21000-47237), [48117](https://invictastores.com/ms/collections/knock-out-deals/products/invicta-pro-diver-men-s-watch-43mm-steel-48117), [8929OB](https://invictastores.com/products/invicta-pro-diver-automatic-men-s-watch-40mm-gold-8929ob), [25520](https://invictastores.com/zh/collections/shop-all-invicta-watches/products/invicta-bolt-men-s-watch-52mm-iridescent-25520), [1771](https://invictastores.com/collections/shop-invicta-for-men/products/invicta-pro-diver-men-s-watch-43mm-steel-1771), [70571](https://invictastores.com/pt/products/invicta-s1-jail-break-limited-edition-automatic-mens-watch-48mm-white-70571), [70101](https://invictastores.com/fil/collections/featured-best-sellers/products/invicta-celestial-automatic-mens-watch-46mm-white-with-interchangeable-strap-70101), [44594](https://invictastores.com/collections/full-size-watches/products/invicta-cerberus-men-s-watch-w-abalone-dial-47mm-steel-44594), [TM-121154](https://invictastores.com/collections/watches-over-40/products/technomarine-cruise-men-s-watch-45mm-white-tm-121154), [46037](https://invictastores.com/collections/watches/products/invicta-bolt-men-s-watch-50mm-yellow-black-46037), [48142](https://invictastores.com/fil/collections/dress-watches/products/invicta-angel-women-s-watch-19-5mm-steel-48142), [49010](https://invictastores.com/zh/collections/collectors-vault-for-men/products/invicta-s1-rally-automatic-men-s-watch-w-skeleton-dial-41mm-pf22247-49010), [49024](https://invictastores.com/collections/sport-watches/products/invicta-s1-rally-automatic-men-s-watch-w-skeleton-dial-41mm-pf22250-49024), [69663](https://invictastores.com/collections/all-invicta/products/invicta-invicta-racing-mens-watch-44mm-orange-69663), [69660](https://invictastores.com/pt/collections/invicta-racing-watches/products/invicta-invicta-racing-mens-watch-44mm-white-69660), [69837](https://invictastores.com/fil/collections/full-size-watches/products/invicta-speedway-mens-watch-50mm-blue-69837), [69834](https://invictastores.com/collections/featured-best-sellers/products/invicta-speedway-mens-watch-50mm-white-69834), [69838](https://invictastores.com/fil/collections/speedway-watches/products/invicta-speedway-mens-watch-50mm-black-69838), [50678](https://invictastores.com/collections/watches/products/invicta-speedway-mens-watch-50mm-light-red-50678), [37634](https://invictastores.com/collections/wild-wednesday-watches-under-50/products/invicta-aviator-men-s-watch-49mm-white-37634), [34020](https://invictastores.com/collections/wild-wednesday-watches/products/invicta-i-force-axis-men-s-watch-50mm-pf14092-34020).
+
+Pendientes al revisar la V2
+
+- Tipo de movimiento de 49605, 48472, 0133, 49031, 9211, 48900, 21660 y 48114. El calibre por sí solo no se utilizó para asignar una categoría.
+- Cristal de 8929OB y 69003. Para todos los modelos, completar según evidencia el grosor, ajuste del pulso, funciones faltantes, estilo y accesorios. El filtro por movimiento agrupa cuarzo y cuarzo suizo. Las fichas conservan la precisión original.

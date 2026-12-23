@@ -1,198 +1,89 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { WhatsAppIcon } from '../WhatsAppIcon'
+import { useRef } from 'react'
+import { Menu, Search, X } from 'lucide-react'
 import type { SitePage } from '../../types/watch'
-import brandLogo from '../../assets/rt-logo-m-sin-fondo-webp.webp'
+import brandLogo from '../../assets/wordmark.webp'
+import { getWhatsAppHref } from './whatsapp'
 
-interface SiteHeaderProps {
-  page: SitePage
-  selectedWatchId?: string
-  mobileFilters?: ReactNode
-}
+const links = [
+  ['home', 'Inicio', '/'],
+  ['catalog', 'Catálogo', '/catalogo'],
+  ['about', 'Quiénes somos', '/quienes-somos'],
+  ['warranty', 'Garantía', '/garantia'],
+  ['help', 'Preguntas frecuentes', '/preguntas-frecuentes'],
+]
 
-function SiteHeader({ page, selectedWatchId, mobileFilters }: SiteHeaderProps) {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const toggleRef = useRef<HTMLButtonElement>(null)
-  const closeRef = useRef<HTMLButtonElement>(null)
-  const overlayRef = useRef<HTMLDivElement>(null)
-  const menuId = 'site-navigation-overlay'
-  const detailHash = selectedWatchId ? `#reloj/${selectedWatchId}` : ''
-  const navigationLinks = [
-    {
-      label: 'Inicio',
-      href: '/',
-      current: page === 'home',
-    },
-    {
-      label: 'Catálogo',
-      href: `/catalogo${detailHash}`,
-      current: page === 'catalog',
-    },
-    {
-      label: 'Garantía',
-      href: '/#preguntas',
-      current: false,
-    },
-    {
-      label: 'Resistencia al agua',
-      href: '/resistencia-al-agua',
-      current: page === 'water-resistance',
-    },
-    {
-      label: 'Opiniones',
-      href: '/opiniones',
-      current: page === 'opinions',
-    },
-  ]
-
-  useEffect(() => {
-    if (!menuOpen) {
-      return
-    }
-
-    const menuToggle = toggleRef.current
-    const previousOverflow = document.body.style.overflow
-    const backgroundElements = Array.from(
-      document.querySelectorAll<HTMLElement>(
-        '.site-shell > :not(.brand-header)',
-      ),
-    )
-    const previousInertValues = backgroundElements.map((element) => element.inert)
-
-    document.body.style.overflow = 'hidden'
-    backgroundElements.forEach((element) => {
-      element.inert = true
-    })
-    closeRef.current?.focus()
-
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') {
-        setMenuOpen(false)
-        return
-      }
-
-      if (event.key !== 'Tab' || !overlayRef.current) {
-        return
-      }
-
-      const focusableElements = Array.from(
-        overlayRef.current.querySelectorAll<HTMLElement>(
-          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled])',
-        ),
-      ).filter((element) => element.getClientRects().length > 0)
-      const firstElement = focusableElements[0]
-      const lastElement = focusableElements.at(-1)
-
-      if (!firstElement || !lastElement) {
-        event.preventDefault()
-      } else if (event.shiftKey && document.activeElement === firstElement) {
-        event.preventDefault()
-        lastElement.focus()
-      } else if (!event.shiftKey && document.activeElement === lastElement) {
-        event.preventDefault()
-        firstElement.focus()
-      }
-    }
-
-    window.addEventListener('keydown', handleKeyDown)
-
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown)
-      document.body.style.overflow = previousOverflow
-      backgroundElements.forEach((element, index) => {
-        element.inert = previousInertValues[index]
-      })
-      menuToggle?.focus()
-    }
-  }, [menuOpen])
-
-  function renderNavigation(className: string) {
-    return (
-      <nav className={className} aria-label="Secciones del sitio">
-        {navigationLinks.map((link) => (
-          <a
-            key={link.href}
-            href={link.href}
-            aria-current={link.current ? 'page' : undefined}
-            onClick={() => setMenuOpen(false)}
-          >
-            {link.label}
-          </a>
-        ))}
-      </nav>
-    )
-  }
-
+function SiteHeader({ page }: { page: SitePage }) {
+  const menu = useRef<HTMLDialogElement>(null)
+  const navigation = links.map(([key, label, href]) => (
+    <a
+      key={key}
+      className={key === 'about' ? 'nav-about' : undefined}
+      href={href}
+      aria-current={page === key ? 'page' : undefined}
+    >
+      {label}
+    </a>
+  ))
+  const contact = (
+    <a
+      className="contact"
+      href={getWhatsAppHref('Hola, quiero ayuda para elegir un reloj.')}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="WhatsApp de Ronald’s Time"
+    >
+      <WhatsAppIcon />
+      <span>WhatsApp</span>
+    </a>
+  )
   return (
-    <header className="brand-header">
-      <a className="brand-header__home" href="/" aria-label="Ronald's Time">
-        <img
-          className="brand-header__logo"
-          src={brandLogo}
-          alt="Ronald's Time"
-        />
-      </a>
-
-      {renderNavigation('catalog-nav')}
-
-      <button
-        ref={toggleRef}
-        className="catalog-menu-toggle"
-        type="button"
-        aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
-        aria-expanded={menuOpen}
-        aria-controls={menuId}
-        onClick={() => setMenuOpen(true)}
-      >
-        <span className="catalog-menu-toggle__icon" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </span>
-      </button>
-
-      <div
-        ref={overlayRef}
-        className={`brand-header__overlay${menuOpen ? ' brand-header__overlay--open' : ''}`}
-        id={menuId}
-        role={menuOpen ? 'dialog' : undefined}
-        aria-modal={menuOpen || undefined}
-        aria-labelledby="site-navigation-title"
-        aria-hidden={!menuOpen}
-        inert={!menuOpen}
-      >
-        <div className="brand-header__overlay-inner">
-          <div className="brand-header__overlay-header">
-            <a href="/" aria-label="Ronald's Time">
-              <img src={brandLogo} alt="Ronald's Time" />
-            </a>
+    <header className="header">
+      <div className="container header-inner">
+        <button
+          className="menu-toggle icon"
+          onClick={() => menu.current?.showModal()}
+          aria-label="Abrir menú"
+          aria-haspopup="dialog"
+        >
+          <Menu />
+        </button>
+        <a className="logo" href="/">
+          <img src={brandLogo} alt="Ronald’s Time" width="150" height="50" />
+        </a>
+        <nav aria-label="Principal">{navigation}</nav>
+        <div className="header-actions">
+          <a
+            className="icon"
+            href="/catalogo#watch-search"
+            aria-label="Buscar relojes"
+          >
+            <Search size={21} />
+          </a>
+          {contact}
+        </div>
+        <dialog className="menu-panel" ref={menu} aria-label="Menú">
+          <div className="panel-heading">
+            <strong>Menú</strong>
             <button
-              ref={closeRef}
-              className="brand-header__close"
-              type="button"
+              className="icon"
+              onClick={() => menu.current?.close()}
               aria-label="Cerrar menú"
-              onClick={() => setMenuOpen(false)}
             >
-              <span aria-hidden="true">×</span>
+              <X />
             </button>
           </div>
-
-          <h2 className="brand-header__overlay-title" id="site-navigation-title">
-            Explora Ronald’s Time
-          </h2>
-          {renderNavigation('brand-header__overlay-nav')}
-
-          {mobileFilters && (
-            <section
-              className="brand-header__mobile-filters"
-              aria-label="Filtros del catálogo"
-            >
-              <h3>Filtra los relojes</h3>
-              {mobileFilters}
-            </section>
-          )}
-        </div>
+          <nav
+            aria-label="Navegación móvil"
+            onClick={() => menu.current?.close()}
+          >
+            {navigation}
+            <a href="/resistencia-al-agua">Resistencia al agua</a>
+            {contact}
+          </nav>
+        </dialog>
       </div>
     </header>
   )
 }
-
 export default SiteHeader

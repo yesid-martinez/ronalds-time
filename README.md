@@ -1,41 +1,22 @@
-# Ronald's Time
+# Ronald’s Time
 
-A digital watch catalog designed to make it easy to browse, compare, and discover products. The first release will focus on men's watches from **Invicta** and **TechnoMarine**.
+Catálogo de relojes Invicta y TechnoMarine con React, TypeScript y Vite. El contacto comercial se realiza por WhatsApp. Los datos públicos y las fotografías se mantienen en el repositorio.
 
-> **Project status:** the catalog includes 32 available watches, collection/model/reference search, brand and collection filters, and individual watch pages with related recommendations.
+## Desarrollo
 
-## What we're building
+Con Node.js 22.13 o posterior de la rama 22 y npm, ejecuta `npm ci` y `npm run dev`.
 
-A visual, fast, and easy-to-use catalog, starting with mobile screens. Customers should be able to:
+- `npm run lint` revisa el código.
+- `npm test` ejecuta las pruebas del catálogo con Node y el cargador de TypeScript de Vite.
+- `npm run build` comprueba tipos, valida el catálogo y genera `dist/`.
+- `npm run preview` sirve el build localmente.
 
-- Browse watches in a clear grid that adapts to different screen sizes.
-- Find products with a simple search.
-- Filter by brand or collection to compare options.
-- Browse catalog prices at `/catalogo`.
-- Read the water-resistance guide at `/resistencia-al-agua`.
-- Open a watch page to browse its photos, confirmed specifications, and related watches.
-- Ask about a specific watch from its detail page through a prefilled WhatsApp message.
+[Manual del catálogo](MANUAL-CATALOGO.md) · [Datos públicos](docs/data.json)
 
-## Run locally
+## Rutas y verificación
 
-Install Node.js and npm, then run these commands from the project directory:
+- `/`, `/catalogo` y `/catalogo#reloj/<id>` permiten explorar referencias, combinar filtros, ordenar por precio y consultar una ficha. Los filtros duran mientras se navega dentro de la aplicación.
+- `/quienes-somos`, `/garantia`, `/preguntas-frecuentes` y `/resistencia-al-agua` reúnen las páginas informativas.
+- `/blackfriday` conserva consulta y fragmento al pasar al catálogo. `/opiniones` muestra la página de la relojería y sus redes. Vercel sirve la SPA mediante `vercel.json`.
 
-```bash
-npm install
-npm run dev
-```
-
-Vite will print a local URL in the terminal. To run the available quality checks:
-
-```bash
-npm run lint
-npm run build
-```
-
-## First-release scope
-
-The catalog currently includes 32 available watches from Invicta and TechnoMarine. `docs/data.json` is the source of truth for each watch's name, reference, normal price, and confirmed specifications. Product images live in `src/assets/watches/` and are matched by reference; the MVP does not need a database.
-
-The catalog displays normal prices only. Purchase totals and other internal cost data are not part of the catalog data.
-
-This is a catalog, not a store with a cart or payment flow, and it should not promise real-time availability.
+La portada de «Quiénes somos» admite una foto horizontal de la relojería en `src/assets/relojeria-bogota.webp`. Hasta incorporarla, el espacio muestra la marca. Al añadir la foto, ajusta su texto alternativo en `src/pages/AboutPage.tsx`.
