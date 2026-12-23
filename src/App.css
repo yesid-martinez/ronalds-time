@@ -1,3 +1,12 @@
+.site-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+.site-shell > #contenido {
+  flex: 1;
+  background: var(--rt-white);
+}
 .header,
 .site-footer {
   background: var(--rt-ink);
@@ -5,7 +14,7 @@
 }
 .header {
   border-bottom: 1px solid #ffffff24;
-  padding-top: env(safe-area-inset-top);
+  padding-top: env(safe-area-inset-top, 0px);
 }
 .header-inner {
   display: grid;
@@ -104,6 +113,7 @@ dialog::backdrop {
 }
 .site-footer {
   padding: var(--section) var(--gutter) 2rem;
+  padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
   color: #d3d2cc;
   font-size: 0.92rem;
 }

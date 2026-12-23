@@ -37,6 +37,7 @@
     100%/1.55 'DM Sans',
     sans-serif;
   color: var(--rt-text);
+  background: var(--rt-ink);
   scroll-padding-top: 1rem;
   -webkit-text-size-adjust: 100%;
 }
@@ -58,6 +59,7 @@ body:has(dialog[open]) {
   overflow: hidden;
 }
 body {
+  background: var(--rt-ink);
   overflow-wrap: anywhere;
 }
 img,
