@@ -80,6 +80,8 @@ Fuente opcional por reloj
 
 ### Paso 4: ajustar el tamaño visual (opcional)
 
+Para reemplazar una foto de un reloj existente, sobrescribe el archivo WebP en `src/assets/watches/` con el mismo nombre. Así se conserva su posición en la galería y se aplica cualquier ajuste de escala asociado al archivo. Si la nueva foto tiene otra proporción, revisa su tamaño en la tarjeta y en la ficha.
+
 Hay tres mapas en `src/data/watches.ts`:
 
 #### `mainImageScales` — tamaño base de la portada
@@ -135,6 +137,18 @@ npm run build
 ```
 
 Si `npm run build` pasa, revisa `/catalogo` y el detalle del reloj. No publiques si falta la portada; si el precio no está confirmado, omítelo.
+
+### Cambiar la disponibilidad de un reloj existente
+
+Busca la `reference` en `docs/data.json` y edita su campo `availability`.
+
+| Situación | Cambio | Qué verá el cliente |
+| --- | --- | --- |
+| El reloj está por llegar | `"availability": "incoming"` | «En camino» y «Consultar llegada» en la ficha |
+| El reloj está listo para entrega inmediata | `"availability": "available"` | «Disponible» y «Comprar por WhatsApp» en la ficha |
+| El reloj se vendió | Retira la referencia según la sección 3 | El reloj deja de aparecer en el catálogo |
+
+Cuando llegue un reloj, cambia `incoming` a `available` sin mover su registro. Actualiza `updatedAt` con la fecha real del cambio, ejecuta las comprobaciones del paso 5 y revisa la etiqueta en la tarjeta y en la ficha.
 
 ---
 
@@ -213,11 +227,11 @@ Así se evita inventar información y la sección muestra únicamente lo confirm
 
 ### Paso 1: quitarlo de `docs/data.json`
 
-Borra el objeto completo de ese reloj dentro de `watches`. Verifica que no quede una coma suelta antes o después.
+Borra el objeto completo de ese reloj dentro de `watches`. Verifica que no quede una coma suelta antes o después y actualiza `updatedAt`.
 
 ### Paso 2: revisar la selección de inicio
 
-Comprueba la selección editorial en `src/pages/HomePage.tsx`. Las referencias retiradas o agotadas se omiten y la sección de destacados se completa con otros productos.
+Si el reloj aparecía en el inicio, revisa las listas de la [sección 4](#4-cambiar-los-relojes-de-la-página-principal) para elegir su reemplazo.
 
 ### Paso 3: limpiar ajustes visuales (opcional)
 
@@ -254,12 +268,28 @@ Revisa que el catálogo y el detalle sigan funcionando y que no queden enlaces a
 
 ---
 
-## 4. Errores comunes
+## 4. Cambiar los relojes de la página principal
+
+Abre [`src/pages/HomePage.tsx`](src/pages/HomePage.tsx) y busca estas dos listas cerca del comienzo del archivo.
+
+| Lista | Selección actual | Cómo cambiarla |
+| --- | --- | --- |
+| `showcase` | `['70101', '69663', '70571']` | Escribe tres referencias distintas en el orden en que quieres verlas. La primera será la portada inicial del carrusel. |
+| `picks` | `['47237', '8929OB', 'TM-121154', '49024']` | Escribe hasta cuatro referencias distintas en el orden en que quieres que aparezcan en «Relojes destacados». |
+
+Cambia solo los valores entre corchetes y conserva el `.flatMap(...)` que sigue a cada lista. Copia cada `reference` exactamente como aparece en [`docs/data.json`](docs/data.json), entre comillas y con sus ceros o guiones. Ambas secciones reutilizan la portada de cada referencia.
+
+El carrusel omite las referencias que ya no están en el catálogo. Si la lista de destacados tiene menos de cuatro referencias válidas y distintas, se completa con otros relojes siguiendo el orden del catálogo. Abre el inicio con `npm run dev`, recorre las tres fotos con las flechas y comprueba el orden y los enlaces de los destacados.
+
+---
+
+## 5. Errores comunes
 
 | Síntoma | Causa probable | Solución |
 | --- | --- | --- |
 | `Missing images for catalog reference ...` | No existe ninguna imagen de esa referencia en `src/assets/watches/`. | Agrega al menos `<referencia>.webp` o `<referencia>-N.webp`. |
 | `Duplicate catalog reference` | La referencia está repetida en `docs/data.json`. | Deja una sola entrada por referencia. |
+| `Invalid availability at index ...` | Falta la disponibilidad o tiene un valor no admitido. | Usa `available` o `incoming`. Si el reloj se vendió, retira su registro. |
 | `Invalid public catalog data at index ...` | Falta un campo, el nombre está vacío o el precio es 0 o negativo. | Completa `reference` y `name`; usa un `normalPrice` mayor que cero u omítelo. |
 | `Invalid specification ...` | Hay una clave no permitida o un valor que no es texto. | Usa solo las claves de la tabla y valores entre comillas. |
 | La imagen se ve muy pequeña | Falta un ajuste en `mainImageScales`, `cardImageScales` o `imageDisplayScales`. | Ajusta la escala según la sección 1, paso 4. |
@@ -267,11 +297,12 @@ Revisa que el catálogo y el detalle sigan funcionando y que no queden enlaces a
 
 ---
 
-## 5. Checklist rápido
+## 6. Checklist rápido
 
 - [ ] Al menos una imagen de la referencia (`<referencia>.webp` o `<referencia>-N.webp`) en `src/assets/watches/`.
 - [ ] Vistas adicionales con el patrón `<referencia>-N.webp`.
 - [ ] Registro agregado en `docs/data.json`.
+- [ ] `availability` confirmada y `updatedAt` actualizado.
 - [ ] `normalPrice` confirmado y mayor que cero, u omitido si aún no hay precio.
 - [ ] Especificaciones solo con datos confirmados y claves permitidas.
 - [ ] Ajustes visuales revisados si hace falta.
