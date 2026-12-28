@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-28",
   "watches": [
     { 
       "reference": "9211",
@@ -94,6 +94,28 @@
       "availability": "available"
     },
     {
+      "reference": "69647",
+      "name": "Racing",
+      "normalPrice": 300000,
+      "specifications": {
+        "waterResistance": "50 metros",
+        "diameter": "43.5 milímetros",
+        "strap": "Silicona de alta resistencia"
+      },
+        "availability": "available"
+    },
+    {
+      "reference": "69698",
+      "name": "Racing",
+      "normalPrice": 320000,
+      "specifications": {
+        "waterResistance": "50 metros",
+        "diameter": "43.2 milímetros",
+        "strap": "Silicona de alta resistencia"
+      },
+        "availability": "available"
+    },
+    {
       "reference": "69834",
       "name": "Speedway",
       "normalPrice": 380000,
@@ -138,6 +160,22 @@
         "movement": "Cuarzo"
       },
       "source": "https://www.invictawatch.com/watches/detail/50678-speedway-men",
+      "availability": "available"
+    },
+    {
+      "reference": "34020",
+      "name": "I-Force",
+      "normalPrice": 350000,
+      "specifications": {
+        "waterResistance": "100 metros",
+        "diameter": "50 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Silicona de alta resistencia y acero inoxidable",
+        "crystal": "Flame Fusion",
+        "audience": "Hombre",
+        "movement": "Cuarzo"
+      },
+      "source": "https://www.invictawatch.com/watches/detail/34020-i-force-men",
       "availability": "available"
     },
     {
@@ -216,6 +254,98 @@
         "movement": "Cuarzo"
       },
       "source": "https://www.invictawatch.com/watches/detail/25520-bolt-men",
+      "availability": "available"
+    },
+    {
+      "reference": "37634",
+      "name": "Aviator",
+      "normalPrice": 320000,
+      "specifications": {
+        "waterResistance": "100 metros",
+        "diameter": "49 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Silicona de alta resistencia",
+        "crystal": "Flame Fusion",
+        "audience": "Hombre",
+        "movement": "Cuarzo"
+      },
+      "source": "https://www.invictawatch.com/watches/detail/37634-aviator-men",
+      "availability": "available"
+    },
+    {
+    "reference": "50663",
+    "name": "Aviator",
+    "normalPrice":350000,
+    "specifications": {
+      "waterResistance": "100 metros",
+      "diameter": "50 milímetros",
+      "caseMaterial": "Acero inoxidable",
+      "strap": "Silicona de alta resistencia"
+    },
+      "availability": "available"
+    },
+    {
+      "reference": "69836",
+      "name": "Speedway",
+      "normalPrice": 380000,
+      "specifications": {
+        "waterResistance": "30 metros",
+        "diameter": "50 milímetros",
+        "caseMaterial": "Acero",
+        "strap": "Silicona de alta resistencia"
+      },
+        "availability": "available"
+    },
+    {
+      "reference": "69832",
+      "name": "Speedway",
+      "normalPrice": 380000,
+      "specifications": {
+        "waterResistance": "30 metros",
+        "diameter": "50 milímetros",
+        "caseMaterial": "Acero",
+        "strap": "Silicona de alta resistencia"
+      },
+        "availability": "available"
+    },
+    {
+      "reference": "69831",
+      "name": "Speedway",
+      "normalPrice": 380000,
+      "specifications": {
+        "waterResistance": "30 metros",
+        "diameter": "50 milímetros",
+        "caseMaterial": "Acero",
+        "strap": "Silicona de alta resistencia"
+      },
+        "availability": "available"
+    },
+    {
+      "reference": "69844",
+      "name": "S1 Rally",
+      "normalPrice": 400000,
+      "specifications": {
+        "waterResistance": "30 metros",
+        "diameter": "50 milímetros",
+        "caseMaterial": "Metal",
+        "strap": "Silicona de alta resistencia"
+      },
+        "availability": "available"
+    },
+    {
+      "reference": "49010",
+      "name": "S1 Rally Interstellar",
+      "normalPrice": 750000,
+      "specifications": {
+        "waterResistance": "30 metros",
+        "diameter": "41 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Silicona de alta resistencia",
+        "crystal": "Flame Fusion",
+        "audience": "Hombre",
+        "movement": "Automático"
+      },
+      "source": "https://www.invictawatch.com/watches/detail/49010-s1-rally-interstellar-men",
       "availability": "available"
     },
     {
@@ -396,22 +526,6 @@
       "availability": "available"
     },
     {
-      "reference": "49010",
-      "name": "S1 Rally Interstellar",
-      "normalPrice": 750000,
-      "specifications": {
-        "waterResistance": "30 metros",
-        "diameter": "41 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Silicona de alta resistencia",
-        "crystal": "Flame Fusion",
-        "audience": "Hombre",
-        "movement": "Automático"
-      },
-      "source": "https://www.invictawatch.com/watches/detail/49010-s1-rally-interstellar-men",
-      "availability": "incoming"
-    },
-    {
       "reference": "49031",
       "name": "S1 Rally",
       "normalPrice": 650000,
@@ -439,38 +553,6 @@
         "audience": "Hombre",
         "crystal": "Flame Fusion"
       },
-      "availability": "incoming"
-    },
-    {
-      "reference": "37634",
-      "name": "Aviator",
-      "normalPrice": 320000,
-      "specifications": {
-        "waterResistance": "100 metros",
-        "diameter": "49 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Silicona de alta resistencia",
-        "crystal": "Flame Fusion",
-        "audience": "Hombre",
-        "movement": "Cuarzo"
-      },
-      "source": "https://www.invictawatch.com/watches/detail/37634-aviator-men",
-      "availability": "incoming"
-    },
-    {
-      "reference": "34020",
-      "name": "I-Force",
-      "normalPrice": 350000,
-      "specifications": {
-        "waterResistance": "100 metros",
-        "diameter": "50 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Silicona de alta resistencia y acero inoxidable",
-        "crystal": "Flame Fusion",
-        "audience": "Hombre",
-        "movement": "Cuarzo"
-      },
-      "source": "https://www.invictawatch.com/watches/detail/34020-i-force-men",
       "availability": "incoming"
     },
     {
