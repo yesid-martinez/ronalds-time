@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-29",
   "watches": [
     { 
       "reference": "9211",
@@ -285,18 +285,6 @@
       "availability": "available"
     },
     {
-      "reference": "69836",
-      "name": "Speedway",
-      "normalPrice": 380000,
-      "specifications": {
-        "waterResistance": "30 metros",
-        "diameter": "50 milímetros",
-        "caseMaterial": "Acero",
-        "strap": "Silicona de alta resistencia"
-      },
-        "availability": "available"
-    },
-    {
       "reference": "69832",
       "name": "Speedway",
       "normalPrice": 380000,
@@ -321,6 +309,18 @@
         "availability": "available"
     },
     {
+      "reference": "49024",
+      "name": "S1 Rally",
+      "normalPrice": 700000,
+      "specifications": {
+        "waterResistance": "30 metros",
+        "diameter": "41 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Silicona de alta resistencia"
+      },
+      "availability": "available"
+    },
+    {
       "reference": "69844",
       "name": "S1 Rally",
       "normalPrice": 400000,
@@ -331,6 +331,18 @@
         "strap": "Silicona de alta resistencia"
       },
         "availability": "available"
+    },
+    {
+      "reference": "70572",
+      "name": "S1 Rally Glacier",
+      "normalPrice": 700000,
+      "specifications": {
+        "waterResistance": "50 metros",
+        "diameter": "48 milímetros",
+        "caseMaterial": "Acero inoxidable",
+        "strap": "Caucho"
+      },
+      "availability": "available"
     },
     {
       "reference": "49010",
