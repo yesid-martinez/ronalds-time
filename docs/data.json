@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "watches": [
     { 
       "reference": "9211",
@@ -132,21 +132,6 @@
       "availability": "available"
     },
     {
-      "reference": "69838",
-      "name": "Speedway",
-      "normalPrice": 380000,
-      "specifications": {
-        "waterResistance": "30 metros",
-        "diameter": "50 milímetros",
-        "caseMaterial": "Acero",
-        "strap": "Silicona de alta resistencia",
-        "movement": "Cuarzo",
-        "audience": "Hombre",
-        "crystal": "Flame Fusion"
-      },
-      "availability": "available"
-    },
-    {
       "reference": "50678",
       "name": "Speedway",
       "normalPrice": 380000,
@@ -176,36 +161,6 @@
         "movement": "Cuarzo"
       },
       "source": "https://www.invictawatch.com/watches/detail/34020-i-force-men",
-      "availability": "available"
-    },
-    {
-      "reference": "8929OB",
-      "name": "Pro Diver Automático",
-      "normalPrice": 350000,
-      "specifications": {
-        "waterResistance": "200 metros",
-        "diameter": "40 milímetros",
-        "movement": "Automático",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Acero inoxidable",
-        "audience": "Hombre"
-      },
-      "availability": "available"
-    },
-    {
-      "reference": "48117",
-      "name": "Pro Diver",
-      "normalPrice": 350000,
-      "specifications": {
-        "waterResistance": "100 metros",
-        "diameter": "43 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Acero inoxidable",
-        "crystal": "Flame Fusion",
-        "audience": "Hombre",
-        "movement": "Cuarzo"
-      },
-      "source": "https://www.invictawatch.com/watches/detail/48117-pro-diver-men",
       "availability": "available"
     },
     {
@@ -283,30 +238,6 @@
       "strap": "Silicona de alta resistencia"
     },
       "availability": "available"
-    },
-    {
-      "reference": "69832",
-      "name": "Speedway",
-      "normalPrice": 380000,
-      "specifications": {
-        "waterResistance": "30 metros",
-        "diameter": "50 milímetros",
-        "caseMaterial": "Acero",
-        "strap": "Silicona de alta resistencia"
-      },
-        "availability": "available"
-    },
-    {
-      "reference": "69831",
-      "name": "Speedway",
-      "normalPrice": 380000,
-      "specifications": {
-        "waterResistance": "30 metros",
-        "diameter": "50 milímetros",
-        "caseMaterial": "Acero",
-        "strap": "Silicona de alta resistencia"
-      },
-        "availability": "available"
     },
     {
       "reference": "49024",
@@ -441,25 +372,6 @@
       "availability": "available"
     },
     {
-      "reference": "20072",
-      "name": "Speedway",
-      "normalPrice": 420000,
-      "specifications": {
-        "movement": "Cuarzo suizo",
-        "waterResistance": "50 metros",
-        "diameter": "51 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Silicona de alta resistencia",
-        "rotatingBezel": "No",
-        "chronograph": "Sí",
-        "calendar": "Sí",
-        "crystal": "Flame Fusion",
-        "audience": "Hombre"
-      },
-      "source": "https://www.invictawatch.com/watches/detail/20072-speedway-men",
-      "availability": "available"
-    },
-    {
       "reference": "46037",
       "name": "Bolt",
       "normalPrice": 450000,
@@ -553,21 +465,6 @@
       "availability": "incoming"
     },
     {
-      "reference": "69837",
-      "name": "Speedway",
-      "normalPrice": 380000,
-      "specifications": {
-        "waterResistance": "30 metros",
-        "diameter": "50 milímetros",
-        "caseMaterial": "Acero",
-        "strap": "Silicona de alta resistencia",
-        "movement": "Cuarzo",
-        "audience": "Hombre",
-        "crystal": "Flame Fusion"
-      },
-      "availability": "incoming"
-    },
-    {
       "reference": "69663",
       "name": "Racing",
       "normalPrice": 300000,
@@ -581,6 +478,45 @@
         "movement": "Cuarzo"
       },
       "source": "https://www.invictawatch.com/watches/detail/69663-invicta-racing-men",
+      "availability": "incoming"
+    },
+    {
+      "reference": "69831",
+      "name": "Speedway",
+      "normalPrice": 380000,
+      "specifications": {
+        "waterResistance": "30 metros",
+        "diameter": "50 milímetros",
+        "caseMaterial": "Acero",
+        "strap": "Silicona de alta resistencia"
+      },
+        "availability": "incoming"
+    },
+    {
+      "reference": "69832",
+      "name": "Speedway",
+      "normalPrice": 380000,
+      "specifications": {
+        "waterResistance": "30 metros",
+        "diameter": "50 milímetros",
+        "caseMaterial": "Acero",
+        "strap": "Silicona de alta resistencia"
+      },
+        "availability": "incoming"
+    },
+    {
+      "reference": "69837",
+      "name": "Speedway",
+      "normalPrice": 380000,
+      "specifications": {
+        "waterResistance": "30 metros",
+        "diameter": "50 milímetros",
+        "caseMaterial": "Acero",
+        "strap": "Silicona de alta resistencia",
+        "movement": "Cuarzo",
+        "audience": "Hombre",
+        "crystal": "Flame Fusion"
+      },
       "availability": "incoming"
     }
   ]
