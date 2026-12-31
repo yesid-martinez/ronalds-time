@@ -33,21 +33,6 @@
       "availability": "available"
     },
     {
-      "reference": "48900",
-      "name": "Specialty",
-      "normalPrice": 500000,
-      "specifications": {
-        "waterResistance": "30 metros",
-        "diameter": "46 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Acero inoxidable",
-        "crystal": "Mineral",
-        "audience": "Hombre"
-      },
-      "source": "https://www.invictawatch.com/watches/detail/48900-specialty-men",
-      "availability": "available"
-    },
-    {
       "reference": "49605",
       "name": "Aviator Zulu Time",
       "normalPrice": 650000,
@@ -79,32 +64,6 @@
       "availability": "available"
     },
     {
-      "reference": "48472",
-      "name": "Racing",
-      "normalPrice": 420000,
-      "specifications": {
-        "waterResistance": "50 metros",
-        "diameter": "43 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Silicona de alta resistencia",
-        "crystal": "Mineral",
-        "audience": "Hombre"
-      },
-      "source": "https://www.invictawatch.com/watches/detail/48472-invicta-racing-men",
-      "availability": "available"
-    },
-    {
-      "reference": "69647",
-      "name": "Racing",
-      "normalPrice": 300000,
-      "specifications": {
-        "waterResistance": "50 metros",
-        "diameter": "43.5 milímetros",
-        "strap": "Silicona de alta resistencia"
-      },
-        "availability": "available"
-    },
-    {
       "reference": "69698",
       "name": "Racing",
       "normalPrice": 320000,
@@ -114,38 +73,6 @@
         "strap": "Silicona de alta resistencia"
       },
         "availability": "available"
-    },
-    {
-      "reference": "69834",
-      "name": "Speedway",
-      "normalPrice": 380000,
-      "specifications": {
-        "waterResistance": "30 metros",
-        "diameter": "50 milímetros",
-        "caseMaterial": "Acero",
-        "strap": "Silicona de alta resistencia",
-        "crystal": "Flame Fusion",
-        "audience": "Hombre",
-        "movement": "Cuarzo"
-      },
-      "source": "https://www.invictawatch.com/watches/detail/69834-speedway-men",
-      "availability": "available"
-    },
-    {
-      "reference": "50678",
-      "name": "Speedway",
-      "normalPrice": 380000,
-      "specifications": {
-        "waterResistance": "100 metros",
-        "diameter": "50 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Silicona de alta resistencia",
-        "crystal": "Flame Fusion",
-        "audience": "Hombre",
-        "movement": "Cuarzo"
-      },
-      "source": "https://www.invictawatch.com/watches/detail/50678-speedway-men",
-      "availability": "available"
     },
     {
       "reference": "34020",
@@ -273,38 +200,6 @@
         "caseMaterial": "Acero inoxidable",
         "strap": "Caucho"
       },
-      "availability": "available"
-    },
-    {
-      "reference": "49010",
-      "name": "S1 Rally Interstellar",
-      "normalPrice": 750000,
-      "specifications": {
-        "waterResistance": "30 metros",
-        "diameter": "41 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Silicona de alta resistencia",
-        "crystal": "Flame Fusion",
-        "audience": "Hombre",
-        "movement": "Automático"
-      },
-      "source": "https://www.invictawatch.com/watches/detail/49010-s1-rally-interstellar-men",
-      "availability": "available"
-    },
-    {
-      "reference": "29709",
-      "name": "S1 Rally Dualshift",
-      "normalPrice": 600000,
-      "specifications": {
-        "movement": "Cuarzo",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Silicona de alta resistencia",
-        "diameter": "42 milímetros",
-        "waterResistance": "100 metros",
-        "crystal": "Mineral",
-        "audience": "Hombre"
-      },
-      "source": "https://www.invictawatch.com/watches/detail/29709-s1-rally-men",
       "availability": "available"
     },
     {
@@ -450,37 +345,6 @@
       "availability": "available"
     },
     {
-      "reference": "49031",
-      "name": "S1 Rally",
-      "normalPrice": 650000,
-      "specifications": {
-        "waterResistance": "30 metros",
-        "diameter": "44 milímetros",
-        "caseMaterial": "Acero inoxidable",
-        "strap": "Silicona de alta resistencia",
-        "crystal": "Flame Fusion",
-        "audience": "Hombre"
-      },
-      "source": "https://www.invictawatch.com/watches/detail/49031-s1-rally-men",
-      "availability": "incoming"
-    },
-    {
-      "reference": "69663",
-      "name": "Racing",
-      "normalPrice": 300000,
-      "specifications": {
-        "waterResistance": "50 metros",
-        "diameter": "43.5 milímetros",
-        "strap": "Silicona de alta resistencia",
-        "caseMaterial": "Acrílico",
-        "crystal": "Flame Fusion",
-        "audience": "Hombre",
-        "movement": "Cuarzo"
-      },
-      "source": "https://www.invictawatch.com/watches/detail/69663-invicta-racing-men",
-      "availability": "incoming"
-    },
-    {
       "reference": "69831",
       "name": "Speedway",
       "normalPrice": 380000,
@@ -503,21 +367,6 @@
         "strap": "Silicona de alta resistencia"
       },
         "availability": "incoming"
-    },
-    {
-      "reference": "69837",
-      "name": "Speedway",
-      "normalPrice": 380000,
-      "specifications": {
-        "waterResistance": "30 metros",
-        "diameter": "50 milímetros",
-        "caseMaterial": "Acero",
-        "strap": "Silicona de alta resistencia",
-        "movement": "Cuarzo",
-        "audience": "Hombre",
-        "crystal": "Flame Fusion"
-      },
-      "availability": "incoming"
     }
   ]
 }
